@@ -80,6 +80,5 @@ PROJECTS=[
  ('OT/ICS Security News Aggregation','OT Security','#1FC7A0','An AI-powered aggregator that collects OT security stories from 50+ sources, filters for relevance, and publishes hourly.',news,'https://otnewswire.com'),
  ('Port 502 Research','Research','#1B2F5E','An independent firm publishing free OT security research, backed by a context and retrieval engine I built on public data.',research,'https://port502.com/'),
  ('OT Security Framework World Map','OT Security','#F5B73B','An interactive globe covering mandatory, voluntary, and planned OT/ICS security frameworks broken down by each country and region.',globe,'https://otsecuritymap.com/'),
- ('Contextualized Incident Reporting','Cybersecurity','#E5533D','A platform for discovering cybersecurity incidents involving organizations with comparable firmographic characteristics.',incident,'#'),
  ('Collaborative Family Calendar','Productivity','#2F5BFF','A lightweight shared scheduling tool that shows upcoming events and availability across multiple people in one view.',calendar,'https://github.com/flyingmonkey789/shared-schedule/tree/main'),
 ]
