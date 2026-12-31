@@ -10,7 +10,8 @@ IC={'Technology':'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-
 'Assets':'<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/>',
 'OT Security':'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'}
 def ic(tg): return f'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[tg]}</svg>'
-fn=''.join(f'''          <li class="fx-item"><div><h3>{t}</h3><p>{de}</p><div class="fx-meta">Posted {d}</div></div><span class="fx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></li>
+from thumbs import THUMBS
+fn=''.join(f'''          <li class="wr-item"><span class="wr-thumb">{THUMBS[t]()}</span><span class="wr-text"><h3>{t}</h3><p>{de}</p></span></li>
 ''' for d,tg,c,t,de in notes)
 def link(n,u): return f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' if u.startswith('http') else n
 pj=''.join(f'''        <article class="pj{' flip' if k%2 else ''}">
@@ -96,19 +97,13 @@ html=f"""<!DOCTYPE html>
     .pj-cta {{ display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; }}
     .pj-cta span {{ transition: transform 0.2s; }}
     .pj-cta:hover span {{ transform: translateX(3px); }}
-    .fx {{ list-style: none; }}
+    .fx {{ list-style: none; border-top: 1px solid #ececea; }}
     .panel > p + .fx {{ margin-top: 32px; }}
-    .fx {{ display: flex; flex-direction: column; gap: 14px; }}
-    .fx-item {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 18px 24px; background: #fff; border: 1px solid #c9c9c4; border-radius: 18px; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }}
-    .fx-item:hover {{ border-color: #9e9e99; box-shadow: 0 6px 18px rgba(0,0,0,0.05); transform: translateY(-1px); }}
-    @media (prefers-reduced-motion: reduce) {{ .fx-item:hover {{ transform: none; }} }}
-    .fx-arrow {{ display: inline-flex; color: #b0b0ab; transition: color 0.2s, transform 0.2s; }}
-    .fx-arrow svg {{ width: 18px; height: 18px; }}
-    .fx-item:hover .fx-arrow {{ color: #111; transform: translateX(3px); }}
-    .fx-meta {{ margin-top: 8px; font-size: 13px; color: #8a8a8a; }}
-    .fx-meta b {{ font-weight: 500; color: var(--c); }}
-    .fx-item h3 {{ font-size: 16px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; }}
-    .fx-item p {{ font-size: 15px; font-weight: 400; line-height: 1.6; color: #3a3a3a; }}
+    .wr-item {{ display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; padding: 22px 0; border-bottom: 1px solid #ececea; }}
+    .wr-thumb {{ display: block; aspect-ratio: 360 / 200; border-radius: 8px; overflow: hidden; }}
+    .wr-thumb svg {{ display: block; width: 100%; height: 100%; }}
+    .wr-text h3 {{ font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 2px 0 6px; }}
+    .wr-text p {{ font-size: 15px; line-height: 1.6; color: #555; }}
     .vis {{ position: relative; width: 56px; height: 56px; border-radius: 14px; background: #111; display: grid; place-items: center; color: #fff; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }}
     .vis span {{ position: absolute; right: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--c); border: 3px solid #fff; display: grid; place-items: center; }}
     .vis span svg {{ width: 13px; height: 13px; }}
@@ -140,10 +135,10 @@ html=f"""<!DOCTYPE html>
       .panel > p.desk {{ display: none; }}
       .panel > p.mob {{ display: block; }}
       .panel > p.desk + p.mob {{ margin-top: 0; }}
-      .fx-item p, .pj-text p {{ font-size: 14px; color: #555; }}
-      .fx-item h3, .pj-text h3 {{ font-size: 16px; }}
-      .fx-item {{ padding: 16px 18px; border-radius: 16px; }}
-      .fx-meta {{ font-size: 13px; }}
+      .wr-text p, .pj-text p {{ font-size: 14px; color: #555; }}
+      .wr-text h3, .pj-text h3 {{ font-size: 15px; }}
+      .wr-item {{ grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px 0; }}
+      .wr-thumb {{ border-radius: 6px; }}
       .vis {{ width: 44px; height: 44px; border-radius: 12px; font-size: 14px; padding-bottom: 4px; padding-right: 4px; }}
       .vis span {{ width: 22px; height: 22px; right: -6px; bottom: -6px; }}
       .vis span svg {{ width: 11px; height: 11px; }}
@@ -157,7 +152,7 @@ html=f"""<!DOCTYPE html>
 <body>
   <div class="layout">
     <a class="pfp" href="#about" aria-label="Home"><img src="{photo}" alt="Kamden Schewitz" /></a>
-    <div class="head"><h1 class="name">Kamden Schewitz</h1>{{META}}<div class="icons hicons"><a href="mailto:kamdenschewitz@icloud.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg></a><a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg></a><a href="https://github.com/savekamden" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></div></div>
+    <div class="head"><h1 class="name">Kamden Schewitz</h1>{{META}}<div class="icons hicons"><a href="mailto:kamdenschewitz@icloud.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg></a><a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg></a><a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></div></div>
 
     <aside class="side">
       <ul class="nav">
@@ -197,7 +192,7 @@ html=f"""<!DOCTYPE html>
       <div class="icons">
         <a href="mailto:kamdenschewitz@icloud.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg></a>
         <a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg></a>
-        <a href="https://github.com/savekamden" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
       </div>
     </footer>
   </div>
