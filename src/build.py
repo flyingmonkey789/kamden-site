@@ -11,7 +11,7 @@ IC={'Technology':'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-
 'OT Security':'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'}
 def ic(tg): return f'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[tg]}</svg>'
 from thumbs import THUMBS
-fn=''.join(f'''          <li class="wr-item"><span class="wr-thumb">{THUMBS[t]()}</span><span class="wr-text"><h3>{t}</h3><p>{de}</p></span></li>
+fn=''.join(f'''          <li class="wr-item"><span class="wr-thumb" style="background:{c};">{THUMBS[t](c)}</span><span class="wr-text"><h3>{t}</h3><p>{de}</p></span></li>
 ''' for d,tg,c,t,de in notes)
 def link(n,u): return f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' if u.startswith('http') else n
 pj=''.join(f'''        <article class="pj{' flip' if k%2 else ''}">
@@ -100,8 +100,9 @@ html=f"""<!DOCTYPE html>
     .fx {{ list-style: none; border-top: 1px solid #ececea; }}
     .panel > p + .fx {{ margin-top: 32px; }}
     .wr-item {{ display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; padding: 22px 0; border-bottom: 1px solid #ececea; }}
-    .wr-thumb {{ display: block; aspect-ratio: 360 / 200; border-radius: 8px; overflow: hidden; }}
-    .wr-thumb svg {{ display: block; width: 100%; height: 100%; }}
+    .wr-thumb {{ position: relative; display: block; aspect-ratio: 360 / 200; border-radius: 10px; overflow: hidden; }}
+    .wr-thumb::before {{ content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.22) 1px, transparent 0); background-size: 14px 14px; }}
+    .wr-thumb svg {{ position: relative; display: block; width: 100%; height: 100%; }}
     .wr-text h3 {{ font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 2px 0 6px; }}
     .wr-text p {{ font-size: 15px; line-height: 1.6; color: #555; }}
     .vis {{ position: relative; width: 56px; height: 56px; border-radius: 14px; background: #111; display: grid; place-items: center; color: #fff; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }}
