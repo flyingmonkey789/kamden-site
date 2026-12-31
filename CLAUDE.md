@@ -3,8 +3,9 @@
 Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (root).
 
 ## How the site is built
-- `index.html` is generated. Never edit it by hand.
+- `index.html` and `writing/*.html` are generated. Never edit them by hand.
 - Edit copy, layout and styles in `src/build.py`; edit the project list and cover art in `src/covers.py`.
+- Writing entries live in the `notes` list in `src/build.py`. Each one gets an article page at `writing/<slug>.html`, built by `src/writing.py` (template, slugs) with cover art from `src/thumbs.py`. Article body copy goes in `src/writing.py`.
 - Regenerate with `python3 src/build.py`, then commit `index.html` together with the source change.
 - Images live in `assets/` and are referenced by relative path (for example `assets/kamden.jpg`).
 

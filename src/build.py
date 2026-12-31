@@ -11,7 +11,8 @@ IC={'Technology':'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-
 'OT Security':'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'}
 def ic(tg): return f'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[tg]}</svg>'
 from thumbs import THUMBS
-fn=''.join(f'''          <li class="wr-item"><span class="wr-thumb" style="background:{c};">{THUMBS[t](c)}</span><span class="wr-text"><h3>{t}</h3><p>{de}</p><a class="pj-cta" href="#">Read now <span>&rarr;</span></a></span></li>
+from writing import slug, build as build_writing
+fn=''.join(f'''          <li class="wr-item"><span class="wr-thumb" style="background:{c};">{THUMBS[t](c)}</span><span class="wr-text"><h3><a href="writing/{slug(t)}.html">{t}</a></h3><p>{de}</p><a class="pj-cta" href="writing/{slug(t)}.html">Read now <span>&rarr;</span></a></span></li>
 ''' for d,tg,c,t,de in notes)
 def link(n,u): return f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' if u.startswith('http') else n
 pj=''.join(f'''        <article class="pj{' flip' if k%2 else ''}">
@@ -106,6 +107,8 @@ html=f"""<!DOCTYPE html>
     .wr-text h3 {{ font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 2px 0 6px; }}
     .wr-text p {{ font-size: 15px; line-height: 1.6; color: #555; }}
     .wr-text .pj-cta {{ margin-top: 10px; }}
+    .wr-text h3 a {{ color: inherit; text-decoration: none; transition: color 0.18s; }}
+    .wr-text h3 a:hover {{ color: var(--accent); }}
     .vis {{ position: relative; width: 56px; height: 56px; border-radius: 14px; background: #111; display: grid; place-items: center; color: #fff; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }}
     .vis span {{ position: absolute; right: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--c); border: 3px solid #fff; display: grid; place-items: center; }}
     .vis span svg {{ width: 13px; height: 13px; }}
@@ -223,4 +226,6 @@ html=f"""<!DOCTYPE html>
 """
 OPT_MAIN='<div class="role" aria-live="polite"><div class="role-item on"><span class="role-pill" style="--c:#F0673A;">Currently</span><span class="role-text">PMM @ Axonius</span></div><div class="role-item"><span class="role-pill" style="--c:#2F5BFF;">Previously</span><span class="role-text">PMM @ Cisco Meraki</span></div></div>'
 META=OPT_MAIN
-open(os.path.join(HERE,'..','index.html'),'w').write(html.replace('{META}',META))
+out=html.replace('{META}',META)
+open(os.path.join(HERE,'..','index.html'),'w').write(out)
+build_writing(notes, os.path.join(HERE,'..'), out)
