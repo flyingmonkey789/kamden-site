@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="Schedule">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC70lEQVR42u3ZQU7rMBCAYa+74RScjFvCkVhHXQYkEEJJoY0TO7bn+zXrJ2fm01Ml0jRdT5lZD3fWjRIE0FTF4WxjQElMUFIWh5MMSSRhgcjxOKx+eCKJDD4Ow2HRcYgkMvg4AIfNRvORyOBjFw7bjOkjkcFHJg4bjOwjkcHHZhy2xgcc2ojDvvi4jcOm+IBDG3HYER9waCMO2xEc2ojDXrTwAYfgUDYOG9HaBxwaF8fl8vQ1XgXH7Rs0dYk2X5WJY4D/NuAo4QMOOOCAAw6vggMOOOCAAw444OgNx9xzcBQNDjjggAMOrxoHx2KPZj2xcLh3L1ASFoicj2Pxhc8v7/unxL/Z5qtO8ZHqy2j8DC2/qrKP2jh6OUOzrxoNR7njBcRR0wcccDSAo8czNPsqOOAYHUeFHYXFUdoHHHDAAQcccMBxY02NyKjzKjgMHAYOF4UDDjjggAMOOOCAAw444IADDjjgMHAYOAwccMABBxxwwAEHHHDAAQcccMABh4HDxMMxq7etwgEHHHDAAQcccMAhOASH4IADDjjggAMOOOCAAw444IADDjgEx3evr28xBw444IADDr85/OaAAw444IADDjjggAMOOASH4BAccMABBxxwwAEHHLO/yvqrLBxwwAGH3xyCQ3AIDheFAw444IADDjjggAMOOOCAAw444BAcgkNwwAEHHHDAAQcccMABRxM4fr7ERbtbKRxwNICDj+72CQccp+Lgo9NNpmm61vwkPnpZ4yeMSjgWH4ZI+9urimP9hSZv6hyrNg5EumBxJg5QmgXRFg41GxyCQ9k4+NBaBhyCQ3CoCA4+tJABh+DQThx86LcMOPQwDj7IgENZOPggAw5l4eCDjP9w8EEGHMrCwUdwGXdw8BFZxn0cfISV8RAOPmLKeBQHHwFlbMDBRzQZ23DwEUrGZhx8xJGRgwORCCx24eBjeBm7cCAyMItjcCAyJIsjcSAyGIvjcVAyhomyOEDpF0RVHNC0j+Cv+QCbtxVfmt/PDAAAAABJRU5ErkJggg==">
+<title>Kamden and Alyssa's Schedule</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface2: #f0f0f2;
+    --border: rgba(0,0,0,0.07);
+    --border2: rgba(0,0,0,0.11);
+    --text: #1a1a1f;
+    --muted: #6e6e7a;
+    --accent: #3d3d4e;
+    --accent-soft: rgba(61,61,78,0.08);
+    --danger: #dc2626;
+    --danger-soft: rgba(220,38,38,0.08);
+    --success: #16a34a;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 3rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    padding: 3rem 1.25rem 1rem;
+    background: var(--bg);
+    margin-bottom: 0.5rem;
+  }
+  .header-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0a0a0f;
+  }
+  .header-title span { color: #0a0a0f; }
+
+  .add-form {
+    margin: 0 1rem 1rem;
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .form-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .form-toggle:active { background: var(--surface2); }
+  .form-toggle-icon {
+    width: 28px; height: 28px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .form-toggle-label { font-size: 14px; font-weight: 500; flex: 1; color: var(--text); }
+  .form-toggle-arrow { font-size: 11px; color: var(--muted); transition: transform 0.25s; }
+  .form-toggle-arrow.open { transform: rotate(180deg); }
+
+  .form-body {
+    display: none;
+    padding: 16px 16px 16px;
+    border-top: 0.5px solid var(--border);
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-body.open { display: flex; }
+  .form-col { display: flex; flex-direction: column; flex: 1; gap: 6px; }
+  .form-label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    display: block;
+  }
+  .form-input {
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 15px;
+    padding: 10px 12px;
+    width: 100%;
+    height: 44px;
+    outline: none;
+    -webkit-appearance: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+  textarea.form-input { height: auto; min-height: 72px; }
+  input[type="date"].form-input, input[type="time"].form-input {
+    height: 44px;
+    line-height: 1.2;
+  }
+  .form-input:focus { border-color: rgba(61,61,78,0.4); }
+  .form-input::placeholder { color: var(--muted); }
+  textarea.form-input { resize: none; }
+
+  .all-day-row { display: flex; align-items: center; gap: 10px; }
+  .all-day-check { width: 18px; height: 18px; accent-color: #3d3d4e; cursor: pointer; }
+  .all-day-label { font-size: 14px; color: var(--muted); cursor: pointer; }
+  .person-row { display: flex; gap: 8px; }
+  .person-btn {
+    flex: 1;
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    font-family: inherit;
+    height: 44px;
+  }
+  .person-btn.active { background: rgba(37,99,235,0.1); border-color: #2563eb; color: #1d4ed8; }
+  #personAlyssa.active, #editPersonAlyssa.active { background: rgba(124,58,237,0.12); border-color: #7c3aed; color: #6d28d9; }
+  #personBoth.active, #editPersonBoth.active { background: rgba(22,163,74,0.1); border-color: #16a34a; color: #15803d; }
+
+
+  .time-row { display: flex; gap: 10px; }
+  .time-row.hidden { display: none; }
+  .date-row { display: flex; gap: 10px; }
+
+  .edit-field { display: flex; flex-direction: column; gap: 6px; }
+
+  .btn-submit {
+    background: #0a0a0f;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.15s;
+    margin-top: 4px;
+  }
+  .btn-submit:active { opacity: 0.85; }
+  .btn-submit:disabled { opacity: 0.4; }
+
+  .section-header {
+    padding: 0.25rem 1.25rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .count-badge {
+    font-size: 11px;
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 99px;
+    padding: 2px 8px;
+    border: 0.5px solid var(--border2);
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 0.5px solid var(--border2);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .filter-chip:active { opacity: 0.75; }
+  .filter-chip.active {
+    background: var(--surface2);
+    border-color: rgba(0,0,0,0.2);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .filter-chip.active.kamden { background: rgba(37,99,235,0.1); border-color: #2563eb; color: #1d4ed8; }
+  .filter-chip.active.alyssa { background: rgba(124,58,237,0.12); border-color: #7c3aed; color: #6d28d9; }
+  .filter-chip.active.both { background: rgba(22,163,74,0.1); border-color: #16a34a; color: #15803d; }
+  .filter-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 0 2px;
+    margin-bottom: -2px;
+  }
+  .no-results {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .events-list { display: flex; flex-direction: column; gap: 8px; padding: 0 1rem; }
+
+  .event-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--accent);
+  }
+  .event-card.kamden::before { background: #2563eb; }
+  .event-card.alyssa::before { background: #7c3aed; }
+  .event-card.both::before { background: #16a34a; }
+  .event-card:active { background: var(--surface2); }
+  .event-card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; padding-left: 12px; flex-wrap: wrap; }
+  .event-date-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .event-card.kamden .event-date-pill { background: rgba(37,99,235,0.1); color: #1d4ed8; }
+  .event-card.alyssa .event-date-pill { background: rgba(124,58,237,0.12); color: #6d28d9; }
+  .event-card.both .event-date-pill { background: rgba(22,163,74,0.1); color: #15803d; }
+  .event-time { font-size: 12px; color: var(--muted); }
+  .person-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .person-pill.kamden { background: rgba(37,99,235,0.1); color: #1d4ed8; }
+  .person-pill.alyssa { background: rgba(124,58,237,0.12); color: #6d28d9; }
+  .person-pill.both { background: rgba(22,163,74,0.1); color: #15803d; }
+  .event-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; padding-left: 12px; margin-bottom: 2px; color: var(--text); }
+  .event-desc-preview {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 12px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .empty-state { text-align: center; padding: 3rem 2rem; color: var(--muted); }
+  .empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.4; }
+  .empty-text { font-size: 14px; }
+
+  .loading-state { text-align: center; padding: 2rem; color: var(--muted); font-size: 13px; }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius) var(--radius) 0 0;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-handle { width: 36px; height: 4px; background: var(--border2); border-radius: 2px; margin: 12px auto 0; }
+  .modal-header { padding: 14px 20px 12px; border-bottom: 0.5px solid var(--border); }
+  .modal-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .modal-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .modal-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 20px; }
+  .modal-section-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .modal-desc { font-size: 15px; line-height: 1.6; white-space: pre-wrap; color: var(--text); }
+  .modal-actions { display: flex; gap: 10px; padding: 12px 20px 32px; border-top: 0.5px solid var(--border); }
+
+  .btn-edit, .btn-delete, .btn-cancel, .btn-save {
+    flex: 1;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.15s;
+    letter-spacing: -0.01em;
+  }
+  .btn-edit:active, .btn-delete:active, .btn-cancel:active, .btn-save:active { opacity: 0.75; }
+  .btn-edit { background: var(--accent-soft); color: var(--accent); }
+  .btn-delete { background: var(--danger-soft); color: var(--danger); }
+  .btn-cancel { background: var(--surface2); color: var(--muted); flex: 0.6; }
+  .btn-save { background: #0a0a0f; color: #fff; width: 100%; padding: 13px; font-size: 15px; }
+  .btn-save:disabled { opacity: 0.4; }
+
+  .confirm-modal { padding: 20px 20px 32px; }
+  .confirm-title { font-size: 17px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.02em; color: var(--text); }
+  .confirm-text { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .confirm-actions { display: flex; gap: 10px; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    background: var(--text);
+    color: var(--surface);
+    border-radius: 99px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+  .toast.success { background: var(--success); color: #fff; }
+  .toast.error { background: var(--danger); color: #fff; }
+
+  .setup { display: none; margin: 0 1rem; padding: 16px; background: var(--surface); border: 0.5px solid var(--border2); border-radius: var(--radius); }
+  .setup p { font-size: 14px; color: var(--muted); margin: 4px 0 14px; }
+  .setup-title { font-size: 17px; font-weight: 600; }
+  .setup .btn-submit { margin-top: 12px; }
+  .setup-error { font-size: 13px; color: var(--danger); margin-top: 8px; }
+  .link-btn { background: none; border: none; color: var(--accent); text-decoration: underline; font: inherit; cursor: pointer; margin-top: 10px; padding: 8px; }
+  body.needs-setup .setup { display: block; }
+  body.needs-setup #app { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">Kamden &amp; Alyssa's <span>Schedule</span></div>
+</div>
+
+<form class="setup" id="setup" onsubmit="saveLink(event)">
+  <div class="setup-title">Connect your schedule</div>
+  <p>Paste your schedule link to get started.</p>
+  <input class="form-input" id="setupInput" type="text" aria-label="Schedule link" placeholder="https://script.google.com/..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="setup-error" id="setupError" role="alert"></div>
+  <button class="btn-submit" id="setupBtn" type="submit">Connect</button>
+</form>
+
+<div id="app">
+<div class="add-form" id="addFormWrap">
+  <div class="form-toggle" onclick="toggleForm()" id="createToggle">
+    <div class="form-toggle-icon" id="createIcon" style="background:#0a0a0f;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1V13M1 7H13" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <span class="form-toggle-label" style="font-weight:600;">Create an event</span>
+    <span class="form-toggle-arrow" id="formArrow">▼</span>
+  </div>
+  <div class="form-body" id="formBody">
+    <div class="edit-field">
+      <div class="form-label">Title</div>
+      <input class="form-input" id="inputTitle" type="text" placeholder="What are you doing?">
+    </div>
+    <div class="edit-field">
+      <div class="form-label">Who</div>
+      <div class="person-row">
+        <button class="person-btn kamden-btn active" id="personKamden" onclick="selectPerson('Kamden')">Kamden</button>
+        <button class="person-btn alyssa-btn" id="personAlyssa" onclick="selectPerson('Alyssa')">Alyssa</button>
+        <button class="person-btn both-btn" id="personBoth" onclick="selectPerson('Both')">Both</button>
+      </div>
+    </div>
+    <div class="date-row">
+      <div class="form-col">
+        <div class="form-label">Start date</div>
+        <input class="form-input" id="inputDate" type="date">
+      </div>
+      <div class="form-col">
+        <div class="form-label">End date <span style="font-size:10px;color:var(--muted);text-transform:none;letter-spacing:0;">(optional)</span></div>
+        <input class="form-input" id="inputEndDate" type="date">
+      </div>
+    </div>
+    <div class="all-day-row">
+      <input class="all-day-check" id="allDay" type="checkbox" onchange="toggleAddTime()">
+      <label class="all-day-label" for="allDay">All day</label>
+    </div>
+    <div class="time-row" id="timeRow">
+      <div class="form-col">
+        <div class="form-label">Start time</div>
+        <input class="form-input" id="inputStart" type="time" step="900">
+      </div>
+      <div class="form-col">
+        <div class="form-label">End time</div>
+        <input class="form-input" id="inputEnd" type="time" step="900">
+      </div>
+    </div>
+    <div class="edit-field">
+      <div class="form-label">Notes</div>
+      <textarea class="form-input" id="inputDesc" placeholder="Any extra details..."></textarea>
+    </div>
+    <button class="btn-submit" id="submitBtn" onclick="addEvent()">Save event</button>
+  </div>
+</div>
+
+<div class="section-header">
+  <span class="section-label">Upcoming</span>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button id="pastToggle" onclick="togglePast()" style="font-size:12px;color:var(--muted);background:var(--surface);border:0.5px solid var(--border2);border-radius:99px;padding:3px 10px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;">Show past</button>
+    <span class="count-badge" id="countBadge">—</span>
+  </div>
+</div>
+<div class="add-form" style="margin-bottom:1rem;">
+  <div class="form-toggle" onclick="toggleFilter()">
+    <div class="form-toggle-icon" style="font-size:15px;background:rgba(61,61,78,0.08);color:#3d3d4e;">≡</div>
+    <span class="form-toggle-label">Filter</span>
+    <span id="filterDot" style="width:7px;height:7px;border-radius:50%;background:#dc2626;display:none;margin-right:4px;flex-shrink:0;"></span>
+    <span class="form-toggle-arrow" id="filterArrow">▼</span>
+  </div>
+  <div class="form-body" id="filterBody">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);font-weight:500;">Month</span>
+      <button onclick="clearFilters()" style="font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;font-weight:500;">Clear all</button>
+    </div>
+    <div>
+      <div class="filter-label" style="display:none;">Month</div>
+      <div class="filter-row" id="monthFilters" style="margin-top:8px;"></div>
+    </div>
+    <div>
+      <div class="filter-label">Who</div>
+      <div class="filter-row" style="margin-top:8px;">
+        <div class="filter-chip active kamden" data-person="Kamden" onclick="togglePerson(this)">Kamden</div>
+        <div class="filter-chip active alyssa" data-person="Alyssa" onclick="togglePerson(this)">Alyssa</div>
+        <div class="filter-chip active both" data-person="Both" onclick="togglePerson(this)">Both</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="events-list" id="eventsList">
+  <div class="loading-state"><div class="spinner"></div><br>Loading...</div>
+</div>
+
+</div>
+
+<!-- Detail modal -->
+<div class="modal-overlay" id="detailModal" onclick="overlayClick(event,'detailModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-label">Notes</div>
+      <div class="modal-desc" id="modalDesc"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-edit" onclick="openEdit()">Edit</button>
+      <button class="btn-delete" onclick="confirmDelete()">Delete</button>
+      <button class="btn-cancel" onclick="closeModal('detailModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit modal -->
+<div class="modal-overlay" id="editModal" onclick="overlayClick(event,'editModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header"><div class="modal-title">Edit event</div></div>
+    <div class="modal-body">
+      <div class="edit-field">
+        <div class="form-label">Title</div>
+        <input class="form-input" id="editTitle" type="text">
+      </div>
+      <div class="edit-field">
+        <div class="form-label">Who</div>
+        <div class="person-row">
+          <button class="person-btn kamden-btn" id="editPersonKamden" onclick="selectEditPerson('Kamden')">Kamden</button>
+          <button class="person-btn alyssa-btn" id="editPersonAlyssa" onclick="selectEditPerson('Alyssa')">Alyssa</button>
+          <button class="person-btn both-btn" id="editPersonBoth" onclick="selectEditPerson('Both')">Both</button>
+        </div>
+      </div>
+      <div class="date-row">
+        <div class="form-col">
+          <div class="form-label">Start date</div>
+          <input class="form-input" id="editDate" type="date">
+        </div>
+        <div class="form-col">
+          <div class="form-label">End date <span style="font-size:10px;color:var(--muted);text-transform:none;letter-spacing:0;">(optional)</span></div>
+          <input class="form-input" id="editEndDate" type="date">
+        </div>
+      </div>
+      <div class="all-day-row">
+        <input class="all-day-check" id="editAllDay" type="checkbox" onchange="toggleEditTime()">
+        <label class="all-day-label" for="editAllDay">All day</label>
+      </div>
+      <div class="time-row" id="editTimeRow">
+        <div class="form-col">
+          <div class="form-label">Start time</div>
+          <input class="form-input" id="editStart" type="time" step="900">
+        </div>
+        <div class="form-col">
+          <div class="form-label">End time</div>
+          <input class="form-input" id="editEnd" type="time" step="900">
+        </div>
+      </div>
+      <div class="edit-field">
+        <div class="form-label">Notes</div>
+        <textarea class="form-input" id="editDesc" style="min-height:80px;"></textarea>
+      </div>
+      <button class="btn-save" id="saveBtn" onclick="saveEdit()">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm delete -->
+<div class="modal-overlay" id="confirmModal" onclick="overlayClick(event,'confirmModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="confirm-modal">
+      <div class="confirm-title">Delete this event?</div>
+      <div class="confirm-text">It will be removed from your Google Sheet permanently.</div>
+      <div class="confirm-actions">
+        <button class="btn-delete" onclick="deleteEvent()" style="flex:1">Yes, delete</button>
+        <button class="btn-cancel" onclick="closeModal('confirmModal')" style="flex:1">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// The link to the Google Sheet is never stored in this file, because the repo is public.
+// It is kept in this browser and after the # in the address, so a bookmark or
+// Home Screen icon still works if the browser clears its saved data.
+const LINK_KEY = "schedule-link-id";
+let scriptId = "";
+
+function parseLink(text) {
+  const t = String(text || "").trim();
+  const m = t.match(/\/macros\/s\/([\w-]+)/) || t.match(/#([\w-]+)$/) || t.match(/^([\w-]+)$/);
+  return m && m[1].length >= 30 ? m[1] : "";
+}
+function readSaved() {
+  try { return parseLink(localStorage.getItem(LINK_KEY)); } catch(e) { return ""; }
+}
+function remember(id) {
+  scriptId = id;
+  try { localStorage.setItem(LINK_KEY, id); } catch(e) {}
+  history.replaceState(null, "", "#" + id);
+}
+function showSetup() {
+  document.body.classList.add("needs-setup");
+  document.getElementById("setupError").textContent = "";
+}
+async function saveLink(ev) {
+  ev.preventDefault();
+  const err = document.getElementById("setupError");
+  const btn = document.getElementById("setupBtn");
+  const id = parseLink(document.getElementById("setupInput").value);
+  err.textContent = "";
+  if (!id) { err.textContent = "That doesn't look like a schedule link. Copy the whole link and try again."; return; }
+  const previous = scriptId;
+  btn.disabled = true; btn.textContent = "Connecting...";
+  try {
+    scriptId = id;
+    const data = await api("list");
+    if (!data.ok) throw new Error(data.error);
+    remember(id);
+    document.getElementById("setupInput").value = "";
+    document.body.classList.remove("needs-setup");
+    loadEvents();
+  } catch(e) {
+    scriptId = previous;
+    err.textContent = "Couldn't connect. Check the link and your connection, then try again.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Connect";
+  }
+}
+
+let events = [];
+let activeId = null;
+let showPast = false;
+
+// ── API ───────────────────────────────────────────────────────────
+async function api(action, data) {
+  const SCRIPT_URL = "https://script.google.com/macros/s/" + scriptId + "/exec";
+  if (action === "list") {
+    const res = await fetch(SCRIPT_URL + "?action=list");
+    return res.json();
+  }
+  const res = await fetch(SCRIPT_URL + "?action=" + action, {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+  return res.json();
+}
+
+// ── Load ──────────────────────────────────────────────────────────
+async function loadEvents() {
+  document.getElementById("eventsList").innerHTML =
+    '<div class="loading-state"><div class="spinner"></div><br>Loading...</div>';
+  try {
+    const data = await api("list");
+    if (!data.ok) throw new Error(data.error);
+    events = (data.events || []).map(e => ({
+      ...e,
+      date: normalizeDate(e.date) || "",
+      endDate: normalizeDate(e.endDate) || normalizeDate(e.date) || "",
+      person: e.person || e[""] || "Both"
+    })).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    renderEvents();
+  } catch(e) {
+    document.getElementById("eventsList").innerHTML =
+      '<div class="loading-state" style="color:var(--danger);">Failed to load. Check connection.<br><button class="link-btn" onclick="loadEvents()">Try again</button><button class="link-btn" onclick="showSetup()">Change link</button></div>';
+  }
+}
+
+function buildMonthFilters() {
+  const months = {};
+  events.forEach(e => {
+    if (!e.date) return;
+    const p = parseISO(e.date);
+    if (!p) return;
+    const key = p.y + "-" + String(p.m).padStart(2,"0");
+    months[key] = MONTHS_SHORT[p.m - 1] + " " + p.y;
+  });
+  const container = document.getElementById("monthFilters");
+  const existing = Array.from(container.querySelectorAll(".filter-chip")).map(c => c.dataset.month);
+  const keys = Object.keys(months).sort();
+  // Add new months, preserve active state
+  keys.forEach(k => {
+    if (!existing.includes(k)) {
+      const chip = document.createElement("div");
+      chip.className = "filter-chip active";
+      chip.dataset.month = k;
+      chip.textContent = months[k];
+      chip.onclick = function() { toggleMonth(this); };
+      container.appendChild(chip);
+    }
+  });
+  // Remove months no longer in events
+  container.querySelectorAll(".filter-chip").forEach(c => {
+    if (!keys.includes(c.dataset.month)) c.remove();
+  });
+  if (keys.length === 0) container.innerHTML = '<span style="font-size:13px;color:var(--muted);">No events yet</span>';
+}
+
+function toggleMonth(chip) {
+  chip.classList.toggle("active");
+  updateFilterDot();
+  renderEvents();
+}
+
+function togglePerson(chip) {
+  chip.classList.toggle("active");
+  updateFilterDot();
+  renderEvents();
+}
+
+function getActiveMonths() {
+  return Array.from(document.querySelectorAll("#monthFilters .filter-chip.active")).map(c => c.dataset.month);
+}
+
+function getActivePersons() {
+  return Array.from(document.querySelectorAll(".filter-row [data-person].active")).map(c => c.dataset.person);
+}
+
+function renderEvents() {
+  const list = document.getElementById("eventsList");
+  buildMonthFilters();
+  const activeMonths = getActiveMonths();
+  const activePersons = getActivePersons();
+  const today = todayISO();
+  const filtered = events.filter(e => {
+    if (!e.date) return false;
+    const p = parseISO(e.date);
+    if (!p) return false;
+    // Use endDate if available so multi-day events stay visible until they finish
+    const relevantDate = (e.endDate && e.endDate >= e.date) ? e.endDate : e.date;
+    const isPast = relevantDate < today;
+    if (isPast && !showPast) return false;
+    const monthKey = p.y + "-" + String(p.m).padStart(2,"0");
+    const person = e.person || "Both";
+    const monthMatch = activeMonths.length === 0 || activeMonths.includes(monthKey);
+    const personMatch = activePersons.length === 0 || activePersons.includes(person);
+    return monthMatch && personMatch;
+  });
+  document.getElementById("countBadge").textContent = filtered.length + (filtered.length !== events.length ? "/" + events.length : "");
+  if (!events.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">No events yet. Add your first busy time above.</div></div>';
+    return;
+  }
+  if (!filtered.length) {
+    list.innerHTML = '<div class="no-results">No events match the selected filters.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(e => {
+    const isAllDay = e.allDay === "true" || e.allDay === true;
+    const dateLabel = e.endDate && e.endDate !== e.date
+      ? fmtDate(e.date) + " – " + fmtDate(e.endDate)
+      : fmtDate(e.date);
+    const timeLabel = isAllDay ? "All day" : [fmtTime(e.startTime), e.endTime ? "– " + fmtTime(e.endTime) : ""].filter(Boolean).join(" ");
+    const pClass = (e.person || "both").toLowerCase();
+    const today2 = todayISO();
+    const relevantDate2 = (e.endDate && e.endDate >= e.date) ? e.endDate : e.date;
+    const isPast = relevantDate2 < today2;
+    return `
+      <div class="event-card ${pClass}" style="${isPast ? 'opacity:0.45;' : ''}" onclick="openDetail('${e.id}')">
+        <div class="event-card-meta">
+          <span class="event-date-pill ${pClass}">${dateLabel}</span>
+          ${timeLabel ? `<span class="event-time">${timeLabel}</span>` : ""}
+          <span class="person-pill ${pClass}">${esc(e.person || "Both")}</span>
+        </div>
+        <div class="event-title">${esc(e.title)}</div>
+        ${e.description ? `<div class="event-desc-preview">${esc(e.description)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+// ── Add ───────────────────────────────────────────────────────────
+async function addEvent() {
+  const title = document.getElementById("inputTitle").value.trim();
+  const date = document.getElementById("inputDate").value;
+  const endDate = document.getElementById("inputEndDate").value;
+  const allDay = document.getElementById("allDay").checked;
+  const start = document.getElementById("inputStart").value;
+  const end = document.getElementById("inputEnd").value;
+  const desc = document.getElementById("inputDesc").value.trim();
+  if (!title || !date) { showToast("Title and start date are required", "error"); return; }
+  const person = document.querySelector('.person-btn.active')?.textContent || 'Both';
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const res = await api("add", {
+      title, date,
+      endDate: endDate || date,
+      allDay,
+      startTime: allDay ? "" : start,
+      endTime: allDay ? "" : end,
+      description: desc,
+      person
+    });
+    if (!res.ok) throw new Error(res.error);
+    document.getElementById("inputTitle").value = "";
+    document.getElementById("inputDate").value = todayISO();
+    document.getElementById("inputEndDate").value = "";
+    document.getElementById("inputStart").value = "";
+    document.getElementById("inputEnd").value = "";
+    document.getElementById("inputDesc").value = "";
+    document.getElementById("allDay").checked = false;
+    document.getElementById("timeRow").classList.remove("hidden");
+    selectPerson('Kamden');
+    toggleForm(true);
+    showToast("Saved ✓", "success");
+    await loadEvents();
+  } catch(e) {
+    showToast("Failed to save", "error");
+  } finally {
+    btn.disabled = false; btn.textContent = "Save event";
+  }
+}
+
+// ── Detail ────────────────────────────────────────────────────────
+function openDetail(id) {
+  const e = events.find(x => x.id === id);
+  if (!e) return;
+  activeId = id;
+  const isAllDay = e.allDay === "true" || e.allDay === true;
+  const hasEndDate = e.endDate && e.endDate !== e.date;
+  document.getElementById("modalTitle").textContent = e.title;
+  const dateStr = hasEndDate
+    ? fmtDateLong(e.date) + " – " + fmtDateLong(e.endDate)
+    : fmtDateLong(e.date);
+  const timeStr = isAllDay ? "All day" : [fmtTime(e.startTime), e.endTime ? "– " + fmtTime(e.endTime) : ""].filter(Boolean).join(" ");
+  const personStr = e.person || "";
+  document.getElementById("modalMeta").textContent = [dateStr, timeStr, personStr].filter(Boolean).join("  ·  ");
+  document.getElementById("modalDesc").textContent = e.description || "No notes added.";
+  document.getElementById("detailModal").classList.add("open");
+}
+
+// ── Edit ──────────────────────────────────────────────────────────
+function openEdit() {
+  const e = events.find(x => x.id === activeId);
+  if (!e) return;
+  const isAllDay = e.allDay === "true" || e.allDay === true;
+  document.getElementById("editTitle").value = e.title;
+  selectEditPerson(e.person || 'Both');
+  document.getElementById("editDate").value = e.date;
+  document.getElementById("editEndDate").value = (e.endDate && e.endDate !== e.date) ? e.endDate : "";
+  document.getElementById("editAllDay").checked = isAllDay;
+  document.getElementById("editStart").value = e.startTime || "";
+  document.getElementById("editEnd").value = e.endTime || "";
+  document.getElementById("editDesc").value = e.description || "";
+  document.getElementById("editTimeRow").classList.toggle("hidden", isAllDay);
+  closeModal("detailModal");
+  document.getElementById("editModal").classList.add("open");
+}
+
+async function saveEdit() {
+  const title = document.getElementById("editTitle").value.trim();
+  const date = document.getElementById("editDate").value;
+  const endDate = document.getElementById("editEndDate").value;
+  const allDay = document.getElementById("editAllDay").checked;
+  const start = document.getElementById("editStart").value;
+  const end = document.getElementById("editEnd").value;
+  const desc = document.getElementById("editDesc").value.trim();
+  if (!title || !date) { showToast("Title and start date required", "error"); return; }
+  const person = document.querySelector('#editPersonKamden.active, #editPersonAlyssa.active, #editPersonBoth.active')?.textContent || 'Both';
+  const btn = document.getElementById("saveBtn");
+  btn.disabled = true; btn.textContent = "Saving...";
+  try {
+    const res = await api("update", {
+      id: activeId, title, date,
+      endDate: endDate || date,
+      allDay,
+      startTime: allDay ? "" : start,
+      endTime: allDay ? "" : end,
+      description: desc,
+      person
+    });
+    if (!res.ok) throw new Error(res.error);
+    closeModal("editModal");
+    showToast("Updated ✓", "success");
+    await loadEvents();
+  } catch(e) {
+    showToast("Failed to update", "error");
+  } finally {
+    btn.disabled = false; btn.textContent = "Save changes";
+  }
+}
+
+// ── Delete ────────────────────────────────────────────────────────
+function confirmDelete() {
+  closeModal("detailModal");
+  document.getElementById("confirmModal").classList.add("open");
+}
+
+async function deleteEvent() {
+  closeModal("confirmModal");
+  try {
+    const res = await api("delete", { id: activeId });
+    if (!res.ok) throw new Error(res.error);
+    events = events.filter(e => e.id !== activeId);
+    activeId = null;
+    renderEvents();
+    showToast("Deleted", "success");
+  } catch(e) {
+    showToast("Failed to delete", "error");
+  }
+}
+
+// ── UI helpers ────────────────────────────────────────────────────
+function togglePast() {
+  showPast = !showPast;
+  const btn = document.getElementById("pastToggle");
+  btn.textContent = showPast ? "Hide past" : "Show past";
+  btn.style.color = showPast ? "var(--accent)" : "var(--muted)";
+  btn.style.borderColor = showPast ? "var(--accent)" : "var(--border2)";
+  renderEvents();
+}
+
+function clearFilters() {
+  document.querySelectorAll("#monthFilters .filter-chip").forEach(c => c.classList.add("active"));
+  document.querySelectorAll(".filter-row [data-person]").forEach(c => c.classList.add("active"));
+  updateFilterDot();
+  renderEvents();
+}
+
+function updateFilterDot() {
+  const allMonths = document.querySelectorAll("#monthFilters .filter-chip");
+  const activeMonths = document.querySelectorAll("#monthFilters .filter-chip.active");
+  const allPersons = document.querySelectorAll(".filter-row [data-person]");
+  const activePersons = document.querySelectorAll(".filter-row [data-person].active");
+  const isFiltered = activeMonths.length < allMonths.length || activePersons.length < allPersons.length;
+  document.getElementById("filterDot").style.display = isFiltered ? "block" : "none";
+}
+
+function toggleFilter() {
+  const body = document.getElementById("filterBody");
+  const arrow = document.getElementById("filterArrow");
+  const open = body.classList.contains("open");
+  if (open) {
+    body.classList.remove("open"); arrow.classList.remove("open");
+  } else {
+    body.classList.add("open"); arrow.classList.add("open");
+  }
+}
+
+function toggleForm(forceClose) {
+  const body = document.getElementById("formBody");
+  const arrow = document.getElementById("formArrow");
+  const open = body.classList.contains("open");
+  if (forceClose === true || open) {
+    body.classList.remove("open"); arrow.classList.remove("open");
+  } else {
+    body.classList.add("open"); arrow.classList.add("open");
+  }
+}
+function toggleAddTime() {
+  document.getElementById("timeRow").classList.toggle("hidden", document.getElementById("allDay").checked);
+}
+function toggleEditTime() {
+  document.getElementById("editTimeRow").classList.toggle("hidden", document.getElementById("editAllDay").checked);
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function overlayClick(e, id) { if (e.target.id === id) closeModal(id); }
+
+function showToast(msg, type) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast" + (type ? " " + type : "");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function todayISO() { return new Date().toISOString().split("T")[0]; }
+
+// Normalize date value from Google Sheets (may be ISO string or Date object string)
+function normalizeDate(val) {
+  if (!val) return null;
+  const s = String(val).trim();
+  if (!s) return null;
+  // Full ISO timestamp like 2026-06-18T04:00:00.000Z — extract date portion directly, no timezone conversion
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+  // Already plain YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  // Other formats — try parsing but use UTC to avoid timezone shifting
+  const d = new Date(s);
+  if (!isNaN(d)) {
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+  return null;
+}
+
+// Parse ISO date safely without timezone shifting
+function parseISO(iso) {
+  const s = normalizeDate(iso);
+  if (!s) return null;
+  const [y, m, d] = s.split("-").map(Number);
+  return { y, m, d };
+}
+
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_LONG  = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function fmtDate(iso) {
+  const p = parseISO(iso);
+  if (!p) return "—";
+  return MONTHS_SHORT[p.m - 1] + " " + p.d;
+}
+function fmtDateLong(iso) {
+  const p = parseISO(iso);
+  if (!p) return "";
+  return MONTHS_LONG[p.m - 1] + " " + p.d + ", " + p.y;
+}
+function fmtTime(t) {
+  if (!t) return "";
+  const [h, m] = t.split(":").map(Number);
+  return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h >= 12 ? " PM" : " AM");
+}
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function personClass(p) {
+  if (!p) return 'both';
+  return p.toLowerCase();
+}
+function personColor(p) {
+  if (!p || p === 'Both') return '#16a34a';
+  if (p === 'Kamden') return '#2563eb';
+  if (p === 'Alyssa') return '#7c3aed';
+  return '#16a34a';
+}
+
+function selectPerson(name) {
+  ["Kamden","Alyssa","Both"].forEach(n => {
+    document.getElementById("person" + n).classList.toggle("active", n === name);
+  });
+}
+function selectEditPerson(name) {
+  ["Kamden","Alyssa","Both"].forEach(n => {
+    document.getElementById("editPerson" + n).classList.toggle("active", n === name);
+  });
+}
+
+// Boot
+document.getElementById("inputDate").value = todayISO();
+const startId = readSaved() || parseLink(location.hash);
+if (startId) { remember(startId); loadEvents(); } else { showSetup(); }
+</script>
+</body>
+</html>
