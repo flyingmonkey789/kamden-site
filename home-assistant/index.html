@@ -64,9 +64,11 @@ button:active,a:active{transform:scale(.98)}
 
 <style>
 .split{grid-template-rows:minmax(0,1fr) minmax(24rem,1fr)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+/* Meals is wider than the Shopping List; the sage panel above shares its width so the edges line up */
+.split{--meals:.58}@media (max-width:1100px){.split{--meals:.55}}
+.pair{display:grid;grid-template-columns:calc((100% - 1rem)*var(--meals)) minmax(0,1fr);gap:1rem}
 /* now, on a sage panel as wide as the Meals card, in two matching halves: a label over a large number; next, in line with the Shopping List text */
-#top{display:grid;grid-template-columns:calc(50% - .5rem) 1fr;padding:0;font-variant-numeric:tabular-nums}
+#top{display:grid;grid-template-columns:calc((100% - 1rem)*var(--meals)) minmax(0,1fr);padding:0;font-variant-numeric:tabular-nums}
 #today{display:flex;flex-direction:column;container-type:size;padding:1.5rem;background:var(--sage);color:var(--on-sage);transition:background-color .2s}#today :focus-visible{outline-color:currentColor}
 #date{display:block;font-size:1.25rem;font-weight:500;line-height:1.3}
 #now,#cond{flex:1;display:flex;flex-direction:column}
