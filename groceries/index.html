@@ -25,7 +25,7 @@ button:focus-visible{outline:2px solid var(--act);outline-offset:-2px;border-rad
 header{position:sticky;top:0;z-index:2;padding-top:env(safe-area-inset-top);background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 header div{height:44px;max-width:640px;margin:auto;padding:0 8px;display:flex;align-items:center;justify-content:flex-end}
 .act{height:44px;padding:0 12px;color:var(--act)}#done{font-weight:600}#settings svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}#settings path{stroke-width:2.4}
-main{max-width:640px;margin:auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
+main{min-height:calc(100dvh - 44px - env(safe-area-inset-top));max-width:640px;margin:auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
 #date{text-align:center;color:var(--soft);font-size:13px;line-height:18px;padding-bottom:10px}
 h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
 h2{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}
@@ -41,12 +41,9 @@ li{display:flex;align-items:flex-start;position:relative}
 .on .tick span{background:var(--fill);border-color:var(--fill)}.on .tick svg{opacity:1}
 textarea{flex:1;min-width:0;display:block;resize:none;overflow:hidden;height:44px;padding:10px 0;caret-color:var(--fill);scroll-margin:70px 0 calc(70px + env(safe-area-inset-bottom));transition:color .15s}
 .on textarea{color:var(--soft)}
-.add{display:flex;align-items:center;width:100%;height:44px;color:var(--soft);text-align:left}
-.add i{width:24px;height:24px;margin-right:12px;border:1.6px dashed var(--ring);border-radius:50%}
+.tail .tick{opacity:.45}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:2;padding-bottom:env(safe-area-inset-bottom);background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
-footer div{height:50px;max-width:640px;margin:auto;display:grid;grid-template-columns:52px 1fr 52px;align-items:center}
-#status{text-align:center;font-size:13px;line-height:18px;color:var(--soft)}
-#new{width:52px;height:50px;color:var(--act);display:grid;place-items:center}#new svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#status{height:44px;line-height:44px;text-align:center;font-size:13px;color:var(--soft)}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:3;max-width:400px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding-left:16px;border-radius:12px;background:#2C2C2E;color:#fff;font-size:15px}#toast button{color:#F5BE2E;font-weight:600}
 #setup p{color:var(--soft);margin-bottom:16px}#setup input{width:100%;height:50px;padding:0 14px;border-radius:12px;background:var(--box);margin-bottom:12px}#setup input:focus{box-shadow:0 0 0 2px var(--fill)}
 #setup .go{width:100%;height:50px;border-radius:12px;background:var(--fill);color:#1C1C1E;font-weight:600}#setup .act{width:100%}
@@ -60,8 +57,8 @@ footer div{height:50px;max-width:640px;margin:auto;display:grid;grid-template-co
 <p id="date"></p>
 <section id="note" hidden>
 <h1>Meals and groceries</h1>
-<div id="meals"><div class="head"><h2>Meals this week</h2><button class="act" data-clear="meal" hidden>Clear checked</button></div><ul data-list="meal"></ul><button class="add" data-add="meal"><i></i>Add a meal</button></div>
-<div class="head"><h2>Groceries</h2><button class="act" data-clear="food" hidden>Clear checked</button></div><ul data-list="food"></ul><button class="add" data-add="food"><i></i>Add an item</button>
+<div id="meals"><div class="head"><h2>Meals this week</h2><button class="act" data-clear="meal" hidden>Clear checked</button></div><ul data-list="meal"></ul></div>
+<div class="head"><h2>Groceries</h2><button class="act" data-clear="food" hidden>Clear checked</button></div><ul data-list="food"></ul>
 </section>
 <form id="setup" hidden>
 <h1>Connect your list</h1>
@@ -71,7 +68,7 @@ footer div{height:50px;max-width:640px;margin:auto;display:grid;grid-template-co
 <button type="button" class="act" id="back">Cancel</button><button type="button" class="act" id="off">Disconnect this device</button>
 </form>
 </main>
-<footer id="foot" hidden><div><span></span><p id="status" role="status"></p><button id="new" aria-label="Add a grocery item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div></footer>
+<footer id="foot" hidden><p id="status" role="status"></p></footer>
 <div id="toast" hidden><span></span><button class="act">Undo</button></div>
 <script src="lists.js"></script>
 <script>
@@ -83,7 +80,7 @@ if (fromHash) L.use(fromHash);
 const keepHash = () => history.replaceState(null, '', L.link ? '#' + L.link : location.pathname);
 keepHash();
 
-const rows = new Map(), drafts = new Map(), held = new Set(), timers = new Map();
+const rows = new Map(), drafts = new Map(), held = new Set(), tail = {}, timers = new Map();
 let setup = !L.link;
 
 /* ---------- Drawing: rows are kept and moved, never rebuilt, so typing survives an update from the other device ---------- */
@@ -93,12 +90,18 @@ function makeRow(id) {
   rows.set(id, li); return li;
 }
 const size = t => { t.style.height = '44px'; if (t.scrollHeight > 44) t.style.height = t.scrollHeight + 'px' };
+// Every list ends in a blank line that is always ready to type in. Once it has text it becomes an item and a new one appears.
+const lastOpen = list => L.all(list).filter(x => !x.done || held.has(x.id)).pop()?.id;
+const draftOf = (id, list) => drafts.get(id) || (tail[list] === id ? { list, after: lastOpen(list) } : undefined);
 function wanted(list) {
+  if (!tail[list] || L.find(tail[list])) tail[list] = L.newId();
   const all = L.all(list), low = x => x.done && !held.has(x.id), out = [...all.filter(x => !low(x)), ...all.filter(low)];
   for (const [id, d] of drafts) if (d.list === list && !out.some(x => x.id === id)) {
     const i = out.findIndex(x => x.id === d.after), firstLow = out.findIndex(low);
     out.splice(i >= 0 ? i + 1 : firstLow < 0 ? out.length : firstLow, 0, { id, text: '', done: false, draft: true });
   }
+  const end = out.findIndex(low);
+  out.splice(end < 0 ? out.length : end, 0, { id: tail[list], text: '', done: false, draft: true, tail: true });
   return out;
 }
 function draw() {
@@ -114,7 +117,7 @@ function draw() {
     for (const x of want) {
       const li = rows.get(x.id) || makeRow(x.id), t = li.lastChild, b = li.firstChild;
       if (at === li) at = li.nextSibling; else ul.insertBefore(li, at);
-      li.className = x.done ? 'on' : ''; b.setAttribute('aria-checked', x.done); b.setAttribute('aria-label', x.text || 'New item'); t.setAttribute('aria-label', ul.dataset.list === 'meal' ? 'Meal' : 'Grocery item');
+      li.className = x.done ? 'on' : x.tail ? 'tail' : ''; b.setAttribute('aria-checked', x.done); b.setAttribute('aria-label', x.text || 'New item'); t.setAttribute('aria-label', ul.dataset.list === 'meal' ? 'Meal' : 'Grocery item');
       if (document.activeElement !== t && !x.draft && t.value !== x.text) { t.value = x.text; }
       size(t);
     }
@@ -132,25 +135,24 @@ function draw() {
 const idOf = el => el.closest('li').dataset.id, listOf = el => el.closest('ul').dataset.list;
 function commit(t) {
   const li = t.closest('li'); if (!li) return; const id = li.dataset.id; clearTimeout(timers.get(id)); timers.delete(id);
-  const d = drafts.get(id), text = t.value.trim();
+  const d = draftOf(id, listOf(t)), text = t.value.trim();
   if (L.find(id)) { if (text) L.rename(id, text) }
   else if (d && text) { drafts.delete(id); L.add(d.list, text, d.after, id) }
 }
 function startRow(list, after) {
   const id = L.newId(); drafts.set(id, { list, after }); draw(); const t = rows.get(id).lastChild; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); return t;
 }
-// New rows go under the last unchecked one
-const startEnd = list => { const open = L.all(list).filter(x => !x.done); startRow(list, open.length ? open[open.length - 1].id : undefined) };
+function toTail(list) { draw(); const t = rows.get(tail[list]).lastChild; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); return t }
 document.addEventListener('input', e => {
   const t = e.target; if (t.tagName !== 'TEXTAREA') return;
   if (t.value.includes('\n')) { // return, or several lines pasted at once
     const list = listOf(t), cut = t.value.split('\n'), end = t.selectionStart === t.value.length || cut.length > 2;
     const plain = x => x.replace(/^\s*[-*•]\s+/, '').trim(); t.value = plain(cut[0]);
     if (!t.value && !cut.slice(1).some(x => x.trim())) { t.blur(); return } // return on an empty line ends the list
-    let after = idOf(t); commit(t); if (!L.find(after)) after = drafts.get(after)?.after;
+    let after = idOf(t); commit(t); if (!L.find(after)) after = draftOf(after, list)?.after;
     const more = cut.slice(1).map(plain); const last = end ? '' : more.pop();
     for (const x of more) if (x) after = L.add(list, x, after) || after;
-    const n = startRow(list, after); if (last) { n.value = last; n.setSelectionRange(0, 0); commit(n) }
+    const n = !last && (!after || after === lastOpen(list) || L.find(after)?.done) ? toTail(list) : startRow(list, after); if (last) { n.value = last; n.setSelectionRange(0, 0); commit(n) }
     return;
   }
   size(t); const id = idOf(t); clearTimeout(timers.get(id)); timers.set(id, setTimeout(commit, 700, t));
@@ -175,20 +177,24 @@ document.addEventListener('visibilitychange', () => { const t = document.activeE
 /* ---------- Taps ---------- */
 let undo;
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button');
+  if (!b) { // tapping empty space puts the cursor on the blank line, in the meals box or below the groceries
+    if (setup || e.target.closest('li,header,footer,#toast')) return;
+    if (e.target.closest('#meals')) toTail('meal');
+    else if (e.clientY > document.querySelector('[data-list=food]').getBoundingClientRect().bottom) toTail('food');
+    return;
+  }
   if (b.matches('.tick')) {
-    const id = idOf(b); commit(b.nextSibling); const x = L.find(id); if (!x) return;
+    const id = idOf(b); commit(b.nextSibling); const x = L.find(id); if (!x) { b.nextSibling.focus(); return }
     held.add(id); L.check(id, !x.done); setTimeout(() => { held.delete(id); draw() }, 600); // stays put for a moment, then drops to the bottom
-  } else if (b.dataset.add) startEnd(b.dataset.add);
-  else if (b.id === 'new') startEnd('food');
-  else if (b.dataset.clear) {
+  } else if (b.dataset.clear) {
     const gone = L.clearDone(b.dataset.clear), n = gone.length; $('toast').hidden = false; $('toast').firstChild.textContent = n + (n === 1 ? ' item cleared' : ' items cleared');
     $('toast').lastChild.onclick = () => { L.restore(gone); $('toast').hidden = true }; clearTimeout(undo); undo = setTimeout(() => { $('toast').hidden = true }, 6000);
   }
 });
 $('done').onclick = () => document.activeElement?.blur();
 // Safari only keeps the keyboard up if the button doesn't take focus first
-for (const i of ['done', 'new']) $(i).onmousedown = e => e.preventDefault();
+$('done').onmousedown = e => e.preventDefault();
 
 /* ---------- Connection ---------- */
 $('settings').onclick = () => { setup = true; $('off').textContent = 'Disconnect this device'; $('err').textContent = ''; draw() };
