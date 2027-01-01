@@ -94,32 +94,35 @@ button:active,a:active{transform:scale(.98)}
 <style>
 .list li{display:flex;align-items:center;height:3.5rem}
 .list li+li{border-top:1px solid var(--rule)}
-.list button[aria-pressed]{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:100%;font-size:1.25rem;font-weight:500}
-.list button[aria-pressed]>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the words edit, the rest of the row checks it off */
+.list .txt{flex:0 1 auto;height:100%;font-size:1.25rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .chk{flex:1 0 4rem;height:100%;display:flex;align-items:center;justify-content:flex-end}
+.list .edit{flex:1;height:100%;font-size:1.25rem;font-weight:500;outline:0;user-select:text;-webkit-user-select:text}.list li.editing{box-shadow:inset 0 -1px var(--link)}
+.list .del{height:100%;padding-left:1rem;color:var(--text)}
+/* whole rows only */
+#meals,#items{scroll-snap-type:y mandatory}#meals li,#items li{scroll-snap-align:start}.list.cut{flex:none;height:var(--ih)}
+#foodview{display:flex;flex-direction:column;flex:1;min-height:0}
 .tick{flex:none;order:2;width:1.75rem;height:1.75rem;border:1.5px solid var(--box);border-radius:50%;display:grid;place-items:center;color:#fff;transition:background-color .2s,border-color .2s}
 .tick .ic{width:1.125rem;height:1.125rem;stroke-width:2.6;opacity:0;transition:opacity .2s}
-.list .done button[aria-pressed]{color:var(--text);font-weight:400}
-.list .done button[aria-pressed]>span:last-child{text-decoration:line-through;text-decoration-thickness:1px}
+.list .done .txt{color:var(--text);font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
 .done .tick{background:var(--green-dark);border-color:var(--green-dark)}.done .tick .ic{opacity:1}
-#plus[aria-expanded=true] .ic{transform:rotate(45deg)}
-#add{flex:none}
-#new{width:100%;height:3.5rem;font-size:1.25rem;border-bottom:1px solid var(--box);outline:0;user-select:text;-webkit-user-select:text}
-#new:focus{border-color:var(--link)}
 input::placeholder{color:var(--text);opacity:1}
-/* whole rows only */
-#items{scroll-snap-type:y mandatory}#items li{scroll-snap-align:start}#items.cut{flex:none;height:var(--ih)}
 </style>
 <div class="pair">
-<section class="card"><div class="head"><h2>Meals</h2></div><ul id="meals" class="list scroll"></ul></section>
-<section class="card" id="groceries-card"><div class="head"><h2>Shopping List</h2><button id="plus" class="act" aria-label="Add an item" aria-expanded="false" aria-controls="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-<form id="add" hidden><input id="new" aria-label="Item to add" placeholder="New item" autocomplete="off" enterkeyhint="done" maxlength="60"></form>
-<ul id="items" class="list scroll"></ul></section>
+<section class="card"><div class="head"><h2>Meals</h2><button class="act plus" data-list="meal" aria-label="Add a meal"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div><ul id="meals" class="list scroll"></ul></section>
+<section class="card" id="groceries-card"><div id="foodview"><div class="head"><h2><button id="ltitle" aria-label="Shopping List, connection settings">Shopping List</button></h2><button class="act plus" data-list="food" aria-label="Add an item"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<ul id="items" class="list scroll"></ul></div>
+<form id="llink" class="link" hidden><div class="head"><h2>Connect Lists</h2></div>
+<p>Paste the link from the meals and groceries script. It stays on this iPad.</p>
+<div class="row"><input id="ll-url" type="text" aria-label="Lists link" placeholder="https://script.google.com/..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<p id="ll-err" class="err" role="alert"></p>
+<div class="acts"><button id="ll-save" class="go">Connect</button><button type="button" id="ll-cancel">Cancel</button><button type="button" id="ll-off" class="off">Disconnect</button></div></form></section>
 </div>
 </div>
 
 <style>
 #right{grid-template-rows:minmax(0,1fr) auto}
-#calview,#evform,#link{display:flex;flex-direction:column;height:100%;animation:in .2s}
+#calview,#evform,.link{display:flex;flex-direction:column;height:100%;animation:in .2s}
 @keyframes in{from{opacity:0}}
 #filters{display:flex;justify-content:space-between;flex:none;margin:-.5rem 0 .25rem}#filters div{display:flex;gap:.9rem}
 #filters button{height:3.5rem;color:var(--text)}#filters [aria-pressed=true]{color:var(--link);font-weight:500}
@@ -136,10 +139,10 @@ input::placeholder{color:var(--text);opacity:1}
 #list em{font-style:normal;font-weight:500;color:var(--today)}
 #list .past b{font-weight:400;color:var(--text)}
 #evform{overflow:auto;scrollbar-width:none}
-#link p{color:var(--text)}#link #l-err{color:var(--red);padding-top:.75rem}#link .acts{margin-top:1rem}#link #l-off{margin-left:auto}#link .by{margin-top:auto}#link a{color:inherit}
-#link input{flex:1;height:100%;font-size:1.0625rem;outline:0;user-select:text;-webkit-user-select:text}
-#title{height:3.5rem}
-#evform .row,#link .row{display:flex;align-items:center;gap:.5rem;flex:none;height:3.5rem;border-bottom:1px solid var(--rule)}
+.link p{color:var(--text)}.link .err{color:var(--red);padding-top:.75rem}.link .acts{margin-top:1rem}.link .off{margin-left:auto}.link .by{margin-top:auto}.link a{color:inherit}
+.link input{flex:1;height:100%;font-size:1.0625rem;outline:0;user-select:text;-webkit-user-select:text}
+#title,#ltitle{height:3.5rem}
+#evform .row,.link .row{display:flex;align-items:center;gap:.5rem;flex:none;height:3.5rem;border-bottom:1px solid var(--rule)}
 #evform .row>span:first-child{flex:1}
 #evform input:not([type=checkbox]){height:100%;outline:0;user-select:text;-webkit-user-select:text;-webkit-appearance:none}
 #evform #f-desc{flex:1}#evform #f-title{flex:1;font-size:1.25rem;font-weight:500}
@@ -165,11 +168,11 @@ input::placeholder{color:var(--text);opacity:1}
 <div id="calview"><div class="head"><h2><button id="title" aria-label="Schedule, connection settings">Schedule</button></h2><button id="newev" class="act" aria-label="Create an event"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
 <div id="filters"><div id="people" role="group" aria-label="Filter by person"></div><button id="past" aria-pressed="false" aria-label="Show past events">Past</button></div>
 <div id="lw"><ul id="list" class="scroll"></ul></div></div>
-<form id="link" hidden><div class="head"><h2>Connect Schedule</h2></div>
+<form id="link" class="link" hidden><div class="head"><h2>Connect Schedule</h2></div>
 <p>Paste the same link you used on the Schedule page. It stays on this iPad.</p>
 <div class="row"><input id="l-url" type="text" aria-label="Schedule link" placeholder="https://script.google.com/..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
-<p id="l-err" role="alert"></p>
-<div class="acts"><button id="l-save" class="go">Connect</button><button type="button" id="l-cancel" hidden>Cancel</button><button type="button" id="l-off" hidden>Disconnect</button></div>
+<p id="l-err" class="err" role="alert"></p>
+<div class="acts"><button id="l-save" class="go">Connect</button><button type="button" id="l-cancel" hidden>Cancel</button><button type="button" id="l-off" class="off" hidden>Disconnect</button></div>
 <p class="by">Weather by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
 </form>
 <form id="evform" hidden><div class="head"><h2 id="formname"></h2></div>
@@ -191,6 +194,7 @@ input::placeholder{color:var(--text);opacity:1}
 </div>
 <small id="sample" role="status"></small>
 
+<script src="../groceries/lists.js"></script>
 <script>
 {
 // The repo is public, so the link to the Google Sheet is never stored in this file. Like /schedule, the page
@@ -202,11 +206,8 @@ let scriptId=parseLink(location.hash);
 if(!scriptId)try{scriptId=parseLink(localStorage.getItem(LINK_KEY))}catch{}
 if(scriptId)remember(scriptId);
 
-/* ---------- Placeholder meals and shopping items, reset on reload ---------- */
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 let WEATHER,EVENTS;
-const MEALS=['Chicken tikka masala','Salmon and broccoli','Turkey tacos','Mushroom risotto','Homemade pizza'];
-const FOOD=['Chicken thighs','Salmon','Broccoli','Basmati rice','Tortillas','Mozzarella','Limes','Coffee','Greek yogurt'];
 const BAR={Kamden:'var(--tag-k)',Alyssa:'var(--tag-a)'};
 const PEOPLE=['Kamden','Alyssa','Both'];
 
@@ -303,46 +304,56 @@ $('evform').onsubmit=e=>{e.preventDefault();if($('f-save').disabled)return;
 document.addEventListener('pointerdown',()=>{touched=Date.now()});
 setInterval(()=>{if(touched&&Date.now()-touched>12e4&&$('evform').hidden&&$('link').hidden){touched=0;person='All';past=false;drawList();$('list').scrollTop=0}},5000);
 
-/* ---------- Checked rows: struck through and moved to the bottom; tap again to bring one back ---------- */
-const row=(label,d)=>`<li class="${d?'done':''}"><button data-k="${esc(label)}" aria-pressed="${d}">${tick}<span>${esc(label)}</span></button></li>`;
-const rows=(labels,done)=>[...labels.filter(l=>!done.includes(l)).map(l=>row(l,false)),...done.filter(l=>labels.includes(l)).map(l=>row(l,true))].join('');
-function checklist(el,draw,done){
- el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,i=done.indexOf(k),top=el.scrollTop;
-  i<0?done.push(k):done.splice(i,1);draw();el.scrollTop=top;
-  [...el.querySelectorAll('button')].find(x=>x.dataset.k===k)?.focus({preventScroll:true})};
-}
-
-/* ---------- Meals: check one when it has been made. Sample data resets on reload ---------- */
-const made=[];
-function drawMeals(){
- $('meals').innerHTML=rows(MEALS,made)||'<li><p class="sec">No meals planned.</p></li>';
-}
-checklist($('meals'),drawMeals,made);
-
-/* ---------- Shopping list ---------- */
-let items=[...FOOD];
-const got=[];
-function drawItems(){
- $('items').innerHTML=rows(items,got)||'<li><p class="sec">The list is empty. Tap + to add something.</p></li>';
- fitItems();
-}
-function fitItems(){
- const L=$('items'),box=L.parentNode,row=3.5*parseFloat(getComputedStyle(root).fontSize),H=box.getBoundingClientRect().bottom-parseFloat(getComputedStyle(box).paddingBottom)-L.getBoundingClientRect().top;
- const cut=!matchMedia('(max-width:899px),(orientation:portrait)').matches&&items.length*row>H+1;
+/* ---------- Meals and shopping list, shared with /groceries through ../groceries/lists.js ---------- */
+const UL={meal:$('meals'),food:$('items')}, EMPTY={meal:'No meals planned. Tap + to add one.',food:'The list is empty. Tap + to add something.'};
+function fitRows(L){
+ const box=L.closest('.card'),row=3.5*parseFloat(getComputedStyle(root).fontSize),H=box.getBoundingClientRect().bottom-parseFloat(getComputedStyle(box).paddingBottom)-L.getBoundingClientRect().top;
+ const cut=!matchMedia('(max-width:899px),(orientation:portrait)').matches&&L.children.length*row>H+1;
  L.classList.toggle('cut',cut);L.style.setProperty('--ih',Math.max(1,Math.floor((H+1)/row))*row+'px');
 }
-new ResizeObserver(fitItems).observe($('groceries-card'));
-checklist($('items'),drawItems,got);
-const openAdd=o=>{$('add').hidden=!o;$('plus').setAttribute('aria-expanded',o);fitItems();if(o)$('new').focus()};
-$('plus').onclick=()=>openAdd($('add').hidden);
-$('new').value=load('draft','');if($('new').value)openAdd(true);$('new').oninput=()=>save('draft',$('new').value);
-$('add').onsubmit=e=>{e.preventDefault();const t=$('new').value.trim();if(!t)return;
- const old=items.find(x=>x.toLowerCase()===t.toLowerCase());if(!old)items.unshift(t);else if(got.includes(old))got.splice(got.indexOf(old),1);
- $('new').value='';save('draft','');drawItems();$('items').scrollTop=0};
+for(const k in UL)new ResizeObserver(()=>fitRows(UL[k])).observe(UL[k].closest('.card'));
+let edit=null; // {list,id} while a row is being typed in; id is empty for a new one
+const row=x=>`<li class="${x.done?'done':''}" data-k="${esc(x.id)}"><button class="txt" aria-label="Edit ${esc(x.text)}">${esc(x.text)}</button><button class="chk" role="checkbox" aria-checked="${x.done}" aria-label="${esc(x.text)}">${tick}</button></li>`;
+function drawLists(){
+ state.lists=Lists.link&&Lists.offline?(Lists.waiting?'Lists offline, changes will sync later.':'Lists offline.'):'';status();
+ for(const k in UL){if(edit?.list===k)continue; // never redraw a list while someone types in it
+  const a=Lists.all(k),top=UL[k].scrollTop;
+  const h=Lists.link?[...a.filter(x=>!x.done),...a.filter(x=>x.done)].map(row).join('')||`<li><p class="sec">${EMPTY[k]}</p></li>`:'<li><p class="sec">Not connected yet.</p></li>';
+  if(UL[k].dataset.h!==h){UL[k].innerHTML=UL[k].dataset.h=h;UL[k].scrollTop=top}fitRows(UL[k])}
+ for(const b of document.querySelectorAll('.plus'))b.hidden=!Lists.link;
+}
+function startEdit(list,id){
+ if(edit)endEdit();
+ const ul=UL[list];let li=id&&[...ul.children].find(l=>l.dataset.k===id);
+ if(!li){if(!Lists.all(list).length)ul.innerHTML='';li=document.createElement('li');ul.insertBefore(li,ul.querySelector('.done'))}
+ edit={list,id,li};li.className='editing';ul.dataset.h='';
+ li.innerHTML=`<input class="edit" maxlength="200" autocomplete="off" enterkeyhint="${id?'done':'next'}" aria-label="${list==='meal'?'Meal':'Item'}" placeholder="${list==='meal'?'New meal':'New item'}">${id?'<button class="del">Delete</button>':''}`;
+ const i=li.firstChild;fitRows(ul);i.value=id?Lists.find(id)?.text||'':'';i.focus();li.scrollIntoView({block:'nearest'});
+ i.onblur=()=>setTimeout(()=>{if(edit?.li===li)endEdit()},120); // leaves time for a tap on Delete
+ i.onkeydown=e=>{if(e.key==='Escape')endEdit(true);if(e.key==='Enter'){e.preventDefault();const more=!id&&i.value.trim();endEdit();if(more)startEdit(list,'')}};
+ if(id)li.lastChild.onclick=()=>{endEdit(true);Lists.remove(id)};
+}
+function endEdit(drop){
+ const {list,id,li}=edit,t=li.firstChild.value.trim();edit=null;
+ if(!drop){
+  if(id)t?Lists.rename(id,t):Lists.remove(id);
+  else if(t){const old=Lists.all(list).find(x=>x.text.toLowerCase()===t.toLowerCase());if(!old)Lists.add(list,t);else if(old.done)Lists.check(old.id,false)}}
+ drawLists();
+}
+for(const k in UL)UL[k].onclick=e=>{const b=e.target.closest('button'),id=b?.closest('li').dataset.k;if(!id)return;
+ if(b.matches('.txt'))startEdit(k,id);if(b.matches('.chk'))Lists.check(id,!Lists.find(id)?.done)};
+for(const b of document.querySelectorAll('.plus'))b.onclick=()=>startEdit(b.dataset.list,'');
+const showLists=on=>{$('llink').hidden=!on;$('foodview').hidden=on;$('ll-cancel').hidden=$('ll-off').hidden=!Lists.link;$('ll-err').textContent='';$('ll-url').value='';$('ll-off').textContent='Disconnect';if(!on)fitRows(UL.food)};
+$('ltitle').onclick=()=>showLists(true);$('ll-cancel').onclick=()=>showLists(false);
+$('ll-off').onclick=()=>{if($('ll-off').textContent==='Disconnect'){$('ll-off').textContent='Confirm disconnect';return}Lists.disconnect();showLists(true)};
+$('llink').onsubmit=async e=>{e.preventDefault();if($('ll-save').disabled)return;
+ $('ll-save').disabled=true;$('ll-save').textContent='Connecting';$('ll-err').textContent='';
+ try{await Lists.connect($('ll-url').value);showLists(false)}catch(x){$('ll-err').textContent=x.message}
+ $('ll-save').disabled=false;$('ll-save').textContent='Connect'};
 
 /* ---------- Live data ---------- */
-let edits=0, lastTry=0; const state={schedule:'',weather:''};
-const status=()=>{$('sample').textContent=[state.schedule,state.weather].filter(Boolean).join(' ')};
+let edits=0, lastTry=0; const state={schedule:'',weather:'',lists:''};
+const status=()=>{$('sample').textContent=[state.schedule,state.weather,state.lists].filter(Boolean).join(' ')};
 async function getJSON(url,init){
  const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
  try{const res=await fetch(url,{...init,signal:c.signal});const text=await res.text();
@@ -405,7 +416,7 @@ if(!scriptId)showLink(true);
 const wake=()=>{if(document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
 document.addEventListener('visibilitychange',wake);document.addEventListener('pointerdown',wake,{once:true});wake();
 
-status();drawMeals();drawItems();tickClock();setInterval(tickClock,1000);
+status();showLists(!Lists.link);drawLists();Lists.start(drawLists,()=>root.dataset.time==='dark'?3e5:3e4);tickClock();setInterval(tickClock,1000);
 }
 </script>
 </body>

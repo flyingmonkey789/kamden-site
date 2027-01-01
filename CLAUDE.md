@@ -31,6 +31,11 @@ Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (ro
 - Use his copy close to word for word. Fix typos and capitalization only, and mention anything else.
 
 ## Kitchen homescreen (`home-assistant/`)
-- `home-assistant/index.html` is a standalone page at `/home-assistant`, built for a landscape iPad. Edit it directly. It has its own styles and shares nothing with the other pages.
+- `home-assistant/index.html` is a standalone page at `/home-assistant`, built for a landscape iPad. Edit it directly. It has its own styles and shares only `groceries/lists.js` with the other pages.
 - The schedule uses the same Google Sheet as `/schedule`. The page asks for the sheet link once, then keeps it in the browser (`schedule-link-id`) and after the `#` in the address. This repo is public, so never commit the sheet link, real events or an access key.
-- Weather is live from Open-Meteo (no key). Meals and the shopping list are still placeholders that reset on reload.
+- Weather is live from Open-Meteo (no key). Meals and the shopping list come from `groceries/lists.js`.
+
+## Meals and groceries (`groceries/`)
+- `groceries/index.html` is the phone page at `/groceries`, styled like a notes app with the system font and a yellow accent. `groceries/lists.js` holds the data and syncing for both it and the kitchen homescreen, so test both after changing it.
+- `groceries/Code.gs` is the Apps Script backend. It runs in its own Google Sheet, separate from the schedule. Changing it here does nothing until it is pasted in and deployed as a new version.
+- Each device keeps its own copy of the sheet link (`lists-link-id`). Never commit that link.
