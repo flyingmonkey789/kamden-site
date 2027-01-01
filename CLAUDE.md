@@ -23,7 +23,7 @@ Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (ro
 - `portfolio/index.html` is edited directly. HTML, CSS and JavaScript are all in that one file, with styles scoped under `#ks-portfolio`. Content is 900px wide and the phone breakpoint is 760px.
 - Images and video live in `portfolio/assets/`. Use relative paths and never embed them as base64.
 - Each case study is `portfolio/<name>/index.html`, served at `/portfolio/<name>`, and shares `portfolio/case-study.css`. To add one, copy an existing folder and link it from Featured Work. The write-up goes inside `.story`.
-- Section order: hero, command line, about with speaker badge, Featured Work, A Week in the Life, Speaking and Evangelism, Skills and Expertise, Technical Acumen, Content Samples, After Hours, FAQ, footer.
+- Section order: hero, "Learn about Kamden's" picker (`.learn`, four categories with typed answers in the `T` list), about with speaker badge, Featured Work, A Week in the Life, Speaking and Evangelism, Skills and Expertise, Technical Acumen, Content Samples, After Hours, FAQ, footer.
 - Colors: blue `#2F5BFF`, orange `#F0622D` (`#C55025` behind white text), green `#1FB592` (`#0F846A` behind white text), dark `#17181c`. No pastels. Section headings here use title case.
 
 ## Working with Kamden
