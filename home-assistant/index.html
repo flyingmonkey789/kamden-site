@@ -119,7 +119,7 @@ input::placeholder{color:var(--text);opacity:1}
 
 <style>
 #right{grid-template-rows:minmax(0,1fr) auto}
-#calview,#evform{display:flex;flex-direction:column;height:100%;animation:in .2s}
+#calview,#evform,#link{display:flex;flex-direction:column;height:100%;animation:in .2s}
 @keyframes in{from{opacity:0}}
 #filters{display:flex;justify-content:space-between;flex:none;margin:-.5rem 0 .25rem}#filters div{display:flex;gap:.9rem}
 #filters button{height:3.5rem;color:var(--text)}#filters [aria-pressed=true]{color:var(--link);font-weight:500}
@@ -136,7 +136,10 @@ input::placeholder{color:var(--text);opacity:1}
 #list em{font-style:normal;font-weight:500;color:var(--today)}
 #list .past b{font-weight:400;color:var(--text)}
 #evform{overflow:auto;scrollbar-width:none}
-#evform .row{display:flex;align-items:center;gap:.5rem;flex:none;height:3.5rem;border-bottom:1px solid var(--rule)}
+#link p{color:var(--text)}#link #l-err{color:var(--red);padding-top:.75rem}#link .acts{margin-top:1rem}#link #l-off{margin-left:auto}#link .by{margin-top:auto}#link a{color:inherit}
+#link input{flex:1;height:100%;font-size:1.0625rem;outline:0;user-select:text;-webkit-user-select:text}
+#title{height:3.5rem}
+#evform .row,#link .row{display:flex;align-items:center;gap:.5rem;flex:none;height:3.5rem;border-bottom:1px solid var(--rule)}
 #evform .row>span:first-child{flex:1}
 #evform input:not([type=checkbox]){height:100%;outline:0;user-select:text;-webkit-user-select:text;-webkit-appearance:none}
 #evform #f-desc{flex:1}#evform #f-title{flex:1;font-size:1.25rem;font-weight:500}
@@ -147,7 +150,7 @@ input::placeholder{color:var(--text);opacity:1}
 #f-who{display:flex;gap:1rem}#f-who button{height:3.5rem;color:var(--text)}#f-who button[aria-pressed=true]{color:var(--link);font-weight:500}
 #f-err{color:var(--red);padding-top:.5rem}#f-err:empty{display:none}
 .acts{display:flex;flex:none;align-items:center;gap:1rem;margin-top:auto;padding-top:.5rem}.acts button{height:3.5rem;color:var(--text)}.acts button:disabled{opacity:.5}
-.acts #f-save{background:var(--primary);color:var(--on-primary);font-weight:500;padding:0 1.5rem;border-radius:1.75rem}.acts #f-del{margin-left:auto}
+.acts #f-save,.acts .go{background:var(--primary);color:var(--on-primary);font-weight:500;padding:0 1.5rem;border-radius:1.75rem}.acts #f-del{margin-left:auto}
 /* the one dark card */
 #launch{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1.5rem;border-radius:1rem;background:var(--focus-card)}
 /* added to the Home Screen: the iPad status bar already takes the top margin, so add only a little */
@@ -159,9 +162,16 @@ input::placeholder{color:var(--text);opacity:1}
 </style>
 <div class="col" id="right">
 <section class="card" aria-label="Schedule">
-<div id="calview"><div class="head"><h2>Schedule</h2><button id="newev" class="act" aria-label="Create an event"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="calview"><div class="head"><h2><button id="title" aria-label="Schedule, connection settings">Schedule</button></h2><button id="newev" class="act" aria-label="Create an event"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
 <div id="filters"><div id="people" role="group" aria-label="Filter by person"></div><button id="past" aria-pressed="false" aria-label="Show past events">Past</button></div>
 <div id="lw"><ul id="list" class="scroll"></ul></div></div>
+<form id="link" hidden><div class="head"><h2>Connect Schedule</h2></div>
+<p>Paste the same link you used on the Schedule page. It stays on this iPad.</p>
+<div class="row"><input id="l-url" type="text" aria-label="Schedule link" placeholder="https://script.google.com/..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<p id="l-err" role="alert"></p>
+<div class="acts"><button id="l-save" class="go">Connect</button><button type="button" id="l-cancel" hidden>Cancel</button><button type="button" id="l-off" hidden>Disconnect</button></div>
+<p class="by">Weather by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+</form>
 <form id="evform" hidden><div class="head"><h2 id="formname"></h2></div>
 <div class="row"><input id="f-title" aria-label="Event name" placeholder="Event name" autocomplete="off" maxlength="80"></div>
 <div class="row"><span>For</span><div id="f-who" role="group" aria-label="Who it is for"></div></div>
@@ -183,27 +193,19 @@ input::placeholder{color:var(--text);opacity:1}
 
 <script>
 {
-// With a config.js beside this page it runs on live weather and the shared schedule. Without one it shows sample data.
-const CFG=window.KITCHEN_CONFIG||{}, LIVE=/^https:/.test(CFG.scriptUrl||'');
+// The repo is public, so the link to the Google Sheet is never stored in this file. Like /schedule, the page
+// asks for it once, then keeps it in this browser and after the # in the address, so a Home Screen icon keeps it too.
+const LINK_KEY='schedule-link-id';
+const parseLink=t=>{t=String(t||'').trim();const m=t.match(/\/macros\/s\/([\w-]+)/)||t.match(/#([\w-]+)$/)||t.match(/^([\w-]+)$/);return m&&m[1].length>=30?m[1]:''};
+const remember=id=>{try{localStorage.setItem(LINK_KEY,id)}catch{}history.replaceState(null,'','#'+id)};
+let scriptId=parseLink(location.hash);
+if(!scriptId)try{scriptId=parseLink(localStorage.getItem(LINK_KEY))}catch{}
+if(scriptId)remember(scriptId);
 
-/* ---------- Sample data. Each block is what a backend call will replace. ---------- */
+/* ---------- Placeholder meals and shopping items, reset on reload ---------- */
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
-// Weather for Cary, NC. sky: sun | part | cloud | rain
-// hours: from midnight today, 48 of them. days: sky, high, low, date, chance of rain; today first
-let WEATHER={sky:'part',text:'Partly cloudy',hi:57,lo:38,rain:10,wind:8,sunset:'17:12',hours:[41,40,40,39,39,38,38,38,40,43,47,50,53,55,57,56,54,51,49,47,46,45,44,43,42,42,41,41,42,42,43,43,44,46,49,52,55,57,59,58,56,54,52,50,49,48,47,46],
- days:[['part',57,38,,10],['part',59,41,,15],['rain',52,44,,80],['sun',50,31,,5],['sun',53,30,,0],['cloud',56,37,,20],['part',58,40,,10]]};
-// Same fields the shared-schedule Apps Script returns from ?action=list
-const SAMPLE=[
- {title:'Oil change',date:day(-3),startTime:'08:00',endTime:'09:00',person:'Kamden'},
- {title:'Dinner with friends',date:day(0),startTime:'18:30',endTime:'21:00',person:'Both',description:'Bring dessert'},
- {title:'Farmers market',date:day(1),startTime:'09:00',endTime:'10:30',person:'Both'},
- {title:'Haircut',date:day(1),startTime:'13:15',endTime:'14:00',person:'Kamden'},
- {title:'Dentist',date:day(3),startTime:'08:30',endTime:'09:30',person:'Alyssa',description:'Bring insurance card'},
- {title:'Work trip',date:day(5),endDate:day(7),allDay:'true',person:'Kamden',description:'Back Friday evening'},
- {title:'Book club',date:day(6),startTime:'19:00',endTime:'20:30',person:'Alyssa'},
- {title:'Vet appointment',date:day(9),startTime:'16:00',endTime:'16:30',person:'Both'}];
-let EVENTS;
-const MEALS=CFG.meals||['Chicken tikka masala','Salmon and broccoli','Turkey tacos','Mushroom risotto','Homemade pizza'];
+let WEATHER,EVENTS;
+const MEALS=['Chicken tikka masala','Salmon and broccoli','Turkey tacos','Mushroom risotto','Homemade pizza'];
 const FOOD=['Chicken thighs','Salmon','Broccoli','Basmati rice','Tortillas','Mozzarella','Limes','Coffee','Greek yogurt'];
 const BAR={Kamden:'var(--tag-k)',Alyssa:'var(--tag-a)'};
 const PEOPLE=['Kamden','Alyssa','Both'];
@@ -221,8 +223,8 @@ const tick=`<span class="tick">${use('check')}</span>`;
 const SKY={sun:'Sunny',part:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',storm:'Storms',fog:'Fog'};
 
 /* ---------- Clock, sky and weather ---------- */
-if(LIVE)WEATHER=load('live.weather.v3',null);
-EVENTS=LIVE?load('live.events',[]):load('events.v3',SAMPLE.map((e,i)=>({id:'s'+i,...e})));
+WEATHER=load('live.weather.v3',null);
+EVENTS=scriptId?load('live.events',[]):[];
 let preview=null, shownDay='', sel, touched=0;
 function tickClock(){
  const n=new Date(), h=n.getHours();
@@ -230,7 +232,7 @@ function tickClock(){
  if($('clock').dataset.v!==c){$('clock').innerHTML=c;$('clock').dataset.v=c;if(shownDay)drawWeather()}
  const mode=preview||(h>=21||h<6?'dark':'light');
  if(root.dataset.time!==mode){root.dataset.time=mode;document.querySelector('meta[name=theme-color]').content=mode==='dark'?'#0E0F11':'#F3F3F1'}
- if(shownDay!==n.toDateString()){shownDay=n.toDateString();$('date').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});sel=day(0);drawWeather();drawList();if(LIVE)refresh()}
+ if(shownDay!==n.toDateString()){shownDay=n.toDateString();$('date').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});sel=day(0);drawWeather();drawList();refresh()}
 }
 function drawWeather(){
  const w=WEATHER;if(!w){$('cond').textContent='Loading weather';return}
@@ -283,8 +285,8 @@ const busy=(on,label)=>{for(const i of ['f-save','f-cancel','f-del'])$(i).disabl
 async function commit(action,v,done){
  busy(true,action==='delete'?'':'Saving');$('f-err').textContent='';
  try{
-  if(LIVE){const res=await api(action,v);if(action==='add')v.id=String(res.id||'new');edits++}
-  done();save(LIVE?'live.events':'events.v3',EVENTS);closeForm();if(LIVE)loadEvents();
+  const res=await api(action,v);if(action==='add')v.id=String(res.id||'new');edits++;
+  done();save('live.events',EVENTS);closeForm();loadEvents();
  }catch(e){$('f-err').textContent=(action==='delete'?'Not deleted. ':'Not saved. ')+e.message}
  busy(false);
 }
@@ -299,7 +301,7 @@ $('evform').onsubmit=e=>{e.preventDefault();if($('f-save').disabled)return;
  commit(editing?'update':'add',body,()=>{EVENTS=EVENTS.filter(x=>x.id!==v.id).concat({...v,id:body.id||v.id});})};
 // After two minutes untouched, the list goes back to everyone, upcoming, from the top
 document.addEventListener('pointerdown',()=>{touched=Date.now()});
-setInterval(()=>{if(touched&&Date.now()-touched>12e4&&$('evform').hidden){touched=0;person='All';past=false;drawList();$('list').scrollTop=0}},5000);
+setInterval(()=>{if(touched&&Date.now()-touched>12e4&&$('evform').hidden&&$('link').hidden){touched=0;person='All';past=false;drawList();$('list').scrollTop=0}},5000);
 
 /* ---------- Checked rows: struck through and moved to the bottom; tap again to bring one back ---------- */
 const row=(label,d)=>`<li class="${d?'done':''}"><button data-k="${esc(label)}" aria-pressed="${d}">${tick}<span>${esc(label)}</span></button></li>`;
@@ -311,20 +313,18 @@ function checklist(el,draw,done){
 }
 
 /* ---------- Meals: check one when it has been made. Sample data resets on reload ---------- */
-const made=LIVE?load('live.made.v2',[]):[];
+const made=[];
 function drawMeals(){
  $('meals').innerHTML=rows(MEALS,made)||'<li><p class="sec">No meals planned.</p></li>';
- if(LIVE)save('live.made.v2',made);
 }
 checklist($('meals'),drawMeals,made);
 
 /* ---------- Shopping list ---------- */
-let items=LIVE?load('live.items',[]).map(x=>x.t):[...FOOD];
-const got=LIVE?load('live.got',[]):[];
+let items=[...FOOD];
+const got=[];
 function drawItems(){
  $('items').innerHTML=rows(items,got)||'<li><p class="sec">The list is empty. Tap + to add something.</p></li>';
  fitItems();
- if(LIVE){save('live.items',items.map(t=>({t})));save('live.got',got)}
 }
 function fitItems(){
  const L=$('items'),box=L.parentNode,row=3.5*parseFloat(getComputedStyle(root).fontSize),H=box.getBoundingClientRect().bottom-parseFloat(getComputedStyle(box).paddingBottom)-L.getBoundingClientRect().top;
@@ -342,7 +342,7 @@ $('add').onsubmit=e=>{e.preventDefault();const t=$('new').value.trim();if(!t)ret
 
 /* ---------- Live data ---------- */
 let edits=0, lastTry=0; const state={schedule:'',weather:''};
-const status=()=>{$('sample').textContent=!LIVE?'':[state.schedule,state.weather].filter(Boolean).join(' ')||'Weather by Open-Meteo.com'};
+const status=()=>{$('sample').textContent=[state.schedule,state.weather].filter(Boolean).join(' ')};
 async function getJSON(url,init){
  const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
  try{const res=await fetch(url,{...init,signal:c.signal});const text=await res.text();
@@ -352,7 +352,7 @@ async function getJSON(url,init){
 }
 // Same calls the Schedule app makes: GET for list, POST with a JSON body for the rest
 async function api(action,data){
- const u=new URL(CFG.scriptUrl);u.searchParams.set('action',action);if(CFG.accessKey)u.searchParams.set('key',CFG.accessKey);
+ const u='https://script.google.com/macros/s/'+scriptId+'/exec?action='+action;
  const res=await getJSON(u,data?{method:'POST',body:JSON.stringify(data)}:{cache:'no-store'});
  if(!res.ok)throw new Error(res.error||'The sheet refused the change.');return res;
 }
@@ -360,6 +360,7 @@ const normDate=v=>{const t=String(v??'').trim();if(/^\d{4}-\d{2}-\d{2}/.test(t))
 const normTime=v=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(v??''));return m?m[1].padStart(2,'0')+':'+m[2]:''};
 const ago=()=>{const t=load('live.at',0);return t?`Schedule offline, last updated ${new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:'Schedule could not be reached.'};
 async function loadEvents(){
+ if(!scriptId)return;
  const mark=edits;
  try{
   const res=await api('list');if(mark!==edits)return; // something was saved meanwhile; that save reloads
@@ -370,7 +371,7 @@ async function loadEvents(){
 }
 const WMO=c=>c<2?['sun','Clear']:c===2?['part','Partly cloudy']:c===3?['cloud','Cloudy']:c<50?['fog','Fog']:c<58?['rain','Drizzle']:c<70?['rain','Rain']:c<80||c===85||c===86?['snow','Snow']:c<85?['rain','Showers']:['storm','Storms'];
 async function loadWeather(){
- const {latitude:la=35.7915,longitude:lo=-78.7811}=CFG;
+ const la=35.7915,lo=-78.7811; // Cary, NC
  try{
   const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=8`);
   const R=Math.round,[sky,text]=WMO(d.current.weather_code),D=d.daily,night=!d.current.is_day;
@@ -380,10 +381,25 @@ async function loadWeather(){
  status();
 }
 function refresh(){lastTry=Date.now();loadEvents();loadWeather()}
-if(LIVE){
- setInterval(loadEvents,5*6e4);setInterval(loadWeather,15*6e4);addEventListener('online',refresh);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastTry>3e4)refresh()});
-}
+setInterval(loadEvents,5*6e4);setInterval(loadWeather,15*6e4);addEventListener('online',refresh);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastTry>3e4)refresh()});
+
+/* ---------- Connect this device to the schedule ---------- */
+const showLink=on=>{$('link').hidden=!on;$('calview').hidden=on;$('l-cancel').hidden=$('l-off').hidden=!scriptId;$('l-err').textContent='';$('l-url').value='';$('l-off').textContent='Disconnect';if(!on)drawList()};
+$('title').onclick=()=>showLink(true);$('l-cancel').onclick=()=>showLink(false);
+$('l-off').onclick=()=>{
+ if($('l-off').textContent==='Disconnect'){$('l-off').textContent='Confirm disconnect';return}
+ scriptId='';EVENTS=[];edits++;state.schedule='';status();
+ try{for(const k of [LINK_KEY,'kitchen.live.events','kitchen.live.at'])localStorage.removeItem(k)}catch{}
+ history.replaceState(null,'',location.pathname);showLink(true)};
+$('link').onsubmit=async e=>{e.preventDefault();
+ const id=parseLink($('l-url').value),before=scriptId;if($('l-save').disabled)return;
+ if(!id){$('l-err').textContent="That doesn't look like a schedule link. Copy the whole link and try again.";return}
+ $('l-save').disabled=true;$('l-save').textContent='Connecting';$('l-err').textContent='';
+ try{scriptId=id;await api('list');remember(id);edits++;EVENTS=[];showLink(false);loadEvents()}
+ catch{scriptId=before;$('l-err').textContent="Couldn't connect. Check the link and your connection, then try again."}
+ $('l-save').disabled=false;$('l-save').textContent='Connect'};
+if(!scriptId)showLink(true);
 
 /* ---------- Keep the iPad awake while this is on screen ---------- */
 const wake=()=>{if(document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};

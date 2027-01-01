@@ -32,4 +32,5 @@ Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (ro
 
 ## Kitchen homescreen (`home-assistant/`)
 - `home-assistant/index.html` is a standalone page at `/home-assistant`, built for a landscape iPad. Edit it directly. It has its own styles and shares nothing with the other pages.
-- It shows sample data unless `window.KITCHEN_CONFIG` is set. This repo is public, so never commit the sheet link or access key.
+- The schedule uses the same Google Sheet as `/schedule`. The page asks for the sheet link once, then keeps it in the browser (`schedule-link-id`) and after the `#` in the address. This repo is public, so never commit the sheet link, real events or an access key.
+- Weather is live from Open-Meteo (no key). Meals and the shopping list are still placeholders that reset on reload.
