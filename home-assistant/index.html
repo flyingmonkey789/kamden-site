@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F3F3F1">
 <meta name="apple-mobile-web-app-title" content="Kitchen">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap">
 <style>
 /* Design system: home dashboard. 1rem is 16px on an 11-inch iPad and never smaller, so 15px stays the floor.
    One meaning per color: black selected or primary, green done, clay today, slate blue Kamden, ochre Alyssa. The last three are muted to sit with the sage panel. */
@@ -126,14 +126,14 @@ input::placeholder{color:var(--text);opacity:1}
 #lw{flex:1;overflow:hidden}
 #list{height:var(--lh,100%);scroll-snap-type:y mandatory}
 #list li{height:var(--row,4.25rem);scroll-snap-align:start}
-/* date and details first, title below; a 3px bar in the person's color, split in two when it is for both */
+/* timed item: a 3px bar in the person's color, split in two when it is for both */
 #list button{position:relative;display:block;width:100%;padding-left:1rem;line-height:1.35}
 #list button::before{content:"";position:absolute;left:0;top:.2rem;bottom:.2rem;width:3px;border-radius:2px;background:var(--c,var(--box))}
 #list .both::before{background:var(--tag-k);bottom:50%;border-radius:2px 2px 0 0}
 #list .both::after{content:"";position:absolute;left:0;top:50%;bottom:.2rem;width:3px;border-radius:0 0 2px 2px;background:var(--tag-a)}
-#list b{display:block;font-size:1.25rem;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list b{display:block;font-size:1.25rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #list small{display:block;font-size:1.0625rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list em{font-style:normal;font-size:1.1875rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-right:.5rem}#list .now{color:var(--today)}#list .past em{font-weight:500;color:var(--text)}
+#list em{font-style:normal;font-weight:500;color:var(--today)}
 #list .past b{font-weight:400;color:var(--text)}
 #evform{overflow:auto;scrollbar-width:none}
 #link p{color:var(--text)}#link #l-err{color:var(--red);padding-top:.75rem}#link .acts{margin-top:1rem}#link #l-off{margin-left:auto}#link .by{margin-top:auto}#link a{color:inherit}
@@ -254,7 +254,7 @@ function drawList(){
  $('list').innerHTML=ev.map(e=>{
   const st=time(e.startTime),en=time(e.endTime),when=String(e.allDay)==='true'?'all day':!en?st:st.slice(-2)===en.slice(-2)?st.slice(0,-3)+' to '+en:st+' to '+en;
   const now=e.date<=today&&last(e)>=today,date=last(e)>e.date?short(e.date)+' to '+(last(e).slice(0,7)===e.date.slice(0,7)?+last(e).slice(8):short(last(e))):e.date===today?'Today':short(e.date);
-  return `<li><button data-id="${esc(e.id)}" class="${last(e)<today?'past ':''}${e.person==='Both'?'both':''}" style="--c:${BAR[e.person]||'var(--box)'}"><small><em class="${now?'now':''}">${date}</em>${when?(when[0].toUpperCase()+when.slice(1))+', ':''}${esc(e.person)}</small><b>${esc(e.title)}</b></button></li>`}).join('')||'<li><p class="sec">No events to show.</p></li>';
+  return `<li><button data-id="${esc(e.id)}" class="${last(e)<today?'past ':''}${e.person==='Both'?'both':''}" style="--c:${BAR[e.person]||'var(--box)'}"><b>${esc(e.title)}</b><small>${now?`<em>${date}</em>`:date}${when?', '+when:''}, ${esc(e.person)}</small></button></li>`}).join('')||'<li><p class="sec">No events to show.</p></li>';
  fit();
 }
 function fit(){
