@@ -24,7 +24,7 @@ button{cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:2px solid var(--act);outline-offset:-2px;border-radius:10px}
 header{position:sticky;top:0;z-index:2;padding-top:env(safe-area-inset-top);background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 header div{height:44px;max-width:640px;margin:auto;padding:0 8px;display:flex;align-items:center;justify-content:flex-end}
-.act{height:44px;padding:0 12px;color:var(--act)}#done{font-weight:600}#settings svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}#settings path{stroke-width:2.4}
+.act{height:44px;padding:0 12px;color:var(--act)}#done{font-weight:600}#refresh{margin-right:auto;font-size:15px}#settings svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}#settings path{stroke-width:2.4}
 main{min-height:calc(100dvh - 44px - env(safe-area-inset-top));max-width:640px;margin:auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
 #date{text-align:center;color:var(--soft);font-size:13px;line-height:18px;padding-bottom:10px}
 h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
@@ -52,7 +52,7 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:2;padding-bottom:env(safe-
 </style>
 </head>
 <body>
-<header><div><button id="settings" class="act" aria-label="Connection settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01"/></svg></button><button id="done" class="act" hidden>Done</button></div></header>
+<header><div><button id="refresh" class="act">Refresh page</button><button id="settings" class="act" aria-label="Connection settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01"/></svg></button><button id="done" class="act" hidden>Done</button></div></header>
 <main>
 <p id="date"></p>
 <section id="note" hidden>
@@ -207,6 +207,8 @@ document.addEventListener('click', e => {
     $('toast').lastChild.onclick = () => { L.restore(gone); $('toast').hidden = true }; clearTimeout(undo); undo = setTimeout(() => { $('toast').hidden = true }, 6000);
   }
 });
+// Saves the line being typed first. Anything not synced yet is already kept on the device and goes out after the reload.
+$('refresh').onclick = () => { document.activeElement?.blur(); location.reload() };
 $('done').onclick = () => document.activeElement?.blur();
 // Safari only keeps the keyboard up if the button doesn't take focus first
 $('done').onmousedown = e => e.preventDefault();
