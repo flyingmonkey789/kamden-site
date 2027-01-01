@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F3F3F1">
 <meta name="apple-mobile-web-app-title" content="Kitchen">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap">
 <style>
@@ -18,6 +19,7 @@ html{font-size:clamp(16px,min(1.356vw,1.95vh),20px)}
 :root{color-scheme:light;--blue:#2F5BFF;--green:#1FC7A0;--orange:#FF5A1F;--purple:#7B5CFF;--yellow:#F5B73B;--red:#E5533D;--green-dark:#0F846A;--orange-dark:#C55025;--ink:#111111;--text:#555555;--line:#E6E6E6;--panel:#F3F3F1;--dark:#17181C;--dark-text:#B4B8BF;--dark-line:#34363D;--white:#FFFFFF;
 --page:var(--panel);--surface:var(--white);--pill:var(--white);--box:#A3A3A0;--rule:var(--line);--focus-card:var(--dark);--sage:#5B755D;--on-sage:#FFFFFF;--on-sage-soft:#DBE5DA;--sage-line:#7D927E;--tag-k:#4A6C8C;--tag-a:#D3A24C;--today:#B0573A;--primary:var(--dark);--on-primary:#FFFFFF;--link:var(--ink)}
 [data-time=dark]{color-scheme:dark;--ink:#E9E9E7;--text:#B4B8BF;--line:#34363D;--rule:#34363D;--page:#0E0F11;--surface:#17181C;--pill:#34363D;--focus-card:#202227;--sage:#2E3B30;--on-sage:#DFE5DD;--on-sage-soft:#A5B3A4;--sage-line:#4A5A4C;--tag-k:#7FA3C4;--tag-a:#DDB566;--today:#E39A7E;--primary:#E9E9E7;--on-primary:#17181C;--box:#6B6F78;--link:#E9E9E7;--orange-dark:#FF8A5C}
+html{background:var(--page)}
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
 body{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/2fr 1fr;gap:1rem;padding:max(2rem,env(safe-area-inset-top)) 2rem max(2rem,env(safe-area-inset-bottom));background:var(--page);color:var(--ink);font:400 1.0625rem/1.35 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:none;user-select:none;-webkit-user-select:none}
@@ -148,6 +150,8 @@ input::placeholder{color:var(--text);opacity:1}
 .acts #f-save{background:var(--primary);color:var(--on-primary);font-weight:500;padding:0 1.5rem;border-radius:1.75rem}.acts #f-del{margin-left:auto}
 /* the one dark card */
 #launch{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1.5rem;border-radius:1rem;background:var(--focus-card)}
+/* added to the Home Screen: the iPad status bar already takes the top margin, so add only a little */
+@media (display-mode:standalone){body{padding-top:calc(env(safe-area-inset-top) + .5rem)}}
 @media (max-width:899px),(orientation:portrait){
  body{height:auto;overflow:auto;grid-template:none/minmax(0,1fr)}
  .split,#right{grid-template-rows:auto}.scroll{overflow:visible}#lw,#list{height:auto}#calview,#evform{min-height:34rem}#sample{position:static}#top{min-height:22.25rem}}
@@ -218,13 +222,14 @@ const SKY={sun:'Sunny',part:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Sno
 
 /* ---------- Clock, sky and weather ---------- */
 if(LIVE)WEATHER=load('live.weather.v3',null);
-EVENTS=LIVE?load('live.events',[]):load('events.v2',SAMPLE.map((e,i)=>({id:'s'+i,...e})));
+EVENTS=LIVE?load('live.events',[]):load('events.v3',SAMPLE.map((e,i)=>({id:'s'+i,...e})));
 let preview=null, shownDay='', sel, touched=0;
 function tickClock(){
  const n=new Date(), h=n.getHours();
  const c=`${h%12||12}:${String(n.getMinutes()).padStart(2,'0')}<small>${h<12?'AM':'PM'}</small>`;
  if($('clock').dataset.v!==c){$('clock').innerHTML=c;$('clock').dataset.v=c;if(shownDay)drawWeather()}
- root.dataset.time=preview||(h>=21||h<6?'dark':'light');
+ const mode=preview||(h>=21||h<6?'dark':'light');
+ if(root.dataset.time!==mode){root.dataset.time=mode;document.querySelector('meta[name=theme-color]').content=mode==='dark'?'#0E0F11':'#F3F3F1'}
  if(shownDay!==n.toDateString()){shownDay=n.toDateString();$('date').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});sel=day(0);drawWeather();drawList();if(LIVE)refresh()}
 }
 function drawWeather(){
@@ -246,7 +251,7 @@ function drawList(){
  const ev=EVENTS.filter(e=>(past||last(e)>=today)&&(person==='All'||e.person===person)).sort((a,b)=>(a.date+(a.startTime||'')).localeCompare(b.date+(b.startTime||'')));
  $('list').innerHTML=ev.map(e=>{
   const st=time(e.startTime),en=time(e.endTime),when=String(e.allDay)==='true'?'all day':!en?st:st.slice(-2)===en.slice(-2)?st.slice(0,-3)+' to '+en:st+' to '+en;
-  const now=e.date<=today&&last(e)>=today,date=last(e)>e.date?short(e.date)+' to '+short(last(e)):e.date===today?'Today':short(e.date);
+  const now=e.date<=today&&last(e)>=today,date=last(e)>e.date?short(e.date)+' to '+(last(e).slice(0,7)===e.date.slice(0,7)?+last(e).slice(8):short(last(e))):e.date===today?'Today':short(e.date);
   return `<li><button data-id="${esc(e.id)}" class="${last(e)<today?'past ':''}${e.person==='Both'?'both':''}" style="--c:${BAR[e.person]||'var(--box)'}"><b>${esc(e.title)}</b><small>${now?`<em>${date}</em>`:date}${when?', '+when:''}, ${esc(e.person)}</small></button></li>`}).join('')||'<li><p class="sec">No events to show.</p></li>';
  fit();
 }
@@ -279,7 +284,7 @@ async function commit(action,v,done){
  busy(true,action==='delete'?'':'Saving');$('f-err').textContent='';
  try{
   if(LIVE){const res=await api(action,v);if(action==='add')v.id=String(res.id||'new');edits++}
-  done();save(LIVE?'live.events':'events.v2',EVENTS);closeForm();if(LIVE)loadEvents();
+  done();save(LIVE?'live.events':'events.v3',EVENTS);closeForm();if(LIVE)loadEvents();
  }catch(e){$('f-err').textContent=(action==='delete'?'Not deleted. ':'Not saved. ')+e.message}
  busy(false);
 }
