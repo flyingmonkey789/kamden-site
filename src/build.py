@@ -229,5 +229,5 @@ html=f"""<!DOCTYPE html>
 OPT_MAIN='<div class="role" aria-live="polite"><div class="role-item on"><span class="role-pill" style="--c:#F0673A;">Currently</span><span class="role-text">PMM @ Axonius</span></div><div class="role-item"><span class="role-pill" style="--c:#2F5BFF;">Previously</span><span class="role-text">PMM @ Cisco Meraki</span></div></div>'
 META=OPT_MAIN
 out=html.replace('{META}',META)
-open(os.path.join(HERE,'..','index.html'),'w').write(out)
+open(os.path.join(HERE,'..','previous.html'),'w').write(out)
 build_writing(notes, os.path.join(HERE,'..'), out)

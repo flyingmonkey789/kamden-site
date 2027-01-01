@@ -1,19 +1,25 @@
 # kamden-site
 
-Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (root).
+Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (root). What is on `main` is live, so make changes on a branch and merge when Kamden approves.
 
-## How the site is built
-- `index.html` and `writing/*.html` are generated. Never edit them by hand.
-- Edit copy, layout and styles in `src/build.py`; edit the project list and cover art in `src/covers.py`.
-- Writing entries live in the `notes` list in `src/build.py`. Each one gets an article page at `writing/<slug>.html`, built by `src/writing.py` (template, slugs) with cover art from `src/thumbs.py`. Article body copy goes in `src/writing.py`.
-- Regenerate with `python3 src/build.py`, then commit `index.html` together with the source change.
-- Images live in `assets/` and are referenced by relative path (for example `assets/kamden.jpg`).
+## Homepage
+- `index.html` is the homepage. Edit it directly: HTML, CSS and JavaScript are all in this one file, with no build step.
+- All styles are scoped under `#ks-portfolio`. Content is 900px wide (`.wrap`), and the phone breakpoint is 760px.
+- Images and video live in `assets/` and are referenced by relative path. Never embed them as base64.
+- Section order: hero, command line, about with speaker badge (`.about-split`), Featured Work (`.work`), A Week in the Life (`.week`), Speaking and Evangelism (`.speak`), Skills and Expertise (`.bg`), Technical Acumen (`.tech`, with pop-ups), Content Samples (`.samples`), After Hours (`.ooo`), FAQ (`.faq`), footer.
+
+## Previous homepage
+- `previous.html` and `writing/*.html` are the earlier site. They are generated, so don't edit them by hand.
+- Edit `src/build.py`, `src/covers.py`, `src/thumbs.py` or `src/writing.py`, then run `python3 src/build.py`. It never touches `index.html`.
 
 ## Before committing
-- Open the page at desktop (1280px) and phone (390px) widths and check that nothing overflows sideways and there are no console errors.
+- Open the page at desktop (1280px) and phone (390px) widths. Check that nothing overflows sideways and there are no console errors.
 - Keep `<meta name="robots" content="noindex, nofollow">` until Kamden says the site is ready to go public.
 
+## Working with Kamden
+- When he asks for options or variations, show them separately. Don't change `index.html` until he picks one.
+- Use his copy close to word for word. Fix typos and capitalization only, and mention anything else.
+
 ## Style rules
-- Font: Inter. Accent blue `#2F5BFF`. Body text Ramp-style: weight 400, line-height 1.6.
-- Sentence case, plain language, no em dashes.
-- New pages go in the repo root (or a folder) as their own `.html` files and should reuse the same header, colors and footer.
+- Font: Inter. Blue `#2F5BFF`, orange `#F0622D` (`#C55025` behind white text), green `#1FB592` (`#0F846A` behind white text), dark `#17181c`. No pastels.
+- Title case for section headings. Plain language, no em dashes.
