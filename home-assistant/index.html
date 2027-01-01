@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kitchen homescreen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Always-on kitchen homescreen for an iPad in landscape: the date, clock and weather on a sage panel, white cards for the forecast, the schedule, this week's meals and a shopping list, and one dark card with white pill buttons for Google, Spotify, YouTube and Netflix. Calm, mostly white, gray and black with small touches of color. A family dashboard or wall display.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kitchen">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap">
+<style>
+/* Design system: home dashboard. 1rem is 16px on an 11-inch iPad and never smaller, so 15px stays the floor.
+   One meaning per color: black selected or primary, green done, clay today, slate blue Kamden, ochre Alyssa. The last three are muted to sit with the sage panel. */
+html{font-size:clamp(16px,min(1.356vw,1.95vh),20px)}
+:root{color-scheme:light;--blue:#2F5BFF;--green:#1FC7A0;--orange:#FF5A1F;--purple:#7B5CFF;--yellow:#F5B73B;--red:#E5533D;--green-dark:#0F846A;--orange-dark:#C55025;--ink:#111111;--text:#555555;--line:#E6E6E6;--panel:#F3F3F1;--dark:#17181C;--dark-text:#B4B8BF;--dark-line:#34363D;--white:#FFFFFF;
+--page:var(--panel);--surface:var(--white);--pill:var(--white);--box:#A3A3A0;--rule:var(--line);--focus-card:var(--dark);--sage:#5B755D;--on-sage:#FFFFFF;--on-sage-soft:#DBE5DA;--sage-line:#7D927E;--tag-k:#4A6C8C;--tag-a:#D3A24C;--today:#B0573A;--primary:var(--dark);--on-primary:#FFFFFF;--link:var(--ink)}
+[data-time=dark]{color-scheme:dark;--ink:#E9E9E7;--text:#B4B8BF;--line:#34363D;--rule:#34363D;--page:#0E0F11;--surface:#17181C;--pill:#34363D;--focus-card:#202227;--sage:#2E3B30;--on-sage:#DFE5DD;--on-sage-soft:#A5B3A4;--sage-line:#4A5A4C;--tag-k:#7FA3C4;--tag-a:#DDB566;--today:#E39A7E;--primary:#E9E9E7;--on-primary:#17181C;--box:#6B6F78;--link:#E9E9E7;--orange-dark:#FF8A5C}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+body{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/2fr 1fr;gap:1rem;padding:max(2rem,env(safe-area-inset-top)) 2rem max(2rem,env(safe-area-inset-bottom));background:var(--page);color:var(--ink);font:400 1.0625rem/1.35 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:none;user-select:none;-webkit-user-select:none}
+.col{display:grid;gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:calc(1.5rem - 1px);display:flex;flex-direction:column;overflow:hidden}
+ul{list-style:none;padding:0}
+h2{font-size:1.5rem;font-weight:400;line-height:1.2;letter-spacing:-.02em}
+.head{display:flex;align-items:center;justify-content:space-between;height:3.5rem;margin-top:-.75rem;flex:none}
+button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0}
+button{cursor:pointer;text-align:left;touch-action:manipulation}
+button,a,.card,body{transition:background-color .2s,color .2s,opacity .2s}
+button:active,a:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:.5rem}
+.ic{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.act{width:3.5rem;height:3.5rem;margin-right:-1rem;display:grid;place-items:center}
+.pill{display:flex;align-items:center;justify-content:center;gap:.5rem;height:3.5rem;border-radius:1.75rem;background:var(--pill);color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04)}
+.sec{color:var(--text)}
+.scroll{flex:1;overflow:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active,a:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-part" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="M20 12h2" /> <path d="m19.07 4.93-1.41 1.41" /> <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" /> <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 14v6" /> <path d="M8 14v6" /> <path d="M12 16v6" /></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M8 15h.01" /> <path d="M8 19h.01" /> <path d="M12 17h.01" /> <path d="M12 21h.01" /> <path d="M16 15h.01" /> <path d="M16 19h.01" /></symbol>
+<symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /> <path d="m13 12-3 5h4l-3 5" /></symbol>
+<symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 17H7" /> <path d="M17 21H9" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+<symbol id="i-moonpart" viewBox="0 0 24 24"><path d="M10.188 8.5A6 6 0 0 1 16 4a1 1 0 0 0 6 6 6 6 0 0 1-3 5.197" /> <path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /> <circle cx="6" cy="18" r="3" /> <circle cx="18" cy="16" r="3" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polygon points="10 8 16 12 10 16 10 8" /></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" /> <polyline points="17 2 12 7 7 2" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+</svg>
+
+<style>
+.split{grid-template-rows:minmax(0,1fr) minmax(24rem,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+/* now, on a sage panel as wide as the Meals card, in two matching halves: a label over a large number; next, in line with the Shopping List text */
+#top{display:grid;grid-template-columns:calc(50% - .5rem) 1fr;padding:0;font-variant-numeric:tabular-nums}
+#today{display:flex;flex-direction:column;container-type:size;padding:1.5rem;background:var(--sage);color:var(--on-sage);transition:background-color .2s}#today :focus-visible{outline-color:currentColor}
+#date{display:block;font-size:1.25rem;font-weight:500;line-height:1.3}
+#now,#cond{flex:1;display:flex;flex-direction:column}
+#cond{justify-content:flex-end;border-top:1px solid var(--sage-line)}
+#cond .lb span{text-transform:capitalize}
+#cond .lb{display:flex;justify-content:space-between;align-items:center;font-size:1.25rem;font-weight:500;line-height:1.3}
+#clock,#cond b{display:block;font-size:min(5.5rem,30cqh,28.5cqw);font-weight:400;line-height:1;letter-spacing:-.03em;margin:.35rem 0 0 -.25rem;white-space:nowrap}
+#clock small{font-size:1.25rem;letter-spacing:0;color:var(--on-sage-soft);margin-left:.5rem}
+#next{display:flex;flex-direction:column;padding:1.5rem 1.5rem 1.5rem 2.5rem}
+#facts{display:flex;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+#facts b{display:block;font-size:1.25rem;font-weight:500;line-height:1.3}
+#facts span{color:var(--text)}
+#days{flex:1;display:flex;flex-direction:column;margin-bottom:-.5rem}
+#days li{flex:1;display:grid;grid-template-columns:3.5rem 1fr auto 3rem;align-items:center;font-size:1.25rem}
+#days li+li{border-top:1px solid var(--rule)}
+#days .ic{color:var(--text)}#days .hi{font-weight:500}#days .lo{text-align:right;font-size:1.0625rem;color:var(--text)}
+#sample{position:fixed;left:2rem;bottom:.35rem;font-size:.9375rem;color:var(--text)}
+</style>
+<div class="col split">
+<section id="top" class="card" aria-label="Time and weather">
+<div id="today"><button id="now" aria-label="Preview light and dark"><span id="date"></span><span id="clock"></span></button><div id="cond"></div></div>
+<div id="next"><div id="facts"></div><ul id="days" aria-label="Next few days"></ul></div>
+</section>
+
+<style>
+.list li{display:flex;align-items:center;height:3.5rem}
+.list li+li{border-top:1px solid var(--rule)}
+.list button[aria-pressed]{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:100%;font-size:1.25rem;font-weight:500}
+.list button[aria-pressed]>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick{flex:none;order:2;width:1.75rem;height:1.75rem;border:1.5px solid var(--box);border-radius:50%;display:grid;place-items:center;color:#fff;transition:background-color .2s,border-color .2s}
+.tick .ic{width:1.125rem;height:1.125rem;stroke-width:2.6;opacity:0;transition:opacity .2s}
+.list .done button[aria-pressed]{color:var(--text);font-weight:400}
+.list .done button[aria-pressed]>span:last-child{text-decoration:line-through;text-decoration-thickness:1px}
+.done .tick{background:var(--green-dark);border-color:var(--green-dark)}.done .tick .ic{opacity:1}
+#plus[aria-expanded=true] .ic{transform:rotate(45deg)}
+#add{flex:none}
+#new{width:100%;height:3.5rem;font-size:1.25rem;border-bottom:1px solid var(--box);outline:0;user-select:text;-webkit-user-select:text}
+#new:focus{border-color:var(--link)}
+input::placeholder{color:var(--text);opacity:1}
+/* whole rows only */
+#items{scroll-snap-type:y mandatory}#items li{scroll-snap-align:start}#items.cut{flex:none;height:var(--ih)}
+</style>
+<div class="pair">
+<section class="card"><div class="head"><h2>Meals</h2></div><ul id="meals" class="list scroll"></ul></section>
+<section class="card" id="groceries-card"><div class="head"><h2>Shopping List</h2><button id="plus" class="act" aria-label="Add an item" aria-expanded="false" aria-controls="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<form id="add" hidden><input id="new" aria-label="Item to add" placeholder="New item" autocomplete="off" enterkeyhint="done" maxlength="60"></form>
+<ul id="items" class="list scroll"></ul></section>
+</div>
+</div>
+
+<style>
+#right{grid-template-rows:minmax(0,1fr) auto}
+#calview,#evform{display:flex;flex-direction:column;height:100%;animation:in .2s}
+@keyframes in{from{opacity:0}}
+#filters{display:flex;justify-content:space-between;flex:none;margin:-.5rem 0 .25rem}#filters div{display:flex;gap:.9rem}
+#filters button{height:3.5rem;color:var(--text)}#filters [aria-pressed=true]{color:var(--link);font-weight:500}
+#lw{flex:1;overflow:hidden}
+#list{height:var(--lh,100%);scroll-snap-type:y mandatory}
+#list li{height:var(--row,4.25rem);scroll-snap-align:start}
+/* timed item: a 3px bar in the person's color, split in two when it is for both */
+#list button{position:relative;display:block;width:100%;padding-left:1rem;line-height:1.35}
+#list button::before{content:"";position:absolute;left:0;top:.2rem;bottom:.2rem;width:3px;border-radius:2px;background:var(--c,var(--box))}
+#list .both::before{background:var(--tag-k);bottom:50%;border-radius:2px 2px 0 0}
+#list .both::after{content:"";position:absolute;left:0;top:50%;bottom:.2rem;width:3px;border-radius:0 0 2px 2px;background:var(--tag-a)}
+#list b{display:block;font-size:1.25rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list small{display:block;font-size:1.0625rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list em{font-style:normal;font-weight:500;color:var(--today)}
+#list .past b{font-weight:400;color:var(--text)}
+#evform{overflow:auto;scrollbar-width:none}
+#evform .row{display:flex;align-items:center;gap:.5rem;flex:none;height:3.5rem;border-bottom:1px solid var(--rule)}
+#evform .row>span:first-child{flex:1}
+#evform input:not([type=checkbox]){height:100%;outline:0;user-select:text;-webkit-user-select:text;-webkit-appearance:none}
+#evform #f-desc{flex:1}#evform #f-title{flex:1;font-size:1.25rem;font-weight:500}
+#evform input[type=date]{width:8rem}#evform input[type=time]{width:6.25rem}#evform ::-webkit-calendar-picker-indicator{margin:0;opacity:.45}
+#evform .row:focus-within{border-color:var(--link)}
+#f-all{appearance:none;-webkit-appearance:none;width:1.75rem;height:1.75rem;border:1.5px solid var(--box);border-radius:50%}
+#f-all:checked{background:var(--green-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/62% no-repeat;border-color:var(--green-dark)}
+#f-who{display:flex;gap:1rem}#f-who button{height:3.5rem;color:var(--text)}#f-who button[aria-pressed=true]{color:var(--link);font-weight:500}
+#f-err{color:var(--red);padding-top:.5rem}#f-err:empty{display:none}
+.acts{display:flex;flex:none;align-items:center;gap:1rem;margin-top:auto;padding-top:.5rem}.acts button{height:3.5rem;color:var(--text)}.acts button:disabled{opacity:.5}
+.acts #f-save{background:var(--primary);color:var(--on-primary);font-weight:500;padding:0 1.5rem;border-radius:1.75rem}.acts #f-del{margin-left:auto}
+/* the one dark card */
+#launch{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1.5rem;border-radius:1rem;background:var(--focus-card)}
+@media (max-width:899px),(orientation:portrait){
+ body{height:auto;overflow:auto;grid-template:none/minmax(0,1fr)}
+ .split,#right{grid-template-rows:auto}.scroll{overflow:visible}#lw,#list{height:auto}#calview,#evform{min-height:34rem}#sample{position:static}#top{min-height:22.25rem}}
+@media (max-width:600px){body{padding:1rem}#top,.pair{grid-template-columns:minmax(0,1fr)}#today{height:22rem}#next{padding-left:1.5rem}#days li{height:3rem}}
+</style>
+<div class="col" id="right">
+<section class="card" aria-label="Schedule">
+<div id="calview"><div class="head"><h2>Schedule</h2><button id="newev" class="act" aria-label="Create an event"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="filters"><div id="people" role="group" aria-label="Filter by person"></div><button id="past" aria-pressed="false" aria-label="Show past events">Past</button></div>
+<div id="lw"><ul id="list" class="scroll"></ul></div></div>
+<form id="evform" hidden><div class="head"><h2 id="formname"></h2></div>
+<div class="row"><input id="f-title" aria-label="Event name" placeholder="Event name" autocomplete="off" maxlength="80"></div>
+<div class="row"><span>For</span><div id="f-who" role="group" aria-label="Who it is for"></div></div>
+<label class="row"><span>All day</span><input type="checkbox" id="f-all"></label>
+<div class="row"><span>Starts</span><input type="date" id="f-date" aria-label="Start date"><input type="time" id="f-start" aria-label="Start time" step="900"></div>
+<div class="row"><span>Ends</span><input type="date" id="f-enddate" aria-label="End date"><input type="time" id="f-end" aria-label="End time" step="900"></div>
+<div class="row"><input id="f-desc" aria-label="Notes" placeholder="Notes" autocomplete="off" maxlength="1000"></div>
+<p id="f-err" role="alert"></p>
+<div class="acts"><button id="f-save">Save</button><button type="button" id="f-cancel">Cancel</button><button type="button" id="f-del">Delete</button></div>
+</form></section>
+<nav id="launch" aria-label="Quick launch">
+<a class="pill" href="https://www.google.com/"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Google</a>
+<a class="pill" href="https://open.spotify.com/"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Spotify</a>
+<a class="pill" href="https://www.youtube.com/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>YouTube</a>
+<a class="pill" href="https://www.netflix.com/"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg>Netflix</a>
+</nav>
+</div>
+<small id="sample" role="status"></small>
+
+<script>
+{
+// With a config.js beside this page it runs on live weather and the shared schedule. Without one it shows sample data.
+const CFG=window.KITCHEN_CONFIG||{}, LIVE=/^https:/.test(CFG.scriptUrl||'');
+
+/* ---------- Sample data. Each block is what a backend call will replace. ---------- */
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+// Weather for Cary, NC. sky: sun | part | cloud | rain
+// hours: from midnight today, 48 of them. days: sky, high, low, date, chance of rain; today first
+let WEATHER={sky:'part',text:'Partly cloudy',hi:57,lo:38,rain:10,wind:8,sunset:'17:12',hours:[41,40,40,39,39,38,38,38,40,43,47,50,53,55,57,56,54,51,49,47,46,45,44,43,42,42,41,41,42,42,43,43,44,46,49,52,55,57,59,58,56,54,52,50,49,48,47,46],
+ days:[['part',57,38,,10],['part',59,41,,15],['rain',52,44,,80],['sun',50,31,,5],['sun',53,30,,0],['cloud',56,37,,20],['part',58,40,,10]]};
+// Same fields the shared-schedule Apps Script returns from ?action=list
+const SAMPLE=[
+ {title:'Oil change',date:day(-3),startTime:'08:00',endTime:'09:00',person:'Kamden'},
+ {title:'Dinner with friends',date:day(0),startTime:'18:30',endTime:'21:00',person:'Both',description:'Bring dessert'},
+ {title:'Farmers market',date:day(1),startTime:'09:00',endTime:'10:30',person:'Both'},
+ {title:'Haircut',date:day(1),startTime:'13:15',endTime:'14:00',person:'Kamden'},
+ {title:'Dentist',date:day(3),startTime:'08:30',endTime:'09:30',person:'Alyssa',description:'Bring insurance card'},
+ {title:'Work trip',date:day(5),endDate:day(7),allDay:'true',person:'Kamden',description:'Back Friday evening'},
+ {title:'Book club',date:day(6),startTime:'19:00',endTime:'20:30',person:'Alyssa'},
+ {title:'Vet appointment',date:day(9),startTime:'16:00',endTime:'16:30',person:'Both'}];
+let EVENTS;
+const MEALS=CFG.meals||['Chicken tikka masala','Salmon and broccoli','Turkey tacos','Mushroom risotto','Homemade pizza'];
+const FOOD=['Chicken thighs','Salmon','Broccoli','Basmati rice','Tortillas','Mozzarella','Limes','Coffee','Greek yogurt'];
+const BAR={Kamden:'var(--tag-k)',Alyssa:'var(--tag-a)'};
+const PEOPLE=['Kamden','Alyssa','Both'];
+
+/* ---------- Helpers ---------- */
+const $=i=>document.getElementById(i), root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('kitchen.'+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('kitchen.'+k,JSON.stringify(v))}catch{}};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(d,o)=>d.toLocaleDateString('en-US',o);
+const time=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' AM':' PM')};
+const use=(k,l)=>`<svg class="ic" ${l?`role="img" aria-label="${l}"`:'aria-hidden="true"'}><use href="#i-${k}"/></svg>`;
+const tick=`<span class="tick">${use('check')}</span>`;
+const SKY={sun:'Sunny',part:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',storm:'Storms',fog:'Fog'};
+
+/* ---------- Clock, sky and weather ---------- */
+if(LIVE)WEATHER=load('live.weather.v3',null);
+EVENTS=LIVE?load('live.events',[]):load('events.v2',SAMPLE.map((e,i)=>({id:'s'+i,...e})));
+let preview=null, shownDay='', sel, touched=0;
+function tickClock(){
+ const n=new Date(), h=n.getHours();
+ const c=`${h%12||12}:${String(n.getMinutes()).padStart(2,'0')}<small>${h<12?'AM':'PM'}</small>`;
+ if($('clock').dataset.v!==c){$('clock').innerHTML=c;$('clock').dataset.v=c;if(shownDay)drawWeather()}
+ root.dataset.time=preview||(h>=21||h<6?'dark':'light');
+ if(shownDay!==n.toDateString()){shownDay=n.toDateString();$('date').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});sel=day(0);drawWeather();drawList();if(LIVE)refresh()}
+}
+function drawWeather(){
+ const w=WEATHER;if(!w){$('cond').textContent='Loading weather';return}
+ const n=new Date(),x=n.getHours()+n.getMinutes()/60,h=Math.floor(x),H=w.hours,at=H[h]+(H[h+1]-H[h])*(x-h);
+ $('cond').innerHTML=`<div class="lb"><span>${esc(w.text)}</span>${use(w.sky)}</div><b>${Math.round(w.temp??at)}°</b>`;
+ $('facts').innerHTML=[[Math.round(w.feels??at-2)+'°','Feels like'],[w.rain+'%','Rain'],[time(w.sunset),'Sunset']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+ $('days').innerHTML=w.days.slice(1,5).map(([s,a,b,d],i)=>`<li><span>${fmt(parse(d||day(i+1)),{weekday:'short'})}</span>${use(s,SKY[s])}<span class="hi" aria-label="High ${a}°">${a}°</span><span class="lo" aria-label="Low ${b}°">${b}°</span></li>`).join('');
+}
+// Tap the clock: dark, light, then back to automatic (dark from 9 PM to 6 AM)
+$('now').onclick=()=>{const o=['dark','light',null];preview=o[(o.indexOf(preview)+1)%3];tickClock()};
+
+/* ---------- Right: the schedule, as in the Schedule app ---------- */
+let person='All', past=false;
+function drawList(){
+ const today=day(0), last=e=>e.endDate||e.date, short=d=>fmt(parse(d),{month:'short',day:'numeric'});
+ $('people').innerHTML=['All',...PEOPLE].map(n=>`<button data-n="${n}" aria-pressed="${n===person}">${n}</button>`).join('');
+ $('past').setAttribute('aria-pressed',past);
+ const ev=EVENTS.filter(e=>(past||last(e)>=today)&&(person==='All'||e.person===person)).sort((a,b)=>(a.date+(a.startTime||'')).localeCompare(b.date+(b.startTime||'')));
+ $('list').innerHTML=ev.map(e=>{
+  const st=time(e.startTime),en=time(e.endTime),when=String(e.allDay)==='true'?'all day':!en?st:st.slice(-2)===en.slice(-2)?st.slice(0,-3)+' to '+en:st+' to '+en;
+  const now=e.date<=today&&last(e)>=today,date=last(e)>e.date?short(e.date)+' to '+short(last(e)):e.date===today?'Today':short(e.date);
+  return `<li><button data-id="${esc(e.id)}" class="${last(e)<today?'past ':''}${e.person==='Both'?'both':''}" style="--c:${BAR[e.person]||'var(--box)'}"><b>${esc(e.title)}</b><small>${now?`<em>${date}</em>`:date}${when?', '+when:''}, ${esc(e.person)}</small></button></li>`}).join('')||'<li><p class="sec">No events to show.</p></li>';
+ fit();
+}
+function fit(){
+ const H=$('lw').clientHeight,L=$('list'),n=L.children.length,rem=parseFloat(getComputedStyle(root).fontSize),min=4.1*rem;
+ if(!H)return;
+ const flow=matchMedia('(max-width:899px),(orientation:portrait)').matches,more=!flow&&n*min>H,space=H,k=Math.floor(space/min),row=more?space/k:min;
+ L.style.setProperty('--row',row+'px');L.style.setProperty('--lh',more?row*k+'px':flow?'auto':'100%');
+}
+new ResizeObserver(fit).observe($('lw'));
+$('people').onclick=e=>{const b=e.target.closest('button');if(b){person=b.dataset.n;drawList();$('people').querySelector(`[data-n="${person}"]`).focus({preventScroll:true})}};
+$('past').onclick=()=>{past=!past;drawList();$('list').scrollTop=0};
+let editing=null,who='Both';
+const drawWho=()=>{$('f-who').innerHTML=PEOPLE.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===who}">${n}</button>`).join('')};
+$('f-who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.n;drawWho()}};
+const times=()=>{$('f-start').hidden=$('f-end').hidden=$('f-all').checked};$('f-all').onchange=times;
+function openForm(e){
+ editing=e||null;$('formname').textContent=e?'Edit event':'New event';$('f-err').textContent='';
+ $('f-title').value=e?.title||'';who=e?.person||'Both';$('f-all').checked=String(e?.allDay)==='true';
+ $('f-date').value=e?.date||sel;$('f-enddate').value=e?.endDate||e?.date||sel;$('f-start').value=e?.startTime||'';$('f-end').value=e?.endTime||'';$('f-desc').value=e?.description||'';$('f-del').textContent='Delete';
+ $('f-del').hidden=!e;drawWho();times();$('calview').hidden=true;$('evform').hidden=false;if(!e)$('f-title').focus();
+}
+const closeForm=()=>{$('evform').hidden=true;$('calview').hidden=false;drawList()};
+$('newev').onclick=()=>openForm();$('f-cancel').onclick=closeForm;
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)openForm(EVENTS.find(x=>x.id===b.dataset.id))};
+$('f-date').onchange=()=>{if($('f-enddate').value<$('f-date').value)$('f-enddate').value=$('f-date').value};
+const busy=(on,label)=>{for(const i of ['f-save','f-cancel','f-del'])$(i).disabled=on;$('f-save').textContent=on&&label?label:'Save'};
+// Writes to the sheet first when live; the screen only changes once that worked
+async function commit(action,v,done){
+ busy(true,action==='delete'?'':'Saving');$('f-err').textContent='';
+ try{
+  if(LIVE){const res=await api(action,v);if(action==='add')v.id=String(res.id||'new');edits++}
+  done();save(LIVE?'live.events':'events.v2',EVENTS);closeForm();if(LIVE)loadEvents();
+ }catch(e){$('f-err').textContent=(action==='delete'?'Not deleted. ':'Not saved. ')+e.message}
+ busy(false);
+}
+$('f-del').onclick=()=>{
+ if($('f-del').textContent==='Delete'){$('f-del').textContent='Confirm delete';return}
+ const id=editing.id;commit('delete',{id},()=>{EVENTS=EVENTS.filter(x=>x.id!==id)})};
+$('evform').onsubmit=e=>{e.preventDefault();if($('f-save').disabled)return;
+ const all=$('f-all').checked,d=$('f-date').value,v={id:editing?.id||'e'+Date.now(),title:$('f-title').value.trim(),person:who,date:d,endDate:$('f-enddate').value||d,allDay:all,startTime:all?'':$('f-start').value,endTime:all?'':$('f-end').value,description:$('f-desc').value.trim()};
+ const err=!v.title?'Add an event name.':!d?'Pick a start date.':v.endDate<d||(v.endDate===d&&v.startTime&&v.endTime&&v.endTime<v.startTime)?'The end is before the start.':'';
+ $('f-err').textContent=err;if(err)return;
+ const body={...v};if(!editing)delete body.id;
+ commit(editing?'update':'add',body,()=>{EVENTS=EVENTS.filter(x=>x.id!==v.id).concat({...v,id:body.id||v.id});})};
+// After two minutes untouched, the list goes back to everyone, upcoming, from the top
+document.addEventListener('pointerdown',()=>{touched=Date.now()});
+setInterval(()=>{if(touched&&Date.now()-touched>12e4&&$('evform').hidden){touched=0;person='All';past=false;drawList();$('list').scrollTop=0}},5000);
+
+/* ---------- Checked rows: struck through and moved to the bottom; tap again to bring one back ---------- */
+const row=(label,d)=>`<li class="${d?'done':''}"><button data-k="${esc(label)}" aria-pressed="${d}">${tick}<span>${esc(label)}</span></button></li>`;
+const rows=(labels,done)=>[...labels.filter(l=>!done.includes(l)).map(l=>row(l,false)),...done.filter(l=>labels.includes(l)).map(l=>row(l,true))].join('');
+function checklist(el,draw,done){
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,i=done.indexOf(k),top=el.scrollTop;
+  i<0?done.push(k):done.splice(i,1);draw();el.scrollTop=top;
+  [...el.querySelectorAll('button')].find(x=>x.dataset.k===k)?.focus({preventScroll:true})};
+}
+
+/* ---------- Meals: check one when it has been made. Sample data resets on reload ---------- */
+const made=LIVE?load('live.made.v2',[]):[];
+function drawMeals(){
+ $('meals').innerHTML=rows(MEALS,made)||'<li><p class="sec">No meals planned.</p></li>';
+ if(LIVE)save('live.made.v2',made);
+}
+checklist($('meals'),drawMeals,made);
+
+/* ---------- Shopping list ---------- */
+let items=LIVE?load('live.items',[]).map(x=>x.t):[...FOOD];
+const got=LIVE?load('live.got',[]):[];
+function drawItems(){
+ $('items').innerHTML=rows(items,got)||'<li><p class="sec">The list is empty. Tap + to add something.</p></li>';
+ fitItems();
+ if(LIVE){save('live.items',items.map(t=>({t})));save('live.got',got)}
+}
+function fitItems(){
+ const L=$('items'),box=L.parentNode,row=3.5*parseFloat(getComputedStyle(root).fontSize),H=box.getBoundingClientRect().bottom-parseFloat(getComputedStyle(box).paddingBottom)-L.getBoundingClientRect().top;
+ const cut=!matchMedia('(max-width:899px),(orientation:portrait)').matches&&items.length*row>H+1;
+ L.classList.toggle('cut',cut);L.style.setProperty('--ih',Math.max(1,Math.floor((H+1)/row))*row+'px');
+}
+new ResizeObserver(fitItems).observe($('groceries-card'));
+checklist($('items'),drawItems,got);
+const openAdd=o=>{$('add').hidden=!o;$('plus').setAttribute('aria-expanded',o);fitItems();if(o)$('new').focus()};
+$('plus').onclick=()=>openAdd($('add').hidden);
+$('new').value=load('draft','');if($('new').value)openAdd(true);$('new').oninput=()=>save('draft',$('new').value);
+$('add').onsubmit=e=>{e.preventDefault();const t=$('new').value.trim();if(!t)return;
+ const old=items.find(x=>x.toLowerCase()===t.toLowerCase());if(!old)items.unshift(t);else if(got.includes(old))got.splice(got.indexOf(old),1);
+ $('new').value='';save('draft','');drawItems();$('items').scrollTop=0};
+
+/* ---------- Live data ---------- */
+let edits=0, lastTry=0; const state={schedule:'',weather:''};
+const status=()=>{$('sample').textContent=!LIVE?'':[state.schedule,state.weather].filter(Boolean).join(' ')||'Weather by Open-Meteo.com'};
+async function getJSON(url,init){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+ try{const res=await fetch(url,{...init,signal:c.signal});const text=await res.text();
+  try{return JSON.parse(text)}catch{throw new Error('The sheet sent an unexpected reply.')}}
+ catch(e){throw e.message==='The sheet sent an unexpected reply.'?e:new Error('Check the connection and try again.')}
+ finally{clearTimeout(t)}
+}
+// Same calls the Schedule app makes: GET for list, POST with a JSON body for the rest
+async function api(action,data){
+ const u=new URL(CFG.scriptUrl);u.searchParams.set('action',action);if(CFG.accessKey)u.searchParams.set('key',CFG.accessKey);
+ const res=await getJSON(u,data?{method:'POST',body:JSON.stringify(data)}:{cache:'no-store'});
+ if(!res.ok)throw new Error(res.error||'The sheet refused the change.');return res;
+}
+const normDate=v=>{const t=String(v??'').trim();if(/^\d{4}-\d{2}-\d{2}/.test(t))return t.slice(0,10);const d=new Date(t);return t&&!isNaN(d)?d.toISOString().slice(0,10):''};
+const normTime=v=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(v??''));return m?m[1].padStart(2,'0')+':'+m[2]:''};
+const ago=()=>{const t=load('live.at',0);return t?`Schedule offline, last updated ${new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}.`:'Schedule could not be reached.'};
+async function loadEvents(){
+ const mark=edits;
+ try{
+  const res=await api('list');if(mark!==edits)return; // something was saved meanwhile; that save reloads
+  EVENTS=(res.events||[]).map(e=>{const date=normDate(e.date),end=normDate(e.endDate);return {id:String(e.id),title:String(e.title||'Untitled'),date,endDate:end>date?end:date,startTime:normTime(e.startTime),endTime:normTime(e.endTime),allDay:String(e.allDay).toLowerCase()==='true',description:String(e.description||''),person:String(e.person||e['']||'Both')}}).filter(e=>e.date);
+  save('live.events',EVENTS);save('live.at',Date.now());state.schedule='';if(!$('calview').hidden)drawList();
+ }catch{state.schedule=ago()}
+ status();
+}
+const WMO=c=>c<2?['sun','Clear']:c===2?['part','Partly cloudy']:c===3?['cloud','Cloudy']:c<50?['fog','Fog']:c<58?['rain','Drizzle']:c<70?['rain','Rain']:c<80||c===85||c===86?['snow','Snow']:c<85?['rain','Showers']:['storm','Storms'];
+async function loadWeather(){
+ const {latitude:la=35.7915,longitude:lo=-78.7811}=CFG;
+ try{
+  const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=8`);
+  const R=Math.round,[sky,text]=WMO(d.current.weather_code),D=d.daily,night=!d.current.is_day;
+  WEATHER={temp:R(d.current.temperature_2m),sky:night&&sky==='sun'?'moon':night&&sky==='part'?'moonpart':sky,text,hi:R(D.temperature_2m_max[0]),lo:R(D.temperature_2m_min[0]),feels:R(d.current.apparent_temperature),wind:R(d.current.wind_speed_10m),rain:D.precipitation_probability_max[0]??0,sunset:D.sunset[0].slice(11,16),hours:d.hourly.temperature_2m.slice(0,48),days:D.time.slice(0,7).map((t,i)=>[WMO(D.weather_code[i])[0],R(D.temperature_2m_max[i]),R(D.temperature_2m_min[i]),t,D.precipitation_probability_max[i]??0])};
+  save('live.weather.v3',WEATHER);state.weather='';drawWeather();
+ }catch{state.weather='Weather could not be updated.';if(!WEATHER)$('cond').textContent='Weather unavailable'}
+ status();
+}
+function refresh(){lastTry=Date.now();loadEvents();loadWeather()}
+if(LIVE){
+ setInterval(loadEvents,5*6e4);setInterval(loadWeather,15*6e4);addEventListener('online',refresh);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastTry>3e4)refresh()});
+}
+
+/* ---------- Keep the iPad awake while this is on screen ---------- */
+const wake=()=>{if(document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
+document.addEventListener('visibilitychange',wake);document.addEventListener('pointerdown',wake,{once:true});wake();
+
+status();drawMeals();drawItems();tickClock();setInterval(tickClock,1000);
+}
+</script>
+</body>
+</html>

@@ -29,3 +29,7 @@ Static personal site for Kamden Schewitz, served by GitHub Pages from `main` (ro
 ## Working with Kamden
 - When he asks for options or variations, show them separately. Don't change a page until he picks one.
 - Use his copy close to word for word. Fix typos and capitalization only, and mention anything else.
+
+## Kitchen homescreen (`home-assistant/`)
+- `home-assistant/index.html` is a standalone page at `/home-assistant`, built for a landscape iPad. Edit it directly. It has its own styles and shares nothing with the other pages.
+- It shows sample data unless `window.KITCHEN_CONFIG` is set. This repo is public, so never commit the sheet link or access key.
