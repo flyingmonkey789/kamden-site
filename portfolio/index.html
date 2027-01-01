@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kamden Schewitz</title>
+  <meta name="description" content="Product marketer based in Raleigh, NC. Experience across infrastructure and cybersecurity." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="https://kamden.io/favicon.svg?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', Arial, sans-serif; background: #ffffff; color: #111111; min-height: 100vh; overflow-x: hidden; }
+    #ks-portfolio, #ks-portfolio * { box-sizing: border-box; }
+    #ks-portfolio { font-family: 'Inter', Arial, sans-serif; color: #111111; line-height: 1.5; }
+    #ks-portfolio .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 40px; }
+    @media (max-width: 600px) {
+      #ks-portfolio .wrap { padding: 0 20px; }
+    }
+
+    /* HERO */
+    #ks-portfolio .hero { display: flex; align-items: center; gap: 56px; padding-top: 68px; }
+    #ks-portfolio .hero-text { flex: 1; min-width: 0; }
+    #ks-portfolio .hero-text h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 18px; }
+    #ks-portfolio .hero-text p { font-size: 15px; font-weight: 300; line-height: 1.8; color: #555; }
+    #ks-portfolio .hero-photo { width: 180px; height: 180px; min-width: 180px; border-radius: 12px; background: #f0f0f0; overflow: hidden; }
+    #ks-portfolio .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 520px) {
+      #ks-portfolio .hero { flex-direction: column-reverse; align-items: flex-start; gap: 24px; padding-top: 44px; }
+      #ks-portfolio .hero-photo { width: 88px; height: 88px; min-width: 88px; border-radius: 8px; }
+    }
+
+    /* HERO FLIP */
+    #ks-portfolio .hero-sub { font-size: 15px; font-weight: 300; line-height: 1.7; color: #555; margin-bottom: 18px; }
+    @media (min-width: 769px) {
+      #ks-portfolio .hero-sub { max-width: 540px; text-wrap: balance; }
+      #ks-portfolio .hero-photo { width: 220px; height: 220px; min-width: 220px; }
+    }
+    #ks-portfolio .flip-wrap { height: 34px; overflow: hidden; margin-top: 18px; }
+    #ks-portfolio .flip-track { display: flex; flex-direction: column; animation: ksFlip 7s steps(1) infinite; }
+    #ks-portfolio .flip-item { height: 34px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #ks-portfolio .flip-badge { font-size: 13px; font-weight: 500; padding: 5px 14px; border-radius: 999px; letter-spacing: 0.01em; }
+    #ks-portfolio .flip-badge-current { background: #FF5A1F; color: #fff; }
+    #ks-portfolio .flip-badge-prev { background: #2F5BFF; color: #fff; }
+    #ks-portfolio .flip-text { font-size: 15px; font-weight: 500; color: #111; }
+    @keyframes ksFlip { 0% { transform: translateY(0); } 47% { transform: translateY(0); } 50% { transform: translateY(-34px); } 97% { transform: translateY(-34px); } 100% { transform: translateY(0); } }
+
+    /* HERO SOCIAL LINKS */
+    #ks-portfolio .hero-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+    #ks-portfolio .hero-social a { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 13px; border: 1px solid #dcdcdc; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1; color: #222; text-decoration: none; white-space: nowrap; transition: background 0.18s ease, border-color 0.18s ease; }
+    #ks-portfolio .hero-social a:hover { background: #f7f7f5; border-color: #bbb; }
+    #ks-portfolio .hero-social a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+    #ks-portfolio .hero-social svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+    /* DIVIDER */
+    #ks-portfolio .rule { border: none; border-top: 1px solid #e6e6e6; margin: 48px 0 0; }
+
+    /* TERMINAL */
+    #ks-portfolio .terminal-wrap { padding-top: 48px; }
+    #ks-portfolio .terminal { position: relative; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #dcdcd8; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 14px 32px rgba(0,0,0,0.06); }
+    #ks-portfolio .terminal-header { position: relative; display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: linear-gradient(180deg, #232326, #18181b); border-bottom: 1px solid #111; }
+    #ks-portfolio .terminal-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    #ks-portfolio .terminal-title { position: absolute; left: 50%; transform: translateX(-50%); font-family: 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #8a8a8f; white-space: nowrap; }
+    #ks-portfolio .terminal-body { padding: 20px 24px; min-height: 160px; font-family: 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace; font-size: 13px; line-height: 1.85; color: #333; background-color: #f3f3f1; background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0); background-size: 16px 16px; }
+    #ks-portfolio .terminal-body pre { white-space: pre-wrap; word-break: break-word; margin: 0; font-family: inherit; }
+    #ks-portfolio .terminal-cursor { display: inline-block; width: 8px; height: 15px; background: #2F5BFF; border-radius: 1px; vertical-align: text-bottom; margin-left: 2px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    #ks-portfolio .terminal-prompt { color: #aaa; }
+    #ks-portfolio .tk-orange { color: #E5491A; font-weight: 500; }
+    #ks-portfolio .tk-blue { color: #2F5BFF; font-weight: 500; }
+    #ks-portfolio .tk-purple { color: #7B5CFF; font-weight: 500; }
+    #ks-portfolio .tk-teal { color: #13A584; font-weight: 500; }
+
+    /* ABOUT SPLIT */
+    #ks-portfolio .about-split { padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: stretch; padding-top: 80px; }
+    #ks-portfolio .about-split-media {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 350px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #f3f3f1;
+      background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.07) 1px, transparent 0);
+      background-size: 16px 16px;
+      border: 1px solid #e8e8e5;
+    }
+    #ks-portfolio .about-split-text { display: flex; flex-direction: column; justify-content: center; }
+    #ks-portfolio .about-split-lead { text-wrap: balance; font-size: clamp(18px, 2.2vw, 22px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: #111; margin: 0 0 28px; }
+    #ks-portfolio .about-split-rule { border: none; border-top: 1px solid #e6e6e6; margin: 0 0 24px; width: 48px; }
+    #ks-portfolio .about-split-copy { font-size: 15px; font-weight: 300; line-height: 1.8; color: #555; margin: 0 0 16px; }
+    #ks-portfolio .about-split-copy:last-child { margin-bottom: 0; }
+    @media (max-width: 760px) {
+      #ks-portfolio .about-split { grid-template-columns: 1fr; gap: 32px; padding-top: 60px; }
+      #ks-portfolio .about-split-media { min-height: 350px; }
+    }
+
+    /* SPEAKER BADGE */
+    #ks-portfolio .bs-stage { position: relative; flex: 1; }
+    #ks-portfolio .bs-strap { position: absolute; left: 50%; top: -6px; width: 16px; height: 28px; margin-left: -8px; border-radius: 0 0 3px 3px; background: repeating-linear-gradient(180deg, #111 0 10px, #1d1d1f 10px 11px); z-index: 4; }
+    #ks-portfolio .bs-clip { position: absolute; left: 50%; top: 18px; width: 30px; height: 12px; margin-left: -15px; border-radius: 4px; background: linear-gradient(180deg, #d8d8d6, #b9b9b6); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7); z-index: 5; }
+    #ks-portfolio .bs-badge {
+      position: absolute;
+      left: 50%;
+      top: 26px;
+      width: 214px;
+      margin-left: -107px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 14px 32px rgba(0,0,0,0.12);
+      transform-origin: 50% -30px;
+    }
+    #ks-portfolio .bs-badge::before { content: ''; position: absolute; top: 8px; left: 50%; width: 26px; height: 5px; margin-left: -13px; border-radius: 3px; background: rgba(0,0,0,0.18); z-index: 2; }
+    #ks-portfolio .bs-front { z-index: 3; animation: bsSway 6s ease-in-out infinite; }
+    #ks-portfolio .about-split-media:hover .bs-front { animation-play-state: paused; }
+    @keyframes bsSway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+    #ks-portfolio .bs-front-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 12px 8px; background: #111; color: #fff; }
+    #ks-portfolio .bs-role { font-size: 8px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    #ks-portfolio .bs-live { display: inline-flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #aaa; }
+    #ks-portfolio .bs-live::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #1FC7A0; box-shadow: 0 0 0 2px rgba(31,199,160,0.25); }
+    #ks-portfolio .bs-photo { display: block; width: 100%; height: 176px; object-fit: cover; object-position: 50% 100%; }
+    #ks-portfolio .bs-info { padding: 11px 12px 10px; }
+    #ks-portfolio .bs-name { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; color: #111; margin: 0 0 3px; line-height: 1.2; }
+    #ks-portfolio .bs-title { font-size: 10px; font-weight: 400; color: #777; line-height: 1.4; margin: 0; }
+    #ks-portfolio .bs-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 11px; border-top: 1px dashed #e6e6e6; }
+    #ks-portfolio .bs-co { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 500; color: #111; }
+    #ks-portfolio .bs-co::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #FF5A1F; }
+    #ks-portfolio .bs-code { width: 44px; height: 14px; background: repeating-linear-gradient(90deg, #111 0 1px, transparent 1px 3px, #111 3px 5px, transparent 5px 6px, #111 6px 7px, transparent 7px 9px); opacity: 0.8; }
+    @media (prefers-reduced-motion: reduce) { #ks-portfolio .bs-front { animation: none; } }
+
+    /* FACTS */
+    #ks-portfolio .facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 0; padding: 20px 0 0; border-top: 1px solid #e6e6e6; }
+    #ks-portfolio .facts li { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: #111; padding: 0 12px 0 16px; border-left: 1px solid #e6e6e6; text-wrap: balance; }
+    #ks-portfolio .facts li:first-child { padding-left: 0; border-left: none; }
+    @media (max-width: 480px) {
+      #ks-portfolio .facts { grid-template-columns: 1fr; gap: 10px; }
+      #ks-portfolio .facts li { padding: 0; border-left: none; }
+    }
+
+    /* FEATURED WORK */
+    #ks-portfolio .work { padding-bottom: 80px; }
+    #ks-portfolio .work-heading { font-size: clamp(18px, 2.2vw, 22px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: #111; margin: 0 0 24px; }
+    #ks-portfolio .work-row { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: center; padding: 32px 0; border-top: 1px solid #e6e6e6; color: #111; text-decoration: none; }
+    #ks-portfolio .work-row:last-child { border-bottom: 1px solid #e6e6e6; }
+    #ks-portfolio .work-row:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 340px; }
+    #ks-portfolio .work-row:nth-of-type(even) .work-visual { order: 2; }
+    #ks-portfolio .work-visual { border-radius: 12px; overflow: hidden; }
+    #ks-portfolio .work-visual svg { display: block; width: 100%; height: auto; transition: transform 0.35s ease; }
+    #ks-portfolio .work-row:hover .work-visual svg { transform: scale(1.025); }
+    #ks-portfolio .work-title { font-size: 19px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; margin: 0 0 8px; }
+    #ks-portfolio .work-desc { font-size: 15px; font-weight: 300; line-height: 1.7; color: #555; margin: 0 0 12px; max-width: 440px; text-wrap: pretty; }
+    #ks-portfolio .work-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #2F5BFF; }
+    #ks-portfolio .work-link span { transition: transform 0.2s; }
+    #ks-portfolio .work-row:hover .work-link span { transform: translateX(3px); }
+    #ks-portfolio .work-row:focus-visible { outline: 2px solid #111; outline-offset: 4px; border-radius: 12px; }
+    @media (max-width: 760px) {
+      #ks-portfolio .work { padding-bottom: 60px; }
+      #ks-portfolio .work-row, #ks-portfolio .work-row:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+      #ks-portfolio .work-row:nth-of-type(even) .work-visual { order: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { #ks-portfolio .work-visual svg, #ks-portfolio .work-link span { transition: none; } }
+
+    /* BACKGROUND */
+    #ks-portfolio .bg { padding-bottom: 80px; }
+    @media (max-width: 760px) {
+      #ks-portfolio .bg { padding-bottom: 60px; }
+    }
+
+    /* A WEEK IN THE LIFE */
+    #ks-portfolio .week { padding-bottom: 80px; }
+    #ks-portfolio .week-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid #e6e6e6; border-radius: 16px; overflow: hidden; }
+    #ks-portfolio .week-day + .week-day { border-left: 1px solid #e6e6e6; }
+    #ks-portfolio .week-day h3 { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.5; color: #111; margin: 0; padding: 17px 16px; border-bottom: 1px solid #e6e6e6; }
+    #ks-portfolio .week-short { display: none; }
+    #ks-portfolio .week-day ul { list-style: none; display: grid; gap: 32px; margin: 0; padding: 28px 12px 30px 16px; }
+    #ks-portfolio .week-day li { display: flex; flex-direction: column; justify-content: center; min-height: 84px; padding: 2px 0 2px 12px; border-left: 3px solid var(--c); }
+    #ks-portfolio .week-day strong { font-size: 14px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.35; color: #111; text-wrap: balance; }
+    #ks-portfolio .week-day li span { font-size: 13px; line-height: 1.4; color: #666; margin-top: 3px; }
+    @media (max-width: 760px) {
+      #ks-portfolio .week { padding-bottom: 60px; }
+      #ks-portfolio .week-grid { grid-template-columns: minmax(0, 1fr); }
+      #ks-portfolio .week-day { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; padding: 16px 12px; }
+      #ks-portfolio .week-day + .week-day { border-left: none; border-top: 1px solid #e6e6e6; }
+      #ks-portfolio .week-day h3 { font-size: 13.5px; padding: 0; border: none; }
+      #ks-portfolio .week-full { display: none; }
+      #ks-portfolio .week-short { display: inline; }
+      #ks-portfolio .week-day ul { grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; }
+      #ks-portfolio .week-day li { min-height: 60px; padding-left: 10px; }
+      #ks-portfolio .week-day strong { font-size: 13px; }
+      #ks-portfolio .week-day li span { font-size: 12.5px; }
+    }
+
+    /* T-SHAPED SKILLS */
+    #ks-portfolio .t-shape { display: grid; grid-template-columns: minmax(0, 1fr) calc((100% - 32px) / 3) minmax(0, 1fr); align-items: start; }
+    #ks-portfolio .t-cap { display: flex; align-items: center; justify-content: center; min-height: 72px; padding: 12px 14px; text-align: center; font-size: 16px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; color: #fff; }
+    #ks-portfolio .t-left .t-cap { background: #0F846A; border-radius: 16px 0 0 16px; }
+    #ks-portfolio .t-right .t-cap { background: #C55025; border-radius: 0 16px 16px 0; }
+    #ks-portfolio .t-stem { background: #f3f3f1; border-radius: 0 0 16px 16px; }
+    #ks-portfolio .t-stem .t-cap { background: #2F5BFF; }
+    #ks-portfolio .t-side { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 14px 14px 0; }
+    #ks-portfolio .t-side li { background: #f3f3f1; border-radius: 8px; padding: 9px 14px; text-align: center; font-size: 14px; font-weight: 400; line-height: 1.4; color: #222; }
+    #ks-portfolio .t-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 14px; }
+    #ks-portfolio .t-list li { background: #fff; border-radius: 8px; padding: 9px 14px; text-align: center; font-size: 14px; font-weight: 400; line-height: 1.4; color: #222; }
+    @media (max-width: 760px) {
+      #ks-portfolio .t-shape { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+      #ks-portfolio .t-shape > div { background: #f3f3f1; border-radius: 14px; overflow: hidden; }
+      #ks-portfolio .t-stem { order: -1; }
+      #ks-portfolio .t-shape .t-cap { min-height: 52px; padding: 10px 14px; border-radius: 0; }
+      #ks-portfolio .t-list, #ks-portfolio .t-side { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px 12px; }
+      #ks-portfolio .t-list li, #ks-portfolio .t-side li { background: #fff; padding: 7px 12px; font-size: 13px; }
+    }
+
+    /* Tools */
+    #ks-portfolio .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 22px; border-radius: 14px; border: 1px solid #e8e8e5; background-color: #f3f3f1; background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0); background-size: 16px 16px; }
+    #ks-portfolio .tool { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 7px; background: #fff; border-radius: 999px; font-size: 13px; font-weight: 400; color: #111; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.25s cubic-bezier(0.34,1.4,0.64,1), box-shadow 0.25s; }
+    #ks-portfolio .tool:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 22px rgba(0,0,0,0.08); }
+    #ks-portfolio .tool-logo { position: relative; width: 26px; height: 26px; border-radius: 50%; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    #ks-portfolio .tool-logo::before { content: attr(data-i); font-size: 11px; font-weight: 600; color: #888; }
+    #ks-portfolio .tool-logo img { position: absolute; inset: 5px; width: 16px; height: 16px; background: #f3f3f1; }
+    @media (max-width: 760px) { #ks-portfolio .tools { padding: 16px; gap: 8px; } #ks-portfolio .tool { font-size: 12px; } }
+    #ks-portfolio .bg .tools { margin-top: 40px; }
+    @media (max-width: 760px) { #ks-portfolio .bg .tools { margin-top: 28px; } }
+
+    /* TECHNICAL ACUMEN */
+    #ks-portfolio .tech { padding-bottom: 80px; }
+    #ks-portfolio .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    #ks-portfolio .tech-card { display: flex; flex-direction: column; background: #f3f3f1; border-radius: 16px; overflow: hidden; cursor: pointer; outline: none; transition: transform 0.35s cubic-bezier(0.34,1.4,0.64,1), box-shadow 0.35s ease, background 0.35s ease; -webkit-tap-highlight-color: transparent; }
+    #ks-portfolio .tech-card:hover, #ks-portfolio .tech-card:focus-visible { transform: translateY(-6px) scale(1.015); background: #efefec; box-shadow: 0 18px 40px rgba(0,0,0,0.09), 0 4px 10px rgba(0,0,0,0.04); }
+    #ks-portfolio .tech-card:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111, 0 18px 40px rgba(0,0,0,0.09); }
+    #ks-portfolio .tech-card:active { transform: translateY(-2px) scale(0.995); transition-duration: 0.12s; }
+    #ks-portfolio .tech-visual svg { transition: transform 0.45s cubic-bezier(0.34,1.4,0.64,1); transform-origin: 50% 100%; }
+    #ks-portfolio .tech-card:hover .tech-visual svg, #ks-portfolio .tech-card:focus-visible .tech-visual svg { transform: translateY(-4px) scale(1.04); }
+    @media (prefers-reduced-motion: reduce) {
+      #ks-portfolio .tech-card, #ks-portfolio .tech-visual svg { transition: none; }
+      #ks-portfolio .tech-card:hover, #ks-portfolio .tech-card:hover .tech-visual svg { transform: none; }
+    }
+    #ks-portfolio .tech-card-head { padding: 20px 16px 0; text-align: center; }
+    #ks-portfolio .tech-title { font-size: 16px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; color: #111; margin: 0 0 2px; }
+    #ks-portfolio .tech-visual { margin-top: auto; padding-top: 4px; }
+    #ks-portfolio .tech-visual svg { display: block; width: 86%; height: auto; margin: 0 auto; }
+    @media (max-width: 760px) {
+      #ks-portfolio .tech { padding-bottom: 60px; }
+      #ks-portfolio .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #ks-portfolio .tech-card-head { padding: 16px 10px 0; }
+      #ks-portfolio .tech-title { font-size: 14px; }
+      #ks-portfolio .tech-visual svg { width: 100%; }
+    }
+
+    /* SPEAKING */
+    #ks-portfolio .speak { padding-bottom: 80px; }
+    #ks-portfolio .speak-stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px; align-items: center; background: #17181c; border-radius: 16px; padding: 20px; }
+    #ks-portfolio .speak-video { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #26282e; }
+    #ks-portfolio .speak-video iframe, #ks-portfolio .speak-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    #ks-portfolio .speak-play { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.12); border: 0; cursor: pointer; transition: background 0.2s; }
+    #ks-portfolio .speak-play svg { width: 60px; height: 60px; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.35)); transition: transform 0.2s; }
+    #ks-portfolio .speak-play:hover { background: rgba(0,0,0,0.02); } #ks-portfolio .speak-play:hover svg { transform: scale(1.06); }
+    #ks-portfolio .speak-play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 10px; }
+    #ks-portfolio .speak-play[hidden] { display: none; }
+    #ks-portfolio .speak-list { list-style: none; margin: 0 12px 0 0; padding: 0; }
+    #ks-portfolio .speak-list li { padding: 18px 0; border-top: 1px solid #34363d; }
+    #ks-portfolio .speak-list li:first-child { border-top: none; padding-top: 0; }
+    #ks-portfolio .speak-list li:last-child { padding-bottom: 0; }
+    #ks-portfolio .speak-list h3 { font-size: 18px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.3; color: #fff; margin: 0 0 4px; }
+    #ks-portfolio .speak-list p { font-size: 14px; font-weight: 300; line-height: 1.55; color: #b4b8bf; margin: 0; text-wrap: pretty; }
+    @media (max-width: 760px) {
+      #ks-portfolio .speak { padding-bottom: 60px; }
+      #ks-portfolio .speak-stage { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 12px 12px 20px; }
+      #ks-portfolio .speak-text { padding: 0 8px; }
+      #ks-portfolio .speak-play svg { width: 44px; height: 44px; }
+      #ks-portfolio .speak-list { margin-right: 0; }
+      #ks-portfolio .speak-list li { padding: 14px 0; }
+      #ks-portfolio .speak-list li:first-child { padding-top: 0; }
+      #ks-portfolio .speak-list li:last-child { padding-bottom: 0; }
+    }
+
+    /* SAMPLES TABLE */
+    #ks-portfolio .samples { padding-bottom: 80px; }
+    #ks-portfolio .samples-table { border-top: 1px solid #ececea; }
+    #ks-portfolio .sample-row {
+      display: grid;
+      grid-template-columns: 44px 150px minmax(0, 1fr) auto;
+      grid-template-areas: "icon tag name cta";
+      align-items: center;
+      column-gap: 20px;
+      padding: 12px 8px;
+      border-bottom: 1px solid #ececea;
+      text-decoration: none;
+      color: #111;
+      transition: background 0.2s;
+    }
+    #ks-portfolio .sample-row:hover { background: #fafaf9; }
+    #ks-portfolio .sample-icon { grid-area: icon; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+    #ks-portfolio .sample-icon svg { width: 24px; height: 24px; color: #111; line-height: 1; }
+    #ks-portfolio .sample-tag { grid-area: tag; justify-self: start; font-size: 12px; font-weight: 400; color: #555; background: #f3f3f1; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+    #ks-portfolio .sample-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--td, #aaa); flex-shrink: 0; }
+    #ks-portfolio .sample-name { grid-area: name; font-size: 15px; font-weight: 400; color: #111; line-height: 1.45; margin: 0; }
+    #ks-portfolio .sample-cta { grid-area: cta; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: #888; white-space: nowrap; transition: color 0.2s; }
+    #ks-portfolio .sample-cta svg { width: 16px; height: 16px; transition: transform 0.2s; }
+    #ks-portfolio .sample-row:hover .sample-cta { color: #111; }
+    #ks-portfolio .sample-row:hover .sample-cta svg { transform: translateX(3px); }
+    #ks-portfolio .sample-row-request .sample-cta svg { width: 14px; height: 14px; }
+    #ks-portfolio .sample-row-request:hover .sample-cta svg { transform: none; }
+    @media (max-width: 640px) {
+      #ks-portfolio .samples { padding-bottom: 60px; }
+      #ks-portfolio .sample-row { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "icon tag cta" "icon name name"; column-gap: 14px; row-gap: 6px; padding: 11px 4px; align-items: start; }
+      #ks-portfolio .sample-icon { width: 28px; height: 28px; }
+      #ks-portfolio .sample-icon svg { width: 20px; height: 20px; }
+      #ks-portfolio .sample-cta { font-size: 13px; }
+    }
+
+    /* OUT OF OFFICE */
+    #ks-portfolio .ooo { padding-bottom: 80px; }
+    #ks-portfolio .ooo .work-heading { margin-bottom: 6px; }
+    #ks-portfolio .ooo-intro { font-size: 15px; font-weight: 300; line-height: 1.7; color: #555; margin: 0 0 24px; }
+    #ks-portfolio .ooo-stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px; align-items: center; background: #17181c; border-radius: 16px; padding: 20px; }
+    #ks-portfolio .ooo-shots { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #26282e; }
+    #ks-portfolio .ooo-shots a { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
+    #ks-portfolio .ooo-shots a.on { opacity: 1; visibility: visible; }
+    #ks-portfolio .ooo-shots a:focus-visible { outline: 3px solid #2F5BFF; outline-offset: -3px; border-radius: 10px; }
+    #ks-portfolio .ooo-shots img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    #ks-portfolio .ooo-tabs { margin-right: 12px; }
+    #ks-portfolio .ooo-item + .ooo-item { border-top: 1px solid #34363d; }
+    #ks-portfolio .ooo-item h3 { margin: 0; }
+    #ks-portfolio .ooo-item button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 15px 0; font: inherit; font-size: 18px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.3; text-align: left; color: #a9adb5; background: none; border: 0; cursor: pointer; transition: color 0.2s; }
+    #ks-portfolio .ooo-item button:hover, #ks-portfolio .ooo-item button[aria-expanded="true"] { color: #fff; }
+    #ks-portfolio .ooo-item button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+    #ks-portfolio .ooo-item button svg { width: 16px; height: 16px; flex-shrink: 0; }
+    #ks-portfolio .ooo-item button[aria-expanded="true"] { padding-bottom: 5px; }
+    #ks-portfolio .ooo-item button[aria-expanded="true"] svg { display: none; }
+    #ks-portfolio .ooo-panel { padding-bottom: 18px; }
+    #ks-portfolio .ooo-panel p { font-size: 14px; font-weight: 300; line-height: 1.55; color: #b4b8bf; margin: 0 0 10px; text-wrap: pretty; }
+    #ks-portfolio .ooo-panel a { font-size: 14px; color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #6b6e75; }
+    #ks-portfolio .ooo-panel a:hover { text-decoration-color: #fff; }
+    @media (max-width: 760px) {
+      #ks-portfolio .ooo { padding-bottom: 60px; }
+      #ks-portfolio .ooo-stage { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 12px 8px; }
+      #ks-portfolio .ooo-tabs { margin: 0; padding: 0 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #ks-portfolio .ooo-shots a { transition: none; } }
+
+    /* LEARN MORE (FAQ) */
+    #ks-portfolio .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; padding-bottom: 96px; }
+    #ks-portfolio .faq-heading { font-size: clamp(20px, 2.4vw, 24px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: #111; margin: 0; position: sticky; top: 96px; }
+    #ks-portfolio .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    #ks-portfolio .faq-item { background: #f3f3f1; border-radius: 14px; transition: background 0.2s; }
+    #ks-portfolio .faq-item:hover { background: #efefec; }
+    #ks-portfolio .faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: #111; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #ks-portfolio .faq-item summary::-webkit-details-marker { display: none; }
+    #ks-portfolio .faq-item summary:focus-visible { outline: 2px solid #111; outline-offset: 2px; border-radius: 14px; }
+    #ks-portfolio .faq-item summary svg { width: 18px; height: 18px; color: #111; flex-shrink: 0; transition: transform 0.25s ease; }
+    #ks-portfolio .faq-item[open] summary svg { transform: rotate(180deg); }
+    #ks-portfolio .faq-answer + .faq-answer { margin-top: -8px; }
+    #ks-portfolio .faq-answer { padding: 0 22px 20px; font-size: 14px; font-weight: 300; line-height: 1.8; color: #555; margin: 0; }
+    #ks-portfolio .faq-answer a { color: #111; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #bbb; }
+    #ks-portfolio .faq-answer a:hover { text-decoration-color: #111; }
+    #ks-portfolio .faq-item[open] .faq-answer { animation: ksFaqIn 0.25s ease; }
+    @keyframes ksFaqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    #ks-portfolio .faq-more { text-align: center; font-size: 14px; font-weight: 300; color: #777; margin: 18px 0 0; }
+    #ks-portfolio .faq-more a { color: #555; text-decoration: underline; text-underline-offset: 3px; }
+    #ks-portfolio .faq-more a:hover { color: #111; }
+    @media (max-width: 760px) {
+      #ks-portfolio .faq { grid-template-columns: 1fr; gap: 24px; padding-bottom: 64px; }
+      #ks-portfolio .faq-heading { position: static; }
+      #ks-portfolio .faq-item summary { padding: 16px 18px; font-size: 14px; }
+      #ks-portfolio .faq-answer { padding: 0 18px 18px; }
+    }
+
+    /* FOOTER */
+    #ks-portfolio #ks-footer { padding: 0; }
+    #ks-portfolio #ks-footer .wrap { border-top: 1px solid #e6e6e6; padding-top: 28px; padding-bottom: 32px; }
+    #ks-portfolio .footer-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #aaa; margin: 0 0 10px; display: block; }
+    #ks-portfolio .footer-links { font-size: 13px; font-weight: 300; color: #555; line-height: 1.9; margin: 0; }
+    #ks-portfolio .footer-links span { color: #ccc; margin: 0 7px; }
+    #ks-portfolio .footer-links a { color: #555; text-decoration: none; transition: color 0.18s; }
+    #ks-portfolio .footer-links a:hover { color: #111; }
+    @media (max-width: 480px) {
+      #ks-portfolio .footer-links { display: flex; flex-direction: column; gap: 4px; }
+      #ks-portfolio .footer-links span { display: none; }
+    }
+
+    /* TECH MODAL */
+    #tech-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(17,17,17,0.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.22s ease, visibility 0.22s; font-family: 'Inter', Arial, sans-serif; }
+    #tech-overlay.open { opacity: 1; visibility: visible; }
+    #tech-modal { position: relative; width: 100%; max-width: 480px; max-height: calc(100vh - 40px); overflow-y: auto; background: #fff; border-radius: 18px; padding: 28px 28px 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.06); transform: translateY(10px) scale(0.98); transition: transform 0.3s cubic-bezier(0.34,1.4,0.64,1); }
+    #tech-overlay.open #tech-modal { transform: translateY(0) scale(1); }
+    #tech-modal .tm-close { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border: none; border-radius: 50%; background: #f3f3f1; color: #555; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    #tech-modal .tm-close:hover { background: #e8e8e5; color: #111; }
+    #tech-modal .tm-where { display: inline-flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #999; margin-bottom: 12px; }
+    #tech-modal .tm-where::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--tm, #2F5BFF); }
+    #tech-modal .tm-title { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #111; margin: 0 0 10px; padding-right: 36px; }
+    #tech-modal .tm-text { font-size: 15px; font-weight: 300; line-height: 1.75; color: #444; margin: 0 0 20px; }
+    #tech-modal .tm-text a { color: #111; font-weight: 400; text-decoration: underline; text-decoration-color: #c8c8c4; text-underline-offset: 3px; transition: text-decoration-color 0.18s; }
+    #tech-modal .tm-text a:hover { text-decoration-color: #111; }
+    #tech-modal .tm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    #tech-modal .tm-chip { font-size: 11px; color: #555; background: #fff; border: 1px solid #e6e6e3; border-radius: 999px; padding: 3px 10px; }
+    @media (prefers-reduced-motion: reduce) { #tech-overlay, #tech-modal { transition: none; } }
+
+    /* PAGE TRANSITIONS */
+    @view-transition { navigation: auto; }
+    #ks-portfolio .hero { view-transition-name: ks-hero; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+    @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+  </style>
+  <meta property="og:title" content="Kamden Schewitz | Product Marketer" />
+  <meta property="og:description" content="Product marketer based in Raleigh, NC. Experience across infrastructure and cybersecurity." />
+  <meta property="og:url" content="https://kamden.io/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://kamden.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kamden.io/og-image.png" />
+</head>
+<body>
+<div id="ks-portfolio">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Hi, I'm Kamden.</h1>
+        <p class="hero-sub">I am a product marketer based in Raleigh, NC. I bring complex products to market, clarify their value, and help businesses expand into new categories.</p>
+        <div class="flip-wrap">
+          <div class="flip-track">
+            <div class="flip-item">
+              <span class="flip-badge flip-badge-current">Currently</span>
+              <span class="flip-text">PMM @ Axonius</span>
+            </div>
+            <div class="flip-item">
+              <span class="flip-badge flip-badge-prev">Previously</span>
+              <span class="flip-text">PMM @ Cisco / Meraki</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-social">
+          <a href="mailto:kamdenschewitz@icloud.com">
+            <svg viewBox="0 0 16 16" fill-rule="evenodd" aria-hidden="true"><path d="M1.5 2.5h13a1 1 0 0 1 .95.7L8 7.8.55 3.2a1 1 0 0 1 .95-.7ZM.5 4.9 8 9.5l7.5-4.6v7.6a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V4.9Z"/></svg>Email
+          </a>
+          <a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill-rule="evenodd" aria-hidden="true"><path d="M2 1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm1.2 5.3v6.5h2V6.3h-2Zm1-3.2a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3ZM6.5 6.3v6.5h2V9.4c0-.95.4-1.5 1.2-1.5.75 0 1.1.55 1.1 1.5v3.4h2V9c0-1.9-1-2.85-2.4-2.85-1 0-1.6.5-1.9 1.05v-.9h-2Z"/></svg>LinkedIn
+          </a>
+          <a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill-rule="evenodd" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/hero.jpg" alt="Kamden Schewitz" />
+      </div>
+    </div>
+
+    <hr class="rule" />
+
+    <div class="terminal-wrap">
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="terminal-dot" style="background:#ff5f57;"></span>
+          <span class="terminal-dot" style="background:#febc2e;"></span>
+          <span class="terminal-dot" style="background:#28c840;"></span>
+          <span class="terminal-title">kamden - zsh</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <pre id="terminal-text"></pre>
+        </div>
+      </div>
+    </div>
+
+    <section class="about-split" id="about">
+      <div class="about-split-media" aria-label="Speaker badge: Kamden Schewitz, Product Marketer and Pricing Strategist, Axonius" role="img">
+        <div class="bs-stage">
+          <div class="bs-strap"></div>
+          <div class="bs-clip"></div>
+          <div class="bs-badge bs-front">
+            <div class="bs-front-head"><span class="bs-role">Speaker</span><span class="bs-live">Verified</span></div>
+            <img class="bs-photo" src="assets/speaker-badge.jpg" alt="" />
+            <div class="bs-info">
+              <p class="bs-name">Kamden Schewitz</p>
+              <p class="bs-title">Product Marketer and Pricing Strategist</p>
+            </div>
+            <div class="bs-foot"><span class="bs-co">Axonius</span><span class="bs-code"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-split-text">
+        <h2 class="about-split-lead">I make enterprise networking and cybersecurity products easier to understand and buy.</h2>
+        <hr class="about-split-rule" />
+        <p class="about-split-copy">I&rsquo;ve done this at Fortune 100 companies, managed service providers, and growth-stage startups, adapting to each one&rsquo;s pace and scale.</p>
+        <p class="about-split-copy">What started as messaging, content, events, and enablement has grown into product strategy and pricing, so I shape not just the story behind our products but how they drive and capture revenue.</p>
+        <ul class="facts">
+          <li>5+ Years in Product Marketing</li>
+          <li>Cybersecurity &amp; Infrastructure</li>
+          <li>Regulated &amp; Critical Industries</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="work" id="featured-work">
+      <h2 class="work-heading">Featured Work</h2>
+      <a class="work-row" href="ai-pricing-strategy/">
+        <div class="work-visual"><svg viewBox="0 0 400 224" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" aria-hidden="true"><defs><pattern id="wdot1" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.6" fill="#fff" fill-opacity="0.35"/></pattern><filter id="wsh1" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.16"/></filter></defs><rect width="400" height="224" fill="#2F5BFF"/><rect width="400" height="224" fill="url(#wdot1)"/><rect x="44" y="38" width="196" height="148" rx="12" fill="#fff" filter="url(#wsh1)"/><text x="62" y="64" font-size="13" font-weight="600" fill="#111" text-anchor="start">AI packaging</text><rect x="62" y="78" width="160" height="26" rx="6" fill="#f5f5f3"/><text x="72" y="95" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">Platform</text><text x="212" y="95" font-size="11.5" font-weight="600" fill="#111" text-anchor="end">$</text><rect x="62" y="110" width="160" height="26" rx="6" fill="#EAEFFF"/><text x="72" y="127" font-size="11.5" font-weight="500" fill="#2F5BFF" text-anchor="start">AI add-on</text><text x="212" y="127" font-size="11.5" font-weight="600" fill="#2F5BFF" text-anchor="end">$$</text><rect x="62" y="142" width="160" height="26" rx="6" fill="#f5f5f3"/><text x="72" y="159" font-size="11.5" font-weight="400" fill="#555" text-anchor="start">Platform + AI</text><text x="212" y="159" font-size="11.5" font-weight="600" fill="#111" text-anchor="end">$$$</text><rect x="258" y="78" width="100" height="68" rx="12" fill="#fff" filter="url(#wsh1)"/><text x="274" y="101" font-size="11" font-weight="400" fill="#888" text-anchor="start">Timeline</text><text x="274" y="128" font-size="19" font-weight="600" fill="#111" text-anchor="start">60 days</text></svg></div>
+        <div class="work-text">
+          <h3 class="work-title">Building an AI Pricing Strategy in 60 Days</h3>
+          <p class="work-desc">Setting pricing and packaging for new AI capabilities on a two-month timeline.</p>
+          <span class="work-link">Read now <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+      <a class="work-row" href="zero-to-one-launches/">
+        <div class="work-visual"><svg viewBox="0 0 400 224" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" aria-hidden="true"><defs><pattern id="wdot2" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.6" fill="#fff" fill-opacity="0.35"/></pattern><filter id="wsh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.16"/></filter></defs><rect width="400" height="224" fill="#F0622D"/><rect width="400" height="224" fill="url(#wdot2)"/><rect x="38" y="56" width="224" height="112" rx="12" fill="#fff" filter="url(#wsh2)"/><text x="56" y="83" font-size="13" font-weight="600" fill="#111" text-anchor="start">Launch path</text><path d="M68 114H232" stroke="#ececea" stroke-width="4" stroke-linecap="round"/><path d="M68 114H232" stroke="#F0622D" stroke-width="4" stroke-linecap="round"/><circle cx="68.0" cy="114" r="8" fill="#F0622D"/><path d="M65.0 114l2.2 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="68.0" y="143" font-size="11.5" font-weight="500" fill="#555" text-anchor="middle">Idea</text><circle cx="122.7" cy="114" r="8" fill="#F0622D"/><path d="M119.7 114l2.2 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="122.7" y="143" font-size="11.5" font-weight="500" fill="#555" text-anchor="middle">Beta</text><circle cx="177.3" cy="114" r="8" fill="#F0622D"/><path d="M174.3 114l2.2 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="177.3" y="143" font-size="11.5" font-weight="500" fill="#555" text-anchor="middle">EA</text><circle cx="232.0" cy="114" r="8" fill="#F0622D"/><path d="M229.0 114l2.2 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="232.0" y="143" font-size="11.5" font-weight="500" fill="#555" text-anchor="middle">GA</text><rect x="280" y="70" width="84" height="84" rx="12" fill="#fff" filter="url(#wsh2)"/><g transform="translate(322 112) rotate(45)" fill="#F0622D"><path d="M0-26C9-18 11-8 11 2V12H-11V2C-11-8-9-18 0-26Z"/><path d="M-13 1-20 10V18L-13 13ZM13 1 20 10V18L13 13Z"/><path d="M-5 15H5L0 26Z"/><circle cy="-5" r="4.5" fill="#fff"/></g></svg></div>
+        <div class="work-text">
+          <h3 class="work-title">Recapping the Launch of Zero to One Products</h3>
+          <p class="work-desc">Taking new products from inception through beta, early access, and general availability.</p>
+          <span class="work-link">Read now <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+      <a class="work-row" href="customer-data-value-story/">
+        <div class="work-visual"><svg viewBox="0 0 400 224" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" aria-hidden="true"><defs><pattern id="wdot3" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.6" fill="#fff" fill-opacity="0.35"/></pattern><filter id="wsh3" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.16"/></filter></defs><rect width="400" height="224" fill="#7B5CFF"/><rect width="400" height="224" fill="url(#wdot3)"/><rect x="38" y="44" width="148" height="136" rx="12" fill="#fff" filter="url(#wsh3)"/><text x="56" y="70" font-size="13" font-weight="600" fill="#111" text-anchor="start">Customer data</text><rect x="57" y="136" width="15" height="26" rx="3" fill="#d5d5d0"/><rect x="80" y="122" width="15" height="40" rx="3" fill="#d5d5d0"/><rect x="103" y="128" width="15" height="34" rx="3" fill="#d5d5d0"/><rect x="126" y="106" width="15" height="56" rx="3" fill="#7B5CFF"/><rect x="149" y="90" width="15" height="72" rx="3" fill="#7B5CFF"/><path d="M54 162.5H170" stroke="#e2e2df"/><path d="M196 112H214M208 106L214 112L208 118" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="224" y="62" width="138" height="100" rx="12" fill="#fff" filter="url(#wsh3)"/><text x="242" y="88" font-size="13" font-weight="600" fill="#111" text-anchor="start">Value story</text><rect x="242" y="101" width="102" height="7" rx="3.5" fill="#7B5CFF"/><rect x="242" y="116" width="86" height="7" rx="3.5" fill="#e6e6e3"/><rect x="242" y="131" width="60" height="7" rx="3.5" fill="#e6e6e3"/></svg></div>
+        <div class="work-text">
+          <h3 class="work-title">Turning Customer Data Into a Value Story</h3>
+          <p class="work-desc">Using what customers already measure to show what a product is worth.</p>
+          <span class="work-link">Read now <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="week" id="week">
+      <h2 class="work-heading">A Week in the Life</h2>
+      <div class="week-grid">
+        <div class="week-day">
+          <h3><span class="week-full">Monday</span><span class="week-short">Mon</span></h3>
+          <ul>
+            <li style="--c:#2F5BFF;"><strong>Executive Pricing Review</strong><span>CEO, CFO, CRO, CMO</span></li>
+            <li style="--c:#C55025;"><strong>Live Sales Play Training</strong><span>Global AE + SE</span></li>
+          </ul>
+        </div>
+        <div class="week-day">
+          <h3><span class="week-full">Tuesday</span><span class="week-short">Tue</span></h3>
+          <ul>
+            <li style="--c:#C55025;"><strong>CISO Roadmap Session</strong><span>Utilities Company</span></li>
+            <li style="--c:#2F5BFF;"><strong>Launch Message Testing</strong><span>Tier-One Analyst</span></li>
+          </ul>
+        </div>
+        <div class="week-day">
+          <h3><span class="week-full">Wednesday</span><span class="week-short">Wed</span></h3>
+          <ul>
+            <li style="--c:#0F846A;"><strong>Record Product Demo</strong><span>Navattic</span></li>
+            <li style="--c:#0F846A;"><strong>Draft New Blog Series for Web</strong><span>AI in OT Security</span></li>
+          </ul>
+        </div>
+        <div class="week-day">
+          <h3><span class="week-full">Thursday</span><span class="week-short">Thu</span></h3>
+          <ul>
+            <li style="--c:#2F5BFF;"><strong>Quarterly Business Review</strong><span>PM and Sales</span></li>
+            <li style="--c:#0F846A;"><strong>Field Event Deck Build</strong><span>Regional Event</span></li>
+          </ul>
+        </div>
+        <div class="week-day">
+          <h3><span class="week-full">Friday</span><span class="week-short">Fri</span></h3>
+          <ul>
+            <li style="--c:#0F846A;"><strong>Messaging House Hygiene</strong><span>GitHub Repo</span></li>
+            <li style="--c:#C55025;"><strong>Host Customer Webinar</strong><span>Dark Reading</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="speak" id="speaking">
+      <h2 class="work-heading">Speaking and Evangelism</h2>
+      <div class="speak-stage">
+        <div class="speak-video">
+          <video id="speak-player" src="assets/launch-video.mp4" playsinline preload="none" poster="assets/launch-video-poster.jpg" aria-label="Kamden Schewitz presents Axonius Security for AI during October 2026 Launch Week"></video>
+          <button type="button" class="speak-play" aria-label="Play video"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><path d="M21 16.5v19l15-9.5z" fill="#17181c"/></svg></button>
+        </div>
+        <div class="speak-text">
+          <ul class="speak-list">
+            <li><h3>Conferences</h3><p>On stage presenting at Black Hat, RSA, Gartner Symposiums, and more</p></li>
+            <li><h3>Executive Readouts</h3><p>Walking CISOs and security leaders through our roadmap every week</p></li>
+            <li><h3>Analyst Briefings</h3><p>Briefing Gartner, IDC, and Forrester for evaluative and non-evaluative research</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg" id="skills">
+      <h2 class="work-heading">Skills and Expertise</h2>
+      <div class="t-shape">
+        <div class="t-left">
+          <h3 class="t-cap">Commercial Strategy</h3>
+          <ul class="t-side">
+            <li>Pricing and Packaging</li>
+            <li>Value Quantification</li>
+            <li>Market Expansion</li>
+          </ul>
+        </div>
+        <div class="t-stem">
+          <h3 class="t-cap">Product Marketing</h3>
+          <!-- EDIT: add, remove, or reorder skills. The column grows to fit. -->
+          <ul class="t-list">
+            <li>Messaging and Positioning</li>
+            <li>Product Launches</li>
+            <li>Sales Enablement</li>
+            <li>Analyst Relations</li>
+            <li>Events and Speaking</li>
+            <li>Competitive Intelligence</li>
+            <li>Roadmap Development</li>
+          </ul>
+        </div>
+        <div class="t-right">
+          <h3 class="t-cap">GTM Engineering</h3>
+          <ul class="t-side">
+            <li>Workflow Automation</li>
+            <li>AI-Native Tooling</li>
+            <li>Data Integrations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tools">
+        <span class="tool"><span class="tool-logo" data-i="C"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Claude Code</span>
+        <span class="tool"><span class="tool-logo" data-i="G"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>GitHub</span>
+        <span class="tool"><span class="tool-logo" data-i="S"><img src="https://www.google.com/s2/favicons?domain=salesforce.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Salesforce</span>
+        <span class="tool"><span class="tool-logo" data-i="G"><img src="https://www.google.com/s2/favicons?domain=gong.io&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Gong</span>
+        <span class="tool"><span class="tool-logo" data-i="N"><img src="https://www.google.com/s2/favicons?domain=navattic.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Navattic</span>
+        <span class="tool"><span class="tool-logo" data-i="P"><img src="https://www.google.com/s2/favicons?domain=tryprofound.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Profound</span>
+        <span class="tool"><span class="tool-logo" data-i="P"><img src="https://www.google.com/s2/favicons?domain=planhat.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Planhat</span>
+        <span class="tool"><span class="tool-logo" data-i="D"><img src="https://www.google.com/s2/favicons?domain=docebo.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Docebo</span>
+        <span class="tool"><span class="tool-logo" data-i="S"><img src="https://www.google.com/s2/favicons?domain=seismic.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Seismic</span>
+        <span class="tool"><span class="tool-logo" data-i="A"><img src="https://www.google.com/s2/favicons?domain=asana.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Asana</span>
+        <span class="tool"><span class="tool-logo" data-i="S"><img src="https://www.google.com/s2/favicons?domain=screen.studio&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Screen Studio</span>
+        <span class="tool"><span class="tool-logo" data-i="C"><img src="https://www.google.com/s2/favicons?domain=clay.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Clay</span>
+        <span class="tool"><span class="tool-logo" data-i="K"><img src="https://www.google.com/s2/favicons?domain=klue.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Klue</span>
+        <span class="tool"><span class="tool-logo" data-i="F"><img src="https://www.google.com/s2/favicons?domain=figma.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()" /></span>Figma</span>
+      </div>
+    </section>
+
+    <section class="tech" id="technical-acumen">
+      <h2 class="work-heading">Technical Acumen</h2>
+      <div class="tech-grid">
+        <div class="tech-card" data-tech="cps" role="button" tabindex="0">
+          <div class="tech-card-head">
+            <h3 class="tech-title">Cyber-Physical Security</h3>
+          </div>
+          <div class="tech-visual"><svg viewBox="0 26 400 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="tsh1" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.12"/></filter><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#E5491A"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F75FF"/><stop offset="1" stop-color="#5E43D9"/></linearGradient></defs>
+<g transform="translate(128 128) rotate(-9)" filter="url(#tsh1)"><rect x="-50" y="-50" width="100" height="100" rx="26" fill="#fff"/><rect x="-24" y="-14" width="40" height="24" rx="6" fill="none" stroke="#2F5BFF" stroke-width="5"/><circle cx="6" cy="-2" r="5" fill="#2F5BFF"/><path d="M-14 10 L-18 24 M-26 24 H-10" stroke="#2F5BFF" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="-14" cy="-2" r="3" fill="#FF4545"/></g>
+<g transform="translate(274 128) rotate(9)" filter="url(#tsh1)"><rect x="-50" y="-50" width="100" height="100" rx="26" fill="url(#tg2)"/><path d="M-24 12 A24 24 0 0 1 24 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0 12 L14 -6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="12" r="5" fill="#fff"/></g>
+<g transform="translate(200 122)" filter="url(#tsh1)"><rect x="-58" y="-58" width="116" height="116" rx="30" fill="url(#tg1)"/><path d="M-30 26 V-4 L-14 -14 V-4 L2 -14 V-4 L18 -14 V-28 H30 V26 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="-20" y="8" width="8" height="8" rx="1.5" fill="#fff"/><rect x="-4" y="8" width="8" height="8" rx="1.5" fill="#fff"/><rect x="12" y="8" width="8" height="8" rx="1.5" fill="#fff"/></g></svg></div>
+        </div>
+        <div class="tech-card" data-tech="ai-spm" role="button" tabindex="0">
+          <div class="tech-card-head">
+            <h3 class="tech-title">AI-SPM</h3>
+          </div>
+          <div class="tech-visual"><svg viewBox="0 26 400 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="tsh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.12"/></filter></defs>
+<g filter="url(#tsh2)"><rect x="112" y="30" width="176" height="260" rx="26" fill="#fff"/></g>
+<text x="132" y="54" font-size="9" font-weight="600" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">9:41</text><rect x="252" y="47" width="16" height="7" rx="2" fill="#111"/><circle cx="244" cy="50.5" r="2.5" fill="#111"/>
+<text x="126" y="84" font-size="13" font-weight="600" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">AI inventory</text><text x="126" y="100" font-size="8.5" fill="#999" font-family="Inter, -apple-system, Segoe UI, sans-serif">4 models across 12 apps</text><rect x="126" y="118" width="148" height="24" rx="7" fill="#f7f7f5"/><circle cx="138" cy="130" r="4" fill="#1FC7A0"/><text x="148" y="134" font-size="9.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Chat assistant</text><rect x="216.4" y="123" width="49.6" height="14" rx="7" fill="#e7f8f3"/><text x="241.2" y="133" text-anchor="middle" font-size="7.5" font-weight="600" fill="#1FC7A0" font-family="Inter, -apple-system, Segoe UI, sans-serif">Approved</text><rect x="126" y="148" width="148" height="24" rx="7" fill="#f7f7f5"/><circle cx="138" cy="160" r="4" fill="#1FC7A0"/><text x="148" y="164" font-size="9.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Code copilot</text><rect x="216.4" y="153" width="49.6" height="14" rx="7" fill="#e7f8f3"/><text x="241.2" y="163" text-anchor="middle" font-size="7.5" font-weight="600" fill="#1FC7A0" font-family="Inter, -apple-system, Segoe UI, sans-serif">Approved</text><rect x="126" y="178" width="148" height="24" rx="7" fill="#f7f7f5"/><circle cx="138" cy="190" r="4" fill="#c79a12"/><text x="148" y="194" font-size="9.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Support bot</text><rect x="211.2" y="183" width="54.800000000000004" height="14" rx="7" fill="#fdf6dc"/><text x="238.6" y="193" text-anchor="middle" font-size="7.5" font-weight="600" fill="#c79a12" font-family="Inter, -apple-system, Segoe UI, sans-serif">In review</text><rect x="126" y="208" width="148" height="24" rx="7" fill="#f7f7f5"/><circle cx="138" cy="220" r="4" fill="#E5533D"/><text x="148" y="224" font-size="9.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Rogue agent</text><rect x="211.2" y="213" width="54.800000000000004" height="14" rx="7" fill="#fdecea"/><text x="238.6" y="223" text-anchor="middle" font-size="7.5" font-weight="600" fill="#E5533D" font-family="Inter, -apple-system, Segoe UI, sans-serif">Shadow AI</text></svg></div>
+        </div>
+        <div class="tech-card" data-tech="exposure" role="button" tabindex="0">
+          <div class="tech-card-head">
+            <h3 class="tech-title">Exposure Management</h3>
+          </div>
+          <div class="tech-visual"><svg viewBox="0 26 400 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="tsh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.12"/></filter></defs>
+<g filter="url(#tsh3)"><rect x="40" y="42" width="320" height="230" rx="12" fill="#fff"/></g>
+<path d="M40 54 A12 12 0 0 1 52 42 H348 A12 12 0 0 1 360 54 V68 H40 Z" fill="#f7f7f5"/><line x1="40" y1="68" x2="360" y2="68" stroke="#ececea"/>
+<circle cx="56" cy="55" r="3.5" fill="#ff5f57"/><circle cx="68" cy="55" r="3.5" fill="#febc2e"/><circle cx="80" cy="55" r="3.5" fill="#28c840"/>
+<text x="60" y="94" font-size="10" font-weight="600" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Exposure score</text>
+<circle cx="112" cy="156" r="40" fill="none" stroke="#f0f0ee" stroke-width="10"/><circle cx="112" cy="156" r="40" fill="none" stroke="#2F5BFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="181 252" transform="rotate(-90 112 156)"/>
+<text x="112" y="162" text-anchor="middle" font-size="20" font-weight="600" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">72</text>
+<text x="196" y="94" font-size="10" font-weight="600" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Open findings</text><text x="196" y="120" font-size="8.5" fill="#777" font-family="Inter, -apple-system, Segoe UI, sans-serif">Critical</text><rect x="240" y="112" width="100" height="10" rx="5" fill="#f0f0ee"/><rect x="240" y="112" width="34" height="10" rx="5" fill="#E5533D"/><text x="196" y="148" font-size="8.5" fill="#777" font-family="Inter, -apple-system, Segoe UI, sans-serif">High</text><rect x="240" y="140" width="100" height="10" rx="5" fill="#f0f0ee"/><rect x="240" y="140" width="62" height="10" rx="5" fill="#FF8A3D"/><text x="196" y="176" font-size="8.5" fill="#777" font-family="Inter, -apple-system, Segoe UI, sans-serif">Medium</text><rect x="240" y="168" width="100" height="10" rx="5" fill="#f0f0ee"/><rect x="240" y="168" width="82" height="10" rx="5" fill="#F2C53D"/><text x="196" y="204" font-size="8.5" fill="#777" font-family="Inter, -apple-system, Segoe UI, sans-serif">Low</text><rect x="240" y="196" width="100" height="10" rx="5" fill="#f0f0ee"/><rect x="240" y="196" width="46" height="10" rx="5" fill="#2F5BFF"/></svg></div>
+        </div>
+        <div class="tech-card" data-tech="sase" role="button" tabindex="0">
+          <div class="tech-card-head">
+            <h3 class="tech-title">SASE &amp; SD-WAN</h3>
+          </div>
+          <div class="tech-visual"><svg viewBox="0 26 400 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="tsh7" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.12"/></filter></defs>
+<path d="M200 128 V178 M200 152 H92 V178 M200 152 H308 V178" fill="none" stroke="#c9c9c4" stroke-width="1.5"/>
+<g transform="translate(200 98)" filter="url(#tsh7)" fill="#2F5BFF"><circle cx="-38" cy="8" r="28"/><circle cx="2" cy="-10" r="40"/><circle cx="44" cy="10" r="26"/><rect x="-38" y="0" width="82" height="36"/></g>
+<path d="M200 68 L219 76 V91 C219 104 211 112 200 117 C189 112 181 104 181 91 V76 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M192 92 L198 98 L209 87" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#tsh7)" fill="#fff"><rect x="52" y="176" width="80" height="34" rx="17"/><rect x="160" y="176" width="80" height="34" rx="17"/><rect x="268" y="176" width="80" height="34" rx="17"/></g>
+<circle cx="70" cy="193" r="4" fill="#FF5A1F"/><circle cx="177" cy="193" r="4" fill="#1FC7A0"/><circle cx="288" cy="193" r="4" fill="#7B5CFF"/>
+<text x="80" y="196.5" font-size="10.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Remote</text><text x="187" y="196.5" font-size="10.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Branch</text><text x="298" y="196.5" font-size="10.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Apps</text></svg></div>
+        </div>
+        <div class="tech-card" data-tech="nac" role="button" tabindex="0">
+          <div class="tech-card-head">
+            <h3 class="tech-title">Network Access Control</h3>
+          </div>
+          <div class="tech-visual"><svg viewBox="0 26 400 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="tsh5" x="-30%" y="-60%" width="160%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.10"/></filter></defs>
+<g filter="url(#tsh5)"><rect x="40" y="120" width="320" height="60" rx="30" fill="#fff"/></g>
+<line x1="84" y1="150" x2="316" y2="150" stroke="#ececea" stroke-width="4" stroke-linecap="round"/><line x1="84" y1="150" x2="200" y2="150" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+<circle cx="84" cy="150" r="20" fill="#111"/><rect x="75" y="143" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M72 158 H96" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="200" cy="150" r="20" fill="#111"/><path d="M200 139 L209 143 V150 C209 156 205 160 200 162 C195 160 191 156 191 150 V143 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M196 150 L199 153 L204.5 147.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="316" cy="150" r="20" fill="#e9e9e7"/><path d="M316 146 V150 M308 154 V150 H324 V154" fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round"/><g fill="#888"><rect x="312" y="139" width="8" height="7" rx="1.5"/><rect x="304" y="154" width="8" height="7" rx="1.5"/><rect x="320" y="154" width="8" height="7" rx="1.5"/></g>
+<g filter="url(#tsh5)"><rect x="126" y="70" width="148" height="28" rx="14" fill="#fff"/><path d="M193 97 L200 104 L207 97 Z" fill="#fff"/></g>
+<circle cx="145" cy="84" r="6" fill="#1FC7A0"/><path d="M142 84 L144.2 86.2 L148 82.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="157" y="87.5" font-size="9.5" font-weight="500" fill="#111" font-family="Inter, -apple-system, Segoe UI, sans-serif">Posture check passed</text>
+<text x="84" y="206" text-anchor="middle" font-size="9.5" fill="#999" font-family="Inter, -apple-system, Segoe UI, sans-serif">Device</text><text x="200" y="206" text-anchor="middle" font-size="9.5" fill="#999" font-family="Inter, -apple-system, Segoe UI, sans-serif">NAC</text><text x="316" y="206" text-anchor="middle" font-size="9.5" fill="#999" font-family="Inter, -apple-system, Segoe UI, sans-serif">Network</text></svg></div>
+        </div>
+        <div class="tech-card" data-tech="hardware" role="button" tabindex="0">
+          <div class="tech-card-head">
+            <h3 class="tech-title">Hardware Security</h3>
+          </div>
+          <div class="tech-visual"><svg viewBox="0 26 400 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="tsh4" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.12"/></filter></defs>
+<g filter="url(#tsh4)"><rect x="68" y="42" width="264" height="230" rx="14" fill="#17181c"/></g>
+<rect x="86" y="58" width="30" height="30" rx="8" fill="#7B5CFF"/><rect x="94" y="72" width="14" height="10" rx="2.5" fill="#fff"/><path d="M97 72 V69 A4 4 0 0 1 105 69 V72" fill="none" stroke="#fff" stroke-width="2.2"/>
+<text x="126" y="71" font-size="12" font-weight="600" fill="#fff" font-family="Inter, -apple-system, Segoe UI, sans-serif">Secure boot</text><text x="126" y="84" font-size="9" fill="#9aa0a6" font-family="Inter, -apple-system, Segoe UI, sans-serif">Every layer verified</text>
+<path d="M96 116 V230" stroke="#34363d" stroke-width="2"/><circle cx="96" cy="116" r="8" fill="#1FC7A0"/><path d="M92.4 116 l2.6 2.6 l4.8 -5" fill="none" stroke="#17181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="114" y="119.8" font-size="11" font-weight="500" fill="#e6e6e6" font-family="Inter, -apple-system, Segoe UI, sans-serif">Hardware root of trust</text><text x="314" y="119.5" text-anchor="end" font-size="9.5" font-weight="500" fill="#1FC7A0" font-family="Inter, -apple-system, Segoe UI, sans-serif">Trusted</text><circle cx="96" cy="147" r="8" fill="#1FC7A0"/><path d="M92.4 147 l2.6 2.6 l4.8 -5" fill="none" stroke="#17181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="114" y="150.8" font-size="11" font-weight="500" fill="#e6e6e6" font-family="Inter, -apple-system, Segoe UI, sans-serif">Bootloader</text><text x="314" y="150.5" text-anchor="end" font-size="9.5" font-weight="500" fill="#1FC7A0" font-family="Inter, -apple-system, Segoe UI, sans-serif">Trusted</text><circle cx="96" cy="178" r="8" fill="#1FC7A0"/><path d="M92.4 178 l2.6 2.6 l4.8 -5" fill="none" stroke="#17181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="114" y="181.8" font-size="11" font-weight="500" fill="#e6e6e6" font-family="Inter, -apple-system, Segoe UI, sans-serif">Firmware</text><text x="314" y="181.5" text-anchor="end" font-size="9.5" font-weight="500" fill="#1FC7A0" font-family="Inter, -apple-system, Segoe UI, sans-serif">Trusted</text><circle cx="96" cy="209" r="8" fill="#1FC7A0"/><path d="M92.4 209 l2.6 2.6 l4.8 -5" fill="none" stroke="#17181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="114" y="212.8" font-size="11" font-weight="500" fill="#e6e6e6" font-family="Inter, -apple-system, Segoe UI, sans-serif">Operating system</text><text x="314" y="212.5" text-anchor="end" font-size="9.5" font-weight="500" fill="#1FC7A0" font-family="Inter, -apple-system, Segoe UI, sans-serif">Trusted</text></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="samples" id="samples">
+      <h2 class="work-heading">Content Samples</h2>
+      <div class="samples-table">
+        <a class="sample-row" href="https://www.axonius.com/blog/axonius-security-for-ai-discover-govern-ai-assets" target="_blank" rel="noopener">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12" /><path d="M7 8h10" /><path d="M7 12h10" /><path d="M7 16h10" /></svg></span>
+          <span class="sample-tag" style="--td:#2F5BFF;">Blog</span>
+          <p class="sample-name">Introducing Axonius Security for AI</p>
+          <span class="sample-cta">Read now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></span>
+        </a>
+        <a class="sample-row sample-row-request" href="mailto:kamdenschewitz@icloud.com?subject=Sample%20request%3A%20IT/OT%20Convergence%20with%20Axonius%20Cyber-Physical%20Assets">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 4l18 0" /><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /><path d="M12 16l0 4" /><path d="M9 20l6 0" /><path d="M8 12l3 -3l2 2l3 -3" /></svg></span>
+          <span class="sample-tag" style="--td:#7B5CFF;">Pitch Deck</span>
+          <p class="sample-name">IT/OT Convergence with Axonius Cyber-Physical Assets</p>
+          <span class="sample-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></svg> By request</span>
+        </a>
+        <a class="sample-row" href="https://assets.contentstack.io/v3/assets/blt309b1de7d109902d/bltecf408d0a594030e/6ab19879447c3c2987c192c1/ai-drives-the-need-for-fundamentals-in-security-operations_092126.pdf" target="_blank" rel="noopener">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 19l16 0" /><path d="M4 15l4 -6l4 2l4 -5l4 4" /></svg></span>
+          <span class="sample-tag" style="--td:#3FAE4A;">Report</span>
+          <p class="sample-name">AI Drives the Need for Fundamentals in Security Operations</p>
+          <span class="sample-cta">Read now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></span>
+        </a>
+        <a class="sample-row" href="https://lnkd.in/p/eXsQEmz9" target="_blank" rel="noopener">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 4v16l13 -8l-13 -8" /></svg></span>
+          <span class="sample-tag" style="--td:#E5533D;">Video</span>
+          <p class="sample-name">Launching AI Companion, AI Workforce, and MCP Server</p>
+          <span class="sample-cta">Watch now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></span>
+        </a>
+        <a class="sample-row sample-row-request" href="mailto:kamdenschewitz@icloud.com?subject=Sample%20request%3A%20Messaging%20and%20Positioning%20for%20AI%20Security%20Posture%20Management">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 7a5 5 0 1 0 5 5" /><path d="M13 3.055a9 9 0 1 0 7.941 7.945" /><path d="M15 6v3h3l3 -3h-3v-3l-3 3" /><path d="M15 9l-3 3" /></svg></span>
+          <span class="sample-tag" style="--td:#F5B73B;">Positioning Guide</span>
+          <p class="sample-name">Messaging and Positioning for AI Security Posture Management</p>
+          <span class="sample-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></svg> By request</span>
+        </a>
+        <a class="sample-row" href="https://www.axonius.com/solutions/security-for-ai" target="_blank" rel="noopener">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></svg></span>
+          <span class="sample-tag" style="--td:#1FC7A0;">Webpage</span>
+          <p class="sample-name">Security for AI Solution Page</p>
+          <span class="sample-cta">View now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></span>
+        </a>
+        <a class="sample-row sample-row-request" href="mailto:kamdenschewitz@icloud.com?subject=Sample%20request%3A%20Quantifying%20the%20Business%20Value%20of%20Axonius">
+          <span class="sample-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14" /><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1" /><path d="M8 14l0 .01" /><path d="M12 14l0 .01" /><path d="M16 14l0 .01" /><path d="M8 17l0 .01" /><path d="M12 17l0 .01" /><path d="M16 17l0 .01" /></svg></span>
+          <span class="sample-tag" style="--td:#FF5A1F;">Interactive Tool</span>
+          <p class="sample-name">Quantifying the Business Value of Axonius</p>
+          <span class="sample-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></svg> By request</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="ooo" id="out-of-office">
+      <h2 class="work-heading">After Hours</h2>
+      <p class="ooo-intro">Outside of work, I like to build digital projects and pursue research and writing.</p>
+      <div class="ooo-stage">
+        <div class="ooo-shots">
+          <a href="https://port502.com/" target="_blank" rel="noopener" class="on"><img src="assets/port502.jpg" alt="Home page of Port 502 Research" /></a>
+          <a href="https://otnewswire.com/" target="_blank" rel="noopener"><img src="assets/ot-news-wire.jpg" alt="Home page of OT News Wire" /></a>
+          <a href="https://otsecuritymap.com/" target="_blank" rel="noopener"><img src="assets/ot-security-map.jpg" alt="OT Security Framework Map showing the globe and Europe&#39;s frameworks" /></a>
+        </div>
+        <div class="ooo-tabs">
+          <div class="ooo-item">
+            <h3><button type="button" aria-expanded="true" aria-controls="ooo-p0">Port 502 Research<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></h3>
+            <div class="ooo-panel" id="ooo-p0">
+              <p>Free, independent OT security research, backed by a context and retrieval engine I built on public data.</p>
+              <a href="https://port502.com/" target="_blank" rel="noopener">Visit port502.com</a>
+            </div>
+          </div>
+          <div class="ooo-item">
+            <h3><button type="button" aria-expanded="false" aria-controls="ooo-p1">OT News Wire<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></h3>
+            <div class="ooo-panel" id="ooo-p1" hidden>
+              <p>An ad-free aggregator that collects OT security stories from 50+ sources, filters for relevance, and publishes hourly.</p>
+              <a href="https://otnewswire.com/" target="_blank" rel="noopener">Visit otnewswire.com</a>
+            </div>
+          </div>
+          <div class="ooo-item">
+            <h3><button type="button" aria-expanded="false" aria-controls="ooo-p2">OT Security Framework Map<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></h3>
+            <div class="ooo-panel" id="ooo-p2" hidden>
+              <p>An interactive globe of mandatory, voluntary, and planned OT/ICS security frameworks by country and region.</p>
+              <a href="https://otsecuritymap.com/" target="_blank" rel="noopener">Visit otsecuritymap.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="learn-more">
+      <h2 class="faq-heading">Learn more about me</h2>
+      <div>
+        <div class="faq-list">
+        <details class="faq-item">
+          <summary>What do you do today?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
+          <p class="faq-answer">I&rsquo;m a product marketer at Axonius, covering cyber-physical security and AI governance. I also own our pricing, packaging, and business value strategy.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where have you worked?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
+          <p class="faq-answer">My focus has been in the networking and cybersecurity market. I have worked at Axonius, Cisco, Cisco Meraki, and Zuryc, a managed service provider.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What kinds of products do you market?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
+          <p class="faq-answer">I started my career working with routers, switches, and the software that manages and secures them. As of today, I work with the Axonius asset intelligence platform, combining exposure management, AI governance, and cyber-physical security.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are you with public speaking?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
+          <p class="faq-answer">I am an avid public speaker, frequently running roadmap sessions with customer executives. On top of that I regularly present on webinars and travel to industry events like Cisco Live, Black Hat, Gartner IT Symposium, and RSA to speak on stage.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do you work with analysts?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
+          <p class="faq-answer">I support analyst briefings and non-evaluative research briefings alike. I have worked with a range of leading and niche analyst firms such as Forrester, Gartner, IDC, KuppingerCole, and Dell&rsquo;Oro.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do you use AI?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary>
+          <p class="faq-answer">I am an avid user of AI and use it daily to synthesize research, automate tasks, build micro-SaaS tools, and bring messaging to life across multiple formats.</p>
+          <p class="faq-answer">Claude is my primary engine, and I get a lot of mileage out of the AI embedded in the tools I already live in, like Slack, Notion, and Google Workspace.</p>
+          <p class="faq-answer">View my <a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener">GitHub</a> to learn more.</p>
+        </details>
+        </div>
+        <p class="faq-more">Still have questions? <a href="mailto:kamdenschewitz@icloud.com">Get in touch</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer id="ks-footer">
+    <div class="wrap">
+      <span class="footer-label">Contact</span>
+      <p class="footer-links">
+        Kamden Schewitz
+        <span>&middot;</span><a href="tel:9192081831">(919) 208-1831</a>
+        <span>&middot;</span><a href="mailto:kamdenschewitz@icloud.com">kamdenschewitz@icloud.com</a>
+        <span>&middot;</span><a href="https://www.linkedin.com/in/kschewitz/" target="_blank">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var lines = [
+        '> hi, i\'m kamden.',
+        '> product marketer at axonius.',
+        '> previously cisco.',
+        '> currently focused on cyber-physical security and AI governance.',
+        '> learn more about me below.'
+      ];
+      var el = document.getElementById('terminal-text');
+      if (!el) return;
+      var lineIdx = 0, charIdx = 0, output = '';
+      var typeSpeed = 35, lineDelay = 600;
+      var marks = [
+        [/axonius/gi, 'tk-orange'],
+        [/cisco/gi, 'tk-blue'],
+        [/cyber-physical security/gi, 'tk-teal'],
+        [/AI governance/gi, 'tk-purple']
+      ];
+      function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function paint(text) {
+        return text.split('\n').map(function(ln) {
+          var prompt = '';
+          if (ln.indexOf('> ') === 0) { prompt = '<span class="terminal-prompt">~ %</span> '; ln = ln.slice(2); }
+          else if (ln === '>') { return '<span class="terminal-prompt">~ %</span>'; }
+          var h = esc(ln);
+          marks.forEach(function(m) { h = h.replace(m[0], function(x) { return '<span class="' + m[1] + '">' + x + '</span>'; }); });
+          return prompt + h;
+        }).join('\n');
+      }
+      function render() { el.innerHTML = paint(output) + '<span class="terminal-cursor"></span>'; }
+
+      function tick() {
+        if (lineIdx >= lines.length) { render(); return; }
+        var line = lines[lineIdx];
+        if (charIdx < line.length) {
+          output += line[charIdx];
+          render();
+          charIdx++;
+          setTimeout(tick, typeSpeed);
+        } else {
+          lineIdx++;
+          charIdx = 0;
+          if (lineIdx < lines.length) {
+            output += '\n';
+            setTimeout(tick, lineDelay);
+          } else {
+            render();
+          }
+        }
+      }
+      setTimeout(tick, 500);
+    })();
+  </script>
+</div>
+  <!-- TECH MODAL -->
+  <div id="tech-overlay" aria-hidden="true">
+    <div id="tech-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+      <button type="button" class="tm-close" aria-label="Close">&times;</button>
+      <span class="tm-where"></span>
+      <h3 class="tm-title" id="tm-title"></h3>
+      <p class="tm-text"></p>
+      <div class="tm-chips"></div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var tech = {"cps": {"where": "Axonius", "title": "Cyber-Physical Security", "text": "Through my experience with <a href=\"https://www.axonius.com/platform/cyber-physical-assets\" target=\"_blank\" rel=\"noopener\">Axonius Cyber-Physical Assets</a>, I have a deep understanding of OT and industrial security, including passive discovery, device fingerprinting, risk prioritization for operational networks, and network mapping.", "chips": ["OT", "IoT", "Critical infrastructure", "IT/OT convergence"], "color": "#FF5A1F"}, "ai-spm": {"where": "Axonius", "title": "AI-SPM", "text": "I lead product marketing for our <a href=\"https://www.axonius.com/solutions/security-for-ai\" target=\"_blank\" rel=\"noopener\">AI Security Posture Management</a> solution, covering how organizations discover and govern a new class of AI assets: models, agents, MCP servers, knowledge bases, and guardrails.", "chips": ["AI-SPM", "Shadow AI", "Models and agents", "MCP"], "color": "#FF5A1F"}, "exposure": {"where": "Axonius", "title": "Exposure Management", "text": "Through my work on the Axonius Asset Cloud, I&rsquo;ve gained experience with exposure management technology, learning how leading tools correlate findings with asset context, prioritize by exploitability and criticality, and automate remediation.", "chips": ["Asset intelligence", "Vulnerability prioritization", "Remediation"], "color": "#FF5A1F"}, "sase": {"where": "Cisco", "title": "SASE & SD-WAN", "text": "I have led product marketing for secure access service edge (SASE) technology, giving me a deep understanding of how SD-WAN comes together with network security functions like NGFW, IDS/IPS, and ZTNA.", "chips": ["SD-WAN", "NGFW", "IDS/IPS", "ZTNA"], "color": "#2F5BFF"}, "nac": {"where": "Cisco", "title": "Network Access Control", "text": "I have led product marketing for network access control (NAC) technology, giving me a deep understanding of how organizations identify devices, check their posture, and decide what each one can reach on the network.", "chips": ["Device identity", "Posture checks", "Zero trust access"], "color": "#2F5BFF"}, "hardware": {"where": "Cisco", "title": "Hardware Security", "text": "Through my work on Cisco&rsquo;s enterprise switching portfolio, I understand how security is built into network hardware, from secure boot and hardware root of trust to encryption between devices.", "chips": ["Secure boot", "Root of trust", "Encryption"], "color": "#2F5BFF"}};
+      var ov = document.getElementById('tech-overlay');
+      var md = document.getElementById('tech-modal');
+      if (!ov) return;
+      var last = null;
+      function open(key, el) {
+        var t = tech[key]; if (!t) return;
+        last = el;
+        md.style.setProperty('--tm', t.color);
+        md.querySelector('.tm-where').textContent = t.where;
+        md.querySelector('.tm-title').textContent = t.title;
+        md.querySelector('.tm-text').innerHTML = t.text;
+        md.querySelector('.tm-chips').innerHTML = t.chips.map(function(x) { return '<span class="tm-chip">' + x + '</span>'; }).join('');
+        ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        md.querySelector('.tm-close').focus();
+      }
+      function close() {
+        ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (last) last.focus();
+      }
+      document.querySelectorAll('.tech-card[data-tech]').forEach(function(c) {
+        c.setAttribute('aria-haspopup', 'dialog');
+        c.addEventListener('click', function() { open(c.getAttribute('data-tech'), c); });
+        c.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c.getAttribute('data-tech'), c); } });
+      });
+      md.querySelector('.tm-close').addEventListener('click', close);
+      ov.addEventListener('click', function(e) { if (e.target === ov) close(); });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
+    })();
+  </script>
+  <!-- OUT OF OFFICE: switch projects -->
+  <script>
+    (function() {
+      var btns = document.querySelectorAll('.ooo-item button'), shots = document.querySelectorAll('.ooo-shots a');
+      btns.forEach(function(b, n) {
+        b.addEventListener('click', function() {
+          btns.forEach(function(x, k) {
+            x.setAttribute('aria-expanded', k === n);
+            document.getElementById('ooo-p' + k).hidden = k !== n;
+            shots[k].classList.toggle('on', k === n);
+          });
+        });
+      });
+    })();
+  </script>
+
+  <!-- SPEAKING VIDEO: play button -->
+  <script>
+    (function() {
+      var v = document.getElementById('speak-player'), b = document.querySelector('.speak-play');
+      b.addEventListener('click', function() { b.hidden = true; v.controls = true; v.play(); v.focus(); });
+    })();
+  </script>
+</body>
+</html>
