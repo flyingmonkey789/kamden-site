@@ -30,7 +30,7 @@ main{min-height:calc(100dvh - 44px - env(safe-area-inset-top));max-width:640px;m
 h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
 h2{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}
 .head{display:flex;align-items:center;justify-content:space-between;min-height:44px}.acts{display:flex;margin-right:-12px}.acts .act{font-size:16px}.red{color:var(--red)}.armed{font-weight:600}
-#meals{background:var(--box);border-radius:14px;padding:6px 16px 20px;margin-bottom:18px}
+#meals{background:var(--box);border-radius:14px;padding:6px 16px 12px;margin-bottom:18px}
 ul{list-style:none}
 li{display:flex;align-items:flex-start;position:relative}
 /* the circle is small but its tap area is 48 wide and as tall as the row */
@@ -80,7 +80,7 @@ if (fromHash) L.use(fromHash);
 const keepHash = () => history.replaceState(null, '', L.link ? '#' + L.link : location.pathname);
 keepHash();
 
-const rows = new Map(), drafts = new Map(), held = new Set(), tail = {}, noTail = {}, timers = new Map();
+const rows = new Map(), drafts = new Map(), held = new Set(), tail = {}, noTail = { meal: true, food: true }, timers = new Map();
 let setup = !L.link;
 
 /* ---------- Drawing: rows are kept and moved, never rebuilt, so typing survives an update from the other device ---------- */
@@ -90,8 +90,8 @@ function makeRow(id) {
   rows.set(id, li); return li;
 }
 const size = t => { t.style.height = '44px'; if (t.scrollHeight > 44) t.style.height = t.scrollHeight + 'px' };
-// A list ends in a blank line, ready to type in. Once it has text it becomes an item and a new one appears.
-// Backspace removes it (noTail); return on the last item, a tap on empty space or an empty list brings it back.
+// The blank line at the end of a list shows only after return on the last item, or when the list is empty.
+// It turns into an item once it has text, and goes away (noTail) when left empty or on backspace.
 const lastOpen = list => L.all(list).filter(x => !x.done || held.has(x.id)).pop()?.id;
 const draftOf = (id, list) => drafts.get(id) || (tail[list] === id ? { list, after: lastOpen(list) } : undefined);
 function wanted(list) {
@@ -138,7 +138,7 @@ function commit(t) {
   const li = t.closest('li'); if (!li) return; const id = li.dataset.id; clearTimeout(timers.get(id)); timers.delete(id);
   const d = draftOf(id, listOf(t)), text = t.value.trim();
   if (L.find(id)) { if (text) L.rename(id, text) }
-  else if (d && text) { drafts.delete(id); L.add(d.list, text, d.after, id) }
+  else if (d && text) { drafts.delete(id); if (id === tail[d.list]) noTail[d.list] = true; L.add(d.list, text, d.after, id) }
 }
 function startRow(list, after) {
   const id = L.newId(); drafts.set(id, { list, after }); draw(); const t = rows.get(id).lastChild; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); return t;
@@ -158,6 +158,7 @@ document.addEventListener('input', e => {
   }
   size(t); const id = idOf(t); clearTimeout(timers.get(id)); timers.set(id, setTimeout(commit, 700, t));
 });
+function toEnd(list) { const t = rows.get(lastOpen(list))?.lastChild; if (!t) return toTail(list); t.focus(); t.setSelectionRange(t.value.length, t.value.length) }
 // Backspace on an empty line deletes it and moves the cursor to the end of the line above, or to the next one if it was first
 function dropLine(t) {
   const li = t.closest('li'), id = li.dataset.id, list = listOf(t), prev = li.previousElementSibling, next = li.nextElementSibling;
@@ -177,6 +178,7 @@ document.addEventListener('focusin', e => { $('done').hidden = e.target.tagName 
 document.addEventListener('focusout', e => {
   const t = e.target; if (t.tagName !== 'TEXTAREA' || !t.isConnected) return;
   const id = idOf(t); commit(t); $('done').hidden = true;
+  if (id === tail[listOf(t)]) noTail[listOf(t)] = true;
   if (!t.value.trim()) { drafts.delete(id); L.remove(id) }
   setTimeout(draw);
 });
@@ -186,10 +188,10 @@ document.addEventListener('visibilitychange', () => { const t = document.activeE
 let undo;
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b) { // tapping empty space puts the cursor on the blank line, in the meals box or below the groceries
+  if (!b) { // tapping empty space puts the cursor at the end of the last item, in the meals box or below the shopping list
     if (setup || e.target.closest('li,header,footer,#toast')) return;
-    if (e.target.closest('#meals')) toTail('meal');
-    else if (e.clientY > document.querySelector('[data-list=food]').getBoundingClientRect().bottom) toTail('food');
+    if (e.target.closest('#meals')) toEnd('meal');
+    else if (e.clientY > document.querySelector('[data-list=food]').getBoundingClientRect().bottom) toEnd('food');
     return;
   }
   if (b.matches('.tick')) {
@@ -199,7 +201,7 @@ document.addEventListener('click', e => {
     const list = b.dataset.wipe, reset = () => { b.textContent = 'Delete'; b.classList.remove('armed') };
     if (!b.classList.contains('armed')) { b.textContent = 'Delete all?'; b.classList.add('armed'); setTimeout(reset, 4000); return }
     reset(); for (const [id, d] of drafts) if (d.list === list) drafts.delete(id);
-    noTail[list] = false; $('toast').hidden = true; L.deleteAll(list);
+    $('toast').hidden = true; L.deleteAll(list);
   } else if (b.dataset.clear) {
     const gone = L.clearDone(b.dataset.clear), n = gone.length; $('toast').hidden = false; $('toast').firstChild.textContent = n + (n === 1 ? ' item cleared' : ' items cleared');
     $('toast').lastChild.onclick = () => { L.restore(gone); $('toast').hidden = true }; clearTimeout(undo); undo = setTimeout(() => { $('toast').hidden = true }, 6000);
