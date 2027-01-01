@@ -72,6 +72,7 @@ window.Lists = (() => {
     check(k, done) { change([{ op: 'set', id: k, done }]) },
     remove(k) { if (this.find(k)) change([{ op: 'del', id: k }]) },
     clearDone(list) { const gone = this.all(list).filter(x => x.done); change(gone.map(x => ({ op: 'del', id: x.id }))); return gone },
+    deleteAll(list) { change(this.all(list).map(x => ({ op: 'del', id: x.id }))) },
     restore(gone) { change(gone.map(x => ({ op: 'add', ...x }))) },
     newId,
     async connect(text) {

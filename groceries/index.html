@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--page:#fff;--box:#F4F4F2;--ink:#1C1C1E;--soft:#6C6C72;--line:#E3E3E1;--ring:#A9A9AE;--fill:#E5A800;--act:#946200;--bar:rgba(255,255,255,.88)}
-@media (prefers-color-scheme:dark){:root{--page:#000;--box:#1C1C1E;--ink:#F2F2F4;--soft:#98989F;--line:#2F2F32;--ring:#6A6A70;--fill:#F5BE2E;--act:#F5BE2E;--bar:rgba(0,0,0,.82)}}
+:root{color-scheme:light dark;--page:#fff;--box:#F4F4F2;--ink:#1C1C1E;--soft:#6C6C72;--line:#E3E3E1;--ring:#A9A9AE;--fill:#E5A800;--act:#946200;--red:#C2331F;--bar:rgba(255,255,255,.88)}
+@media (prefers-color-scheme:dark){:root{--page:#000;--box:#1C1C1E;--ink:#F2F2F4;--soft:#98989F;--line:#2F2F32;--ring:#6A6A70;--fill:#F5BE2E;--act:#F5BE2E;--red:#FF7B6B;--bar:rgba(0,0,0,.82)}}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 body{background:var(--page);color:var(--ink);font:400 17px/24px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh}
 button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0;outline:0}
@@ -29,8 +29,8 @@ main{min-height:calc(100dvh - 44px - env(safe-area-inset-top));max-width:640px;m
 #date{text-align:center;color:var(--soft);font-size:13px;line-height:18px;padding-bottom:10px}
 h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
 h2{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}
-.head{display:flex;align-items:center;justify-content:space-between;min-height:44px}.head .act{margin-right:-12px;font-size:16px}
-#meals{background:var(--box);border-radius:14px;padding:6px 16px 8px;margin-bottom:18px}
+.head{display:flex;align-items:center;justify-content:space-between;min-height:44px}.acts{display:flex;margin-right:-12px}.acts .act{font-size:16px}.red{color:var(--red)}.armed{font-weight:600}
+#meals{background:var(--box);border-radius:14px;padding:6px 16px 20px;margin-bottom:18px}
 ul{list-style:none}
 li{display:flex;align-items:flex-start;position:relative}
 /* the circle is small but its tap area is 48 wide and as tall as the row */
@@ -56,9 +56,9 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:2;padding-bottom:env(safe-
 <main>
 <p id="date"></p>
 <section id="note" hidden>
-<h1>Meals and groceries</h1>
-<div id="meals"><div class="head"><h2>Meals this week</h2><button class="act" data-clear="meal" hidden>Clear checked</button></div><ul data-list="meal"></ul></div>
-<div class="head"><h2>Groceries</h2><button class="act" data-clear="food" hidden>Clear checked</button></div><ul data-list="food"></ul>
+<h1>Meals and Shopping</h1>
+<div id="meals"><div class="head"><h2>Meals</h2><span class="acts"><button class="act" data-clear="meal" hidden>Clear</button><button class="act red" data-wipe="meal" hidden>Delete</button></span></div><ul data-list="meal"></ul></div>
+<div class="head"><h2>Shopping List</h2><span class="acts"><button class="act" data-clear="food" hidden>Clear</button><button class="act red" data-wipe="food" hidden>Delete</button></span></div><ul data-list="food"></ul>
 </section>
 <form id="setup" hidden>
 <h1>Connect your list</h1>
@@ -80,7 +80,7 @@ if (fromHash) L.use(fromHash);
 const keepHash = () => history.replaceState(null, '', L.link ? '#' + L.link : location.pathname);
 keepHash();
 
-const rows = new Map(), drafts = new Map(), held = new Set(), tail = {}, timers = new Map();
+const rows = new Map(), drafts = new Map(), held = new Set(), tail = {}, noTail = {}, timers = new Map();
 let setup = !L.link;
 
 /* ---------- Drawing: rows are kept and moved, never rebuilt, so typing survives an update from the other device ---------- */
@@ -90,7 +90,8 @@ function makeRow(id) {
   rows.set(id, li); return li;
 }
 const size = t => { t.style.height = '44px'; if (t.scrollHeight > 44) t.style.height = t.scrollHeight + 'px' };
-// Every list ends in a blank line that is always ready to type in. Once it has text it becomes an item and a new one appears.
+// A list ends in a blank line, ready to type in. Once it has text it becomes an item and a new one appears.
+// Backspace removes it (noTail); return on the last item, a tap on empty space or an empty list brings it back.
 const lastOpen = list => L.all(list).filter(x => !x.done || held.has(x.id)).pop()?.id;
 const draftOf = (id, list) => drafts.get(id) || (tail[list] === id ? { list, after: lastOpen(list) } : undefined);
 function wanted(list) {
@@ -101,11 +102,11 @@ function wanted(list) {
     out.splice(i >= 0 ? i + 1 : firstLow < 0 ? out.length : firstLow, 0, { id, text: '', done: false, draft: true });
   }
   const end = out.findIndex(low);
-  out.splice(end < 0 ? out.length : end, 0, { id: tail[list], text: '', done: false, draft: true, tail: true });
+  if (!noTail[list] || !out.length) out.splice(end < 0 ? out.length : end, 0, { id: tail[list], text: '', done: false, draft: true, tail: true });
   return out;
 }
 function draw() {
-  $('setup').hidden = !setup; $('note').hidden = $('foot').hidden = setup; $('settings').hidden = setup;
+  $('setup').hidden = !setup; $('note').hidden = setup; $('foot').hidden = setup || !L.offline; $('settings').hidden = setup;
   $('back').hidden = $('off').hidden = !L.link;
   $('date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   if (setup) return;
@@ -122,13 +123,13 @@ function draw() {
       size(t);
     }
     document.querySelector(`[data-clear=${ul.dataset.list}]`).hidden = !want.some(x => x.done);
+    document.querySelector(`[data-wipe=${ul.dataset.list}]`).hidden = !L.all(ul.dataset.list).length;
   }
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const [k, li] of rows) {
     const d = was.has(k) && !li.contains(document.activeElement) ? was.get(k) - li.getBoundingClientRect().top : 0;
     if (Math.abs(d) > 1) li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
   }
-  const food = L.all('food'), left = food.filter(x => !x.done).length;
-  $('status').textContent = L.offline ? (L.waiting ? 'Offline. Your changes will sync later.' : 'Offline. Showing the last saved list.') : !food.length ? 'No groceries yet' : !left ? 'All done' : left + (left === 1 ? ' item left' : ' items left');
+  $('status').textContent = !L.offline ? '' : L.waiting ? 'Offline. Your changes will sync later.' : 'Offline. Showing the last saved list.';
 }
 
 /* ---------- Typing, like a checklist in a notes app: return starts the next line, delete on an empty line removes it ---------- */
@@ -142,7 +143,7 @@ function commit(t) {
 function startRow(list, after) {
   const id = L.newId(); drafts.set(id, { list, after }); draw(); const t = rows.get(id).lastChild; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); return t;
 }
-function toTail(list) { draw(); const t = rows.get(tail[list]).lastChild; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); return t }
+function toTail(list) { noTail[list] = false; draw(); const t = rows.get(tail[list]).lastChild; t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); return t }
 document.addEventListener('input', e => {
   const t = e.target; if (t.tagName !== 'TEXTAREA') return;
   if (t.value.includes('\n')) { // return, or several lines pasted at once
@@ -157,13 +158,20 @@ document.addEventListener('input', e => {
   }
   size(t); const id = idOf(t); clearTimeout(timers.get(id)); timers.set(id, setTimeout(commit, 700, t));
 });
+// Backspace on an empty line deletes it and moves the cursor to the end of the line above, or to the next one if it was first
+function dropLine(t) {
+  const li = t.closest('li'), id = li.dataset.id, list = listOf(t), prev = li.previousElementSibling, next = li.nextElementSibling;
+  if (id === tail[list]) noTail[list] = true;
+  const to = prev || (next && !next.classList.contains('on') ? next : null);
+  if (!to) { t.blur(); return } // leaving an empty line removes it
+  const x = to.lastChild, at = prev ? x.value.length : 0; x.focus({ preventScroll: true }); x.setSelectionRange(at, at); x.scrollIntoView({ block: 'nearest' });
+}
+// Some phone keyboards report backspace only this way
+document.addEventListener('beforeinput', e => { if (e.inputType === 'deleteContentBackward' && e.target.tagName === 'TEXTAREA' && !e.target.value) { e.preventDefault(); dropLine(e.target) } });
 document.addEventListener('keydown', e => {
   const t = e.target; if (t.tagName !== 'TEXTAREA') return;
   if (e.key === 'Escape') t.blur();
-  if (e.key === 'Backspace' && !t.value) {
-    e.preventDefault(); const prev = t.closest('li').previousElementSibling?.lastChild;
-    if (prev) { prev.focus(); prev.setSelectionRange(prev.value.length, prev.value.length) } else t.blur();
-  }
+  if (e.key === 'Backspace' && !t.value) { e.preventDefault(); dropLine(t) }
 });
 document.addEventListener('focusin', e => { $('done').hidden = e.target.tagName !== 'TEXTAREA' });
 document.addEventListener('focusout', e => {
@@ -187,6 +195,11 @@ document.addEventListener('click', e => {
   if (b.matches('.tick')) {
     const id = idOf(b); commit(b.nextSibling); const x = L.find(id); if (!x) { b.nextSibling.focus(); return }
     held.add(id); L.check(id, !x.done); setTimeout(() => { held.delete(id); draw() }, 600); // stays put for a moment, then drops to the bottom
+  } else if (b.dataset.wipe) { // everything in this list, for good, so it asks once more
+    const list = b.dataset.wipe, reset = () => { b.textContent = 'Delete'; b.classList.remove('armed') };
+    if (!b.classList.contains('armed')) { b.textContent = 'Delete all?'; b.classList.add('armed'); setTimeout(reset, 4000); return }
+    reset(); for (const [id, d] of drafts) if (d.list === list) drafts.delete(id);
+    noTail[list] = false; $('toast').hidden = true; L.deleteAll(list);
   } else if (b.dataset.clear) {
     const gone = L.clearDone(b.dataset.clear), n = gone.length; $('toast').hidden = false; $('toast').firstChild.textContent = n + (n === 1 ? ' item cleared' : ' items cleared');
     $('toast').lastChild.onclick = () => { L.restore(gone); $('toast').hidden = true }; clearTimeout(undo); undo = setTimeout(() => { $('toast').hidden = true }, 6000);
