@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hallpass — Incident reporting for schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1B2C;        /* deep institutional navy */
+    --ink-soft:#3A4A60;
+    --muted:#6B7A8F;
+    --line:#E4E7EC;
+    --line-soft:#EEF0F3;
+    --bg:#F7F8F6;          /* warm-neutral light */
+    --card:#FFFFFF;
+    --accent:#2563EB;      /* trustworthy blue */
+    --accent-deep:#1D4FD7;
+    --accent-wash:#EFF4FF;
+    --green:#1F9D6B;
+    --amber:#C77A1B;
+    --red:#D14343;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 1px 2px rgba(14,27,44,.04), 0 12px 32px -12px rgba(14,27,44,.12);
+    --shadow-soft:0 1px 2px rgba(14,27,44,.04), 0 6px 20px -10px rgba(14,27,44,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.04}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:'Inter';font-weight:550;font-size:15px;
+    padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.18s ease;white-space:nowrap}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#1a2a40;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);background:#fff}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-deep);transform:translateY(-1px)}
+  .btn .arrow{transition:transform .18s ease}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;padding:14px 0;
+    background:rgba(247,248,246,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+  .mark svg{width:17px;height:17px}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:14.5px;color:var(--ink-soft);font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:820px){.nav-links{display:none}.nav-cta .btn-ghost{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:78px 0 70px;text-align:center;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:550;color:var(--accent-deep);
+    background:var(--accent-wash);border:1px solid #DCE7FF;padding:6px 14px;border-radius:999px;margin-bottom:26px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(31,157,107,.18)}
+  .hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:700;max-width:14ch;margin:0 auto 22px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.sub{font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:52ch;margin:0 auto 34px;line-height:1.5}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-note{margin-top:20px;font-size:13.5px;color:var(--muted)}
+
+  /* ---------- hero dashboard ---------- */
+  .stage{margin:62px auto 0;max-width:1000px;position:relative}
+  .stage::before{content:"";position:absolute;inset:-8% -6% auto -6%;height:120%;
+    background:radial-gradient(60% 80% at 50% 0%,rgba(37,99,235,.10),transparent 70%);z-index:0}
+  .dash{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;text-align:left}
+  .dash-top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line-soft)}
+  .dash-top .left{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+  .dash-top .left .di{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+  .dash-top .left .di svg{width:14px;height:14px}
+  .dash-top .right{display:flex;gap:7px}
+  .pill{font-size:12px;font-weight:550;padding:5px 11px;border-radius:999px;background:var(--bg);color:var(--ink-soft);border:1px solid var(--line)}
+  .pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .dash-body{display:grid;grid-template-columns:1fr 320px;gap:0}
+  @media(max-width:760px){.dash-body{grid-template-columns:1fr}.dash-aside{display:none}}
+  .feed{padding:8px 8px 14px}
+  .feed-h{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+  .live{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:12px;text-transform:none;letter-spacing:0}
+  .live .ld{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  .row{display:flex;gap:13px;align-items:flex-start;padding:13px 14px;border-radius:13px;transition:background .15s}
+  .row:hover{background:var(--bg)}
+  .row+ .row{border-top:1px solid var(--line-soft)}
+  .tag{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+  .t-red{background:#FDECEC}.t-amber{background:#FBF1E3}.t-blue{background:var(--accent-wash)}.t-green{background:#E7F5EF}
+  .row .meta{flex:1;min-width:0}
+  .row .meta .title{font-weight:600;font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .badge{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;letter-spacing:.02em;text-transform:uppercase}
+  .b-red{background:#FDECEC;color:var(--red)}.b-amber{background:#FBF1E3;color:var(--amber)}.b-blue{background:var(--accent-wash);color:var(--accent-deep)}
+  .row .meta .desc{font-size:13px;color:var(--muted);margin-top:2px}
+  .row .when{flex:none;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+  .row.fresh{animation:slidein .5s ease}
+  @keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .dash-aside{border-left:1px solid var(--line-soft);padding:20px 20px;background:linear-gradient(180deg,#fff, #FCFCFD)}
+  .aside-h{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:14px}
+  .stat{margin-bottom:18px}
+  .stat .n{font-family:'Bricolage Grotesque';font-weight:700;font-size:30px;color:var(--ink);line-height:1}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .stat .delta{font-size:12px;font-weight:600;margin-left:8px}
+  .down{color:var(--green)}.up{color:var(--red)}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:74px;margin-top:6px}
+  .bars span{flex:1;background:var(--accent-wash);border-radius:5px 5px 0 0;position:relative}
+  .bars span::after{content:"";position:absolute;inset:auto 0 0 0;height:var(--h);background:linear-gradient(180deg,#6F9BFF,var(--accent));border-radius:5px 5px 0 0}
+
+  /* ---------- logos ---------- */
+  .logos{padding:46px 0 8px;text-align:center}
+  .logos p{font-size:13px;color:var(--muted);font-weight:550;letter-spacing:.04em;text-transform:uppercase;margin-bottom:22px}
+  .logo-row{display:flex;align-items:center;justify-content:center;gap:clamp(26px,5vw,60px);flex-wrap:wrap;opacity:.62}
+  .logo-row span{font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;color:var(--ink-soft);white-space:nowrap}
+
+  /* ---------- section frame ---------- */
+  section{position:relative}
+  .sec{padding:96px 0}
+  .sec-head{max-width:680px;margin:0 auto 54px;text-align:center}
+  .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--accent-deep);
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+  .kicker::before{content:"";width:16px;height:1.5px;background:var(--accent)}
+  .kicker::after{content:"";width:16px;height:1.5px;background:var(--accent)}
+  .sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:700;margin-bottom:16px}
+  .sec-head p{font-size:17.5px;color:var(--ink-soft);line-height:1.5}
+
+  /* ---------- problem / solution ---------- */
+  .ps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:980px;margin:0 auto}
+  @media(max-width:760px){.ps-grid{grid-template-columns:1fr}}
+  .ps-col{border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px;background:var(--bg)}
+  .ps-col.solve{background:var(--ink);border-color:var(--ink)}
+  .ps-col .lab{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;margin-bottom:22px;letter-spacing:.02em}
+  .ps-col.prob .lab{color:var(--red)}
+  .ps-col.solve .lab{color:#9FC0FF}
+  .ps-col h3{font-size:23px;font-weight:700;margin-bottom:8px}
+  .ps-col.solve h3{color:#fff}
+  .ps-col > p.intro{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+  .ps-col.solve > p.intro{color:#A9B7C9}
+  .ps-list{list-style:none;display:flex;flex-direction:column;gap:15px}
+  .ps-list li{display:flex;gap:13px;align-items:flex-start;font-size:15px;color:var(--ink-soft)}
+  .ps-col.solve .ps-list li{color:#D7DFEA}
+  .ic{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+  .ic.x{background:#FDECEC}
+  .ic.c{background:rgba(159,192,255,.16)}
+  .ic svg{width:14px;height:14px}
+
+  /* ---------- how it works (blades) ---------- */
+  .blade{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:34px}
+  .blade:nth-child(even) .blade-copy{order:2}
+  @media(max-width:840px){.blade{grid-template-columns:1fr;gap:30px}.blade:nth-child(even) .blade-copy{order:0}}
+  .blade-step{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+  .blade-num{width:34px;height:34px;border-radius:10px;background:var(--accent-wash);color:var(--accent-deep);
+    display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:16px;border:1px solid #DCE7FF}
+  .blade-step .sl{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .blade-copy h3{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px;max-width:16ch}
+  .blade-copy p{font-size:16.5px;color:var(--ink-soft);line-height:1.55;max-width:42ch}
+  .blade-copy .micro{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+  .blade-copy .micro div{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink-soft)}
+  .blade-copy .micro svg{width:18px;height:18px;flex:none}
+  .blade-visual{position:relative}
+
+  /* shared device / panel visuals */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);overflow:hidden}
+  .panel-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+  .panel-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .panel-bar .pt{margin-left:8px;font-size:12.5px;color:var(--muted);font-weight:550}
+
+  /* phone */
+  .phone{width:248px;margin:0 auto;background:var(--ink);border-radius:34px;padding:10px;box-shadow:var(--shadow)}
+  .phone-screen{background:#fff;border-radius:26px;overflow:hidden}
+  .ph-top{padding:16px 18px 12px;border-bottom:1px solid var(--line-soft)}
+  .ph-top .t1{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .ph-top .t2{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;margin-top:3px}
+  .ph-types{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ph-type{border:1px solid var(--line);border-radius:11px;padding:12px 11px;font-size:12.5px;font-weight:600;color:var(--ink-soft);display:flex;flex-direction:column;gap:8px}
+  .ph-type.sel{border-color:var(--accent);background:var(--accent-wash);color:var(--accent-deep)}
+  .ph-type .em{font-size:18px}
+  .ph-cta{margin:6px 16px 18px;background:var(--accent);color:#fff;text-align:center;padding:12px;border-radius:11px;font-weight:600;font-size:14px}
+
+  /* map of sites */
+  .sites{padding:18px}
+  .site{display:flex;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;margin-bottom:11px;background:#fff}
+  .site:last-child{margin-bottom:0}
+  .site .sd{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:15px;color:var(--ink)}
+  .site .si{flex:1}
+  .site .si .nm{font-weight:600;font-size:14.5px}
+  .site .si .ds{font-size:12.5px;color:var(--muted)}
+  .site .trend{display:flex;align-items:flex-end;gap:3px;height:30px}
+  .site .trend i{width:5px;background:var(--accent-wash);border-radius:3px 3px 0 0;position:relative}
+  .site .trend i::after{content:"";position:absolute;inset:auto 0 0 0;height:var(--h);background:var(--accent);border-radius:3px 3px 0 0}
+  .site .chip{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px}
+  .chip-down{background:#E7F5EF;color:var(--green)}
+  .chip-up{background:#FDECEC;color:var(--red)}
+
+  /* trend chart */
+  .chart{padding:20px 20px 16px}
+  .chart-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .chart-h .ttl{font-weight:600;font-size:14.5px}
+  .chart-h .sel2{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+  .grid-rows{position:relative;height:150px;margin-bottom:12px}
+  .grid-rows .gl{position:absolute;left:0;right:0;height:1px;background:var(--line-soft)}
+  .area-svg{position:absolute;inset:0;width:100%;height:100%}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:block}
+
+  /* ---------- value cards ---------- */
+  .values{background:var(--ink);color:#fff}
+  .values .sec-head h2{color:#fff}
+  .values .sec-head p{color:#A9B7C9}
+  .values .kicker{color:#9FC0FF}
+  .values .kicker::before,.values .kicker::after{background:#9FC0FF}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.vgrid{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+  .vcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:32px 28px;transition:.2s}
+  .vcard:hover{background:rgba(255,255,255,.07);transform:translateY(-3px)}
+  .vicon{width:46px;height:46px;border-radius:12px;background:var(--accent);display:grid;place-items:center;margin-bottom:22px}
+  .vicon svg{width:23px;height:23px}
+  .vcard h3{font-size:21px;font-weight:700;color:#fff;margin-bottom:10px}
+  .vcard p{font-size:15px;color:#A9B7C9;line-height:1.55;margin-bottom:18px}
+  .vcard ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .vcard ul li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#D7DFEA}
+  .vcard ul li svg{width:17px;height:17px;flex:none;margin-top:1px}
+
+  /* ---------- faq ---------- */
+  .faq-wrap{max-width:760px;margin:0 auto}
+  .faq{border-bottom:1px solid var(--line)}
+  .faq:first-child{border-top:1px solid var(--line)}
+  .faq summary{list-style:none;display:block}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::marker{content:""}
+  .faq button{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:26px 4px;text-align:left;font-family:'Bricolage Grotesque';font-weight:600;font-size:18.5px;color:var(--ink)}
+  .faq .chev{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;transition:.22s}
+  .faq .chev svg{width:15px;height:15px;transition:transform .22s}
+  .faq[open] .chev{background:var(--accent);border-color:var(--accent)}
+  .faq[open] .chev svg{transform:rotate(45deg)}
+  .faq[open] .chev svg path{stroke:#fff}
+  .faq .ans{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq[open] .ans{max-height:240px}
+  .faq .ans p{padding:0 4px 26px;font-size:15.5px;color:var(--ink-soft);line-height:1.6;max-width:64ch}
+
+  /* ---------- final cta ---------- */
+  .final{padding:30px 0 90px}
+  .final-card{position:relative;background:var(--accent);border-radius:28px;padding:64px 48px;text-align:center;overflow:hidden}
+  .final-card::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(50% 120% at 12% 0%,rgba(255,255,255,.18),transparent 60%),
+    radial-gradient(60% 130% at 100% 100%,rgba(13,27,44,.28),transparent 55%)}
+  .final-card > *{position:relative;z-index:1}
+  .final-card h2{font-size:clamp(30px,4.4vw,46px);font-weight:700;color:#fff;max-width:18ch;margin:0 auto 16px}
+  .final-card p{font-size:18px;color:rgba(255,255,255,.86);max-width:46ch;margin:0 auto 30px}
+  .final-cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+  .final-card .btn-primary{background:#fff;color:var(--ink)}
+  .final-card .btn-primary:hover{background:#F0F3F8}
+  .final-card .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+  .final-card .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#fff;padding:64px 0 38px}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.10)}
+  @media(max-width:760px){.foot-top{grid-template-columns:1fr 1fr;gap:34px 24px}.foot-brand{grid-column:1/-1}}
+  .foot-brand .brand{color:#fff;margin-bottom:14px}
+  .foot-brand .mark{background:#fff}
+  .foot-brand .mark svg path{stroke:var(--ink)}
+  .foot-brand p{font-size:14.5px;color:#94A3B6;max-width:30ch;line-height:1.6}
+  .fcol h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#7E8DA1;margin-bottom:16px;font-weight:600;font-family:'Inter'}
+  .fcol a{display:block;font-size:14.5px;color:#C2CCD8;margin-bottom:11px}
+  .fcol a:hover{color:#fff}
+  .foot-bot{display:flex;align-items:center;justify-content:space-between;padding-top:26px;font-size:13.5px;color:#7E8DA1;flex-wrap:wrap;gap:14px}
+  .foot-bot .soc{display:flex;gap:14px}
+  .foot-bot .soc a{color:#94A3B6}.foot-bot .soc a:hover{color:#fff}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 5v14M5 12h11M16 7l4 5-4 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Hallpass
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#solution">Why Hallpass</a>
+      <a href="#districts">For districts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Log in</a>
+      <a href="#cta" class="btn btn-primary">Book a demo</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Incident reporting for K-12 schools</span>
+    <h1>Report incidents in <em>seconds</em>, not paperwork.</h1>
+    <p class="sub">Hallpass gives faculty a mobile app to log incidents the moment they happen. Districts get one clear view of every site, grade, and trend.</p>
+    <div class="hero-cta">
+      <a href="#how" class="btn btn-accent">See how it works <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#solution" class="btn btn-ghost">Learn more</a>
+    </div>
+    <p class="hero-note">Built for the way teachers actually work. No training required.</p>
+
+    <!-- HERO DASHBOARD -->
+    <div class="stage">
+      <div class="dash">
+        <div class="dash-top">
+          <div class="left"><span class="di"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5v14M5 12h11M16 7l4 5-4 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Lincoln Unified District</div>
+          <div class="right">
+            <span class="pill on">Today</span>
+            <span class="pill">This week</span>
+            <span class="pill">All sites</span>
+          </div>
+        </div>
+        <div class="dash-body">
+          <div class="feed">
+            <div class="feed-h"><span>Incident feed</span><span class="live"><span class="ld"></span> Live</span></div>
+            <div id="feed">
+              <div class="row">
+                <div class="tag t-red">🚨</div>
+                <div class="meta"><div class="title">Physical altercation <span class="badge b-red">Urgent</span></div><div class="desc">Cafeteria · Reported by M. Reyes · Roosevelt High</div></div>
+                <div class="when">just now</div>
+              </div>
+              <div class="row">
+                <div class="tag t-amber">⚕️</div>
+                <div class="meta"><div class="title">Allergic reaction <span class="badge b-amber">Medical</span></div><div class="desc">Nurse notified · Grade 4 · Lincoln Elementary</div></div>
+                <div class="when">4 min ago</div>
+              </div>
+              <div class="row">
+                <div class="tag t-blue">📦</div>
+                <div class="meta"><div class="title">Theft of property <span class="badge b-blue">Logged</span></div><div class="desc">Locker bay B · Reported by J. Cole · Edison Middle</div></div>
+                <div class="when">22 min ago</div>
+              </div>
+              <div class="row">
+                <div class="tag t-green">✏️</div>
+                <div class="meta"><div class="title">Property damage <span class="badge b-blue">Logged</span></div><div class="desc">Room 214 · Reported by A. Patel · Roosevelt High</div></div>
+                <div class="when">1 hr ago</div>
+              </div>
+            </div>
+          </div>
+          <aside class="dash-aside">
+            <div class="aside-h">Today at a glance</div>
+            <div class="stat"><div class="n">12 <span class="delta down">▼ 18%</span></div><div class="l">Incidents reported today</div></div>
+            <div class="stat"><div class="n">3.2<span style="font-size:15px"> min</span></div><div class="l">Avg. time to log</div></div>
+            <div class="aside-h" style="margin-top:6px">Last 7 days</div>
+            <div class="bars">
+              <span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span>
+              <span style="--h:80%"></span><span style="--h:55%"></span><span style="--h:35%"></span><span style="--h:50%"></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <div class="wrap">
+    <p>Trusted by school districts and faculty</p>
+    <div class="logo-row">
+      <span>Lincoln Unified</span><span>Westbrook ISD</span><span>Maple Grove Schools</span><span>Riverside County</span><span>Summit Academy</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="sec ps" id="solution">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The problem</span>
+      <h2>Incident reporting is stuck on paper</h2>
+      <p>When something happens in a hallway or classroom, the report is what protects students and staff. Today that report is slow, inconsistent, and impossible to learn from.</p>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-col prob reveal">
+        <span class="lab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16.5h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="#D14343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> The way it works now</span>
+        <h3>Manual write-ups slow everything down</h3>
+        <p class="intro">A teacher fills out a form, walks it to the office, and waits. Details get lost. Nobody sees the full picture.</p>
+        <ul class="ps-list">
+          <li><span class="ic x"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="#D14343" stroke-width="2.2" stroke-linecap="round"/></svg></span> Paper forms and faded memory by the time they're filed</li>
+          <li><span class="ic x"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="#D14343" stroke-width="2.2" stroke-linecap="round"/></svg></span> Hours of admin time spent re-keying reports</li>
+          <li><span class="ic x"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="#D14343" stroke-width="2.2" stroke-linecap="round"/></svg></span> No consistent record across classrooms or schools</li>
+          <li><span class="ic x"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="#D14343" stroke-width="2.2" stroke-linecap="round"/></svg></span> District leaders find out about patterns far too late</li>
+        </ul>
+      </div>
+      <div class="ps-col solve reveal">
+        <span class="lab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 5v14M5 12h11M16 7l4 5-4 5" stroke="#9FC0FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> With Hallpass</span>
+        <h3>One tap, logged, and visible</h3>
+        <p class="intro">Faculty report from their phone in the moment. The record is accurate, the office is notified, and the district can see it.</p>
+        <ul class="ps-list">
+          <li><span class="ic c"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Log incidents in near real time, right where they happen</li>
+          <li><span class="ic c"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Accurate accounts captured before details fade</li>
+          <li><span class="ic c"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> The same structured record for every site</li>
+          <li><span class="ic c"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Trends surface at the grade, school, and district level</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">How it works</span>
+      <h2>From hallway to district view in three steps</h2>
+      <p>Hallpass fits the moment an incident happens, then carries that record all the way up to the people who need to act on it.</p>
+    </div>
+
+    <!-- blade 1 -->
+    <div class="blade reveal">
+      <div class="blade-copy">
+        <div class="blade-step"><span class="blade-num">1</span><span class="sl">Report</span></div>
+        <h3>Faculty log it from their phone</h3>
+        <p>A teacher opens the app, picks the incident type, and adds what they saw. Fights, allergic reactions, theft, property damage, or substances. It takes seconds, and it works the same every time.</p>
+        <div class="micro">
+          <div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1F9D6B" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#1F9D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Works on any phone, no training needed</div>
+          <div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1F9D6B" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#1F9D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Guided fields keep every report consistent</div>
+        </div>
+      </div>
+      <div class="blade-visual">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="ph-top"><div class="t1">New incident</div><div class="t2">What happened?</div></div>
+            <div class="ph-types">
+              <div class="ph-type sel"><span class="em">🚨</span> Altercation</div>
+              <div class="ph-type"><span class="em">⚕️</span> Medical</div>
+              <div class="ph-type"><span class="em">📦</span> Theft</div>
+              <div class="ph-type"><span class="em">✏️</span> Damage</div>
+              <div class="ph-type"><span class="em">💊</span> Substances</div>
+              <div class="ph-type"><span class="em">⋯</span> Other</div>
+            </div>
+            <div class="ph-cta">Submit report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- blade 2 -->
+    <div class="blade reveal">
+      <div class="blade-copy">
+        <div class="blade-step"><span class="blade-num">2</span><span class="sl">Log</span></div>
+        <h3>Every report lands in one place</h3>
+        <p>The moment it's submitted, the incident is recorded and the right people are notified. No paper to carry, no double entry, no waiting for it to reach the office.</p>
+        <div class="micro">
+          <div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1F9D6B" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#1F9D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Office and nurse notified automatically</div>
+          <div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1F9D6B" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#1F9D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> A complete, time-stamped account every time</div>
+        </div>
+      </div>
+      <div class="blade-visual">
+        <div class="panel">
+          <div class="panel-bar"><i></i><i></i><i></i><span class="pt">Roosevelt High · Incident log</span></div>
+          <div class="sites">
+            <div class="site"><div class="sd" style="background:#FDECEC">🚨</div><div class="si"><div class="nm">Physical altercation</div><div class="ds">Cafeteria · 11:42 AM · M. Reyes</div></div><span class="chip chip-up">Open</span></div>
+            <div class="site"><div class="sd" style="background:#FBF1E3">⚕️</div><div class="si"><div class="nm">Allergic reaction</div><div class="ds">Gym · 10:15 AM · Nurse notified</div></div><span class="chip chip-down">Resolved</span></div>
+            <div class="site"><div class="sd" style="background:#EFF4FF">📦</div><div class="si"><div class="nm">Theft of property</div><div class="ds">Locker bay B · 9:03 AM · J. Cole</div></div><span class="chip chip-down">Logged</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- blade 3 -->
+    <div class="blade reveal">
+      <div class="blade-copy">
+        <div class="blade-step"><span class="blade-num">3</span><span class="sl">See</span></div>
+        <h3>Districts see the whole picture</h3>
+        <p>Roll every report up into one view. Compare schools, drill into a grade level, and watch how a site is trending over the term. The patterns that used to stay hidden are finally in front of you.</p>
+        <div class="micro">
+          <div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1F9D6B" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#1F9D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Compare across every school in the district</div>
+          <div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1F9D6B" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#1F9D6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Spot trends by grade, site, and term</div>
+        </div>
+      </div>
+      <div class="blade-visual">
+        <div class="panel">
+          <div class="panel-bar"><i></i><i></i><i></i><span class="pt">District overview · Incidents by site</span></div>
+          <div class="chart">
+            <div class="chart-h"><span class="ttl">Reports this term</span><span class="sel2">All grades ▾</span></div>
+            <div class="grid-rows">
+              <div class="gl" style="top:0"></div><div class="gl" style="top:33%"></div><div class="gl" style="top:66%"></div><div class="gl" style="top:99%"></div>
+              <svg class="area-svg" viewBox="0 0 300 150" preserveAspectRatio="none">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".22"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,110 L50,95 L100,105 L150,70 L200,80 L250,45 L300,55 L300,150 L0,150 Z" fill="url(#g1)"/>
+                <path d="M0,110 L50,95 L100,105 L150,70 L200,80 L250,45 L300,55" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M0,128 L50,120 L100,124 L150,112 L200,118 L250,108 L300,112" fill="none" stroke="#9FC0FF" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="legend"><span><i style="background:#2563EB"></i> Roosevelt High</span><span><i style="background:#9FC0FF"></i> District average</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="sec values" id="districts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Built for districts</span>
+      <h2>Less paperwork. Better records. Clearer decisions.</h2>
+      <p>Hallpass works for the teacher in the hallway and the administrator across the district, with one record that serves them both.</p>
+    </div>
+    <div class="vgrid">
+      <div class="vcard reveal">
+        <div class="vicon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="#fff" stroke-width="1.9"/><path d="M10 18.5h4" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>Built for faculty</h3>
+        <p>A reporting tool teachers will actually use, because it takes seconds and asks for exactly what matters.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Report from any phone in the moment</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> No login walls or training sessions</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Hours of paperwork off their plate</li>
+        </ul>
+      </div>
+      <div class="vcard reveal">
+        <div class="vicon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V8l5-4 5 4v13M9 21v-4h2v4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Built for schools</h3>
+        <p>One accurate, consistent account of everything that happens on site, ready when you need it.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Time-stamped records you can stand behind</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> The right staff notified the moment it's logged</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> A clear view of how the school is doing</li>
+        </ul>
+      </div>
+      <div class="vcard reveal">
+        <div class="vicon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16M8 16l3-4 3 2 4-6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Built for districts</h3>
+        <p>See every site at once, compare across schools, and act on trends before they become problems.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> One view across all schools and grades</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Trends by grade level, site, and term</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#9FC0FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> The data to back up every decision</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions</span>
+      <h2>What districts ask us</h2>
+    </div>
+    <div class="faq-wrap reveal">
+      <details class="faq" open>
+        <summary><button>How long does it take faculty to learn Hallpass?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"/></svg></span></button></summary>
+        <div class="ans"><p>There's nothing to learn. A teacher opens the app, taps the type of incident, and fills in a few guided fields. Most faculty file their first report in under a minute, with no training session required.</p></div>
+      </details>
+      <details class="faq">
+        <summary><button>What kinds of incidents can teachers report?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"/></svg></span></button></summary>
+        <div class="ans"><p>Anything that needs a record. Physical altercations, allergic reactions and medical events, theft, property damage, and substance-related incidents all have their own guided report. You can adapt the categories to match how your district already classifies incidents.</p></div>
+      </details>
+      <details class="faq">
+        <summary><button>Can we see data across all of our schools?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"/></svg></span></button></summary>
+        <div class="ans"><p>Yes. Districts get one view that rolls up every site. You can look at a single school, drill into a grade level, or compare trends across all your schools over the term, all from the same place.</p></div>
+      </details>
+      <details class="faq">
+        <summary><button>How does Hallpass handle sensitive student information?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"/></svg></span></button></summary>
+        <div class="ans"><p>Incident records are kept secure and access is limited to the staff who need them. Reports are visible to the right people at the school and district level, and we build with student-data privacy expectations in mind. We're happy to walk your team through the specifics during a demo.</p></div>
+      </details>
+      <details class="faq">
+        <summary><button>Does it work alongside the systems we already use?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"/></svg></span></button></summary>
+        <div class="ans"><p>Hallpass works as a standalone tool out of the box, so you can get faculty reporting without a long rollout. For districts that want it, we can talk through how Hallpass fits with your existing student and reporting systems.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <div class="final-card reveal">
+      <h2>See what your district has been missing</h2>
+      <p>Book a short demo and we'll show you Hallpass with a real district view. No paperwork required.</p>
+      <div class="final-cta">
+        <a href="#" class="btn btn-primary">Book a demo <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="brand">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5v14M5 12h11M16 7l4 5-4 5" stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Hallpass
+        </a>
+        <p>Incident reporting that fits the moment it happens, for every school in your district.</p>
+      </div>
+      <div class="fcol">
+        <h4>Product</h4>
+        <a href="#how">How it works</a>
+        <a href="#solution">Why Hallpass</a>
+        <a href="#districts">For districts</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="fcol">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">Data practices</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Hallpass. Made for schools.</span>
+      <div class="soc">
+        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 17V9.99H6V17h2.34zM7.17 8.93a1.36 1.36 0 1 0 0-2.72 1.36 1.36 0 0 0 0 2.72zM18 17v-3.84c0-2.05-1.1-3-2.56-3-1.18 0-1.71.65-2 1.1V9.99h-2.34V17h2.34v-3.91c0-.21.02-.41.08-.56.16-.41.54-.84 1.17-.84.83 0 1.16.63 1.16 1.55V17H18z"/></svg></a>
+        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.4 8.5L23 22h-6.6l-5.2-6.8L5.2 22H2l7.9-9.1L1.5 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.3 3.9H5.4L17.7 20z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header border
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // single-open FAQ
+  document.querySelectorAll('.faq').forEach(d=>{
+    d.querySelector('summary').addEventListener('click',ev=>{
+      ev.preventDefault();
+      const open=d.open;
+      document.querySelectorAll('.faq').forEach(o=>o.open=false);
+      d.open=!open;
+    });
+  });
+
+  // live feed: gently rotate the top item
+  const feed=document.getElementById('feed');
+  const samples=[
+    {tag:'t-red',em:'🚨',title:'Physical altercation',badge:'b-red',bt:'Urgent',desc:'Hallway C · Reported by T. Nguyen · Edison Middle'},
+    {tag:'t-amber',em:'⚕️',title:'Allergic reaction',badge:'b-amber',bt:'Medical',desc:'Cafeteria · Nurse notified · Lincoln Elementary'},
+    {tag:'t-blue',em:'💊',title:'Substance found',badge:'b-blue',bt:'Logged',desc:'Parking lot · Reported by D. Okafor · Roosevelt High'},
+    {tag:'t-green',em:'✏️',title:'Property damage',badge:'b-blue',bt:'Logged',desc:'Library · Reported by S. Bauer · Edison Middle'},
+  ];
+  let i=0;
+  function rotate(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const s=samples[i%samples.length]; i++;
+    const row=document.createElement('div');
+    row.className='row fresh';
+    row.innerHTML=`<div class="tag ${s.tag}">${s.em}</div>
+      <div class="meta"><div class="title">${s.title} <span class="badge ${s.badge}">${s.bt}</span></div><div class="desc">${s.desc}</div></div>
+      <div class="when">just now</div>`;
+    feed.insertBefore(row,feed.firstChild);
+    const rows=feed.querySelectorAll('.row');
+    rows.forEach((r,idx)=>{const w=r.querySelector('.when'); if(idx===1)w.textContent='2 min ago'; else if(idx===2)w.textContent='9 min ago'; else if(idx===3)w.textContent='24 min ago';});
+    if(rows.length>4)feed.removeChild(rows[rows.length-1]);
+  }
+  setInterval(rotate,4200);
+</script>
+</body>
+</html>
