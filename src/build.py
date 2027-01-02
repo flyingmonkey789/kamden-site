@@ -194,7 +194,7 @@ html=f"""<!DOCTYPE html>
       </section>
 
       <section class="panel" id="home">
-        <p>Observations, insights, and perspectives drawn from conversations with security teams, analyst briefings, and ongoing market research.</p>
+        <p>Insights and perspectives informed by conversations with security teams, analyst briefings, ongoing market research, and aggregated public data.</p>
         <ul class="fx">
 {fn}        </ul>
       </section>
