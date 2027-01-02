@@ -158,14 +158,14 @@ html=f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="layout">
-    <a class="pfp" href="#about" aria-label="Home"><img src="{photo}" alt="Kamden Schewitz" /></a>
+    <a class="pfp" href="#home" aria-label="Home"><img src="{photo}" alt="Kamden Schewitz" /></a>
     <div class="head"><h1 class="name">Kamden Schewitz</h1>{{META}}<div class="hicons"><a href="mailto:kamdenschewitz@icloud.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg><span>Email</span></a><a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg><span>LinkedIn</span></a><a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a></div></div>
 
     <aside class="side">
       <ul class="nav">
-        <li><a href="#about" data-tab="about">About</a></li>
-        <li><a href="#writing" data-tab="writing">Writing</a></li>
+        <li><a href="#home" data-tab="home">Home</a></li>
         <li><a href="#projects" data-tab="projects">Projects</a></li>
+        <li><a href="#about" data-tab="about">About</a></li>
       </ul>
     </aside>
 
@@ -183,7 +183,7 @@ html=f"""<!DOCTYPE html>
         <p class="mob">Away from work, I enjoy hiking, golfing, and, more recently, playing pickleball.</p>
       </section>
 
-      <section class="panel" id="writing">
+      <section class="panel" id="home">
         <p>Observations, insights, and perspectives drawn from conversations with security teams, analyst briefings, and ongoing market research.</p>
         <ul class="fx">
 {fn}        </ul>
@@ -206,10 +206,10 @@ html=f"""<!DOCTYPE html>
 
   <script>
     (function() {{
-      var ids = ['about', 'writing', 'projects'];
+      var ids = ['home', 'projects', 'about'];
       function show() {{
-        var id = (location.hash || '#about').slice(1);
-        if (ids.indexOf(id) < 0) id = 'about';
+        var id = (location.hash || '#home').slice(1);
+        if (ids.indexOf(id) < 0) id = 'home';
         ids.forEach(function(k) {{
           document.getElementById(k).classList.toggle('on', k === id);
           document.querySelector('[data-tab="' + k + '"]').classList.toggle('on', k === id);

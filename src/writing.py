@@ -79,12 +79,12 @@ def _shell(index_html):
     pfp = re.search(r'<a class="pfp".*?</a>', body, re.S).group(0)
     head = body[body.index('<div class="head">'):body.index('<aside')].strip()
     footer = re.search(r'<footer>.*?</footer>', body, re.S).group(0)
-    pfp = pfp.replace('href="#about"', 'href="../#about"').replace('src="assets/', 'src="../assets/')
+    pfp = pfp.replace('href="#home"', 'href="../#home"').replace('src="assets/', 'src="../assets/')
     head = head.replace('<h1 class="name">Kamden Schewitz</h1>', '<p class="name">Kamden Schewitz</p>')
     nav = ('<aside class="side">\n      <ul class="nav">\n'
-           '        <li><a href="../#about">About</a></li>\n'
-           '        <li><a href="../#writing" class="on" aria-current="page">Writing</a></li>\n'
+           '        <li><a href="../#home" class="on" aria-current="page">Home</a></li>\n'
            '        <li><a href="../#projects">Projects</a></li>\n'
+           '        <li><a href="../#about">About</a></li>\n'
            '      </ul>\n    </aside>')
     return style, pfp, head, nav, footer
 
@@ -130,7 +130,7 @@ def build(notes, root, index_html):
 
     <main class="main">
       <article class="cs" style="--c:{c};">
-        <a class="back" href="../#writing">&larr; All writing</a>
+        <a class="back" href="../#home">&larr; All writing</a>
 
         <header class="art-head">
           <h1 class="art-title">{t}</h1>
@@ -152,7 +152,7 @@ def build(notes, root, index_html):
         </div>
 
         <section class="related">
-          <div class="related-head"><span>More writing</span><a href="../#writing">View all &rarr;</a></div>
+          <div class="related-head"><span>More writing</span><a href="../#home">View all &rarr;</a></div>
           <div class="grid">{cards}</div>
         </section>
       </article>
