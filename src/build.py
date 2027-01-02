@@ -11,6 +11,7 @@ IC={'Technology':'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-
 'OT Security':'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'}
 def ic(tg): return f'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[tg]}</svg>'
 from thumbs import THUMBS
+from shared import COPY_EMAIL_JS
 from writing import slug, build as build_writing
 fn=''.join(f'''          <li class="wr-item"><span class="wr-thumb" style="background:{c};">{THUMBS[t](c)}</span><span class="wr-text"><h3><a href="writing/{slug(t)}.html">{t}</a></h3><p>{de}</p><a class="pj-cta" href="writing/{slug(t)}.html">Read now <span>&rarr;</span></a></span></li>
 ''' for d,tg,c,t,de in notes)
@@ -43,6 +44,8 @@ html=f"""<!DOCTYPE html>
     .role-item.on {{ opacity: 1; pointer-events: auto; }}
     .role-pill {{ display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; background: var(--c); color: #fff; font-size: 14px; font-weight: 500; }}
     .role-text {{ font-size: 16px; font-weight: 500; color: #111; }}
+    .toast {{ position: fixed; left: 50%; bottom: 28px; z-index: 100; transform: translate(-50%, 12px); padding: 10px 16px; border-radius: 999px; background: #111; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 10px 28px rgba(0,0,0,0.18); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }}
+    .toast.show {{ opacity: 1; transform: translate(-50%, 0); }}
     .hicons {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }}
     .hicons a {{ display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px 0 11px; border: 1px solid #d9d9d5; border-radius: 999px; font-size: 13px; font-weight: 500; color: #222; text-decoration: none; transition: border-color 0.18s, background 0.18s, color 0.18s; }}
     .hicons a:hover {{ border-color: #111; background: #111; color: #fff; }}
@@ -159,7 +162,7 @@ html=f"""<!DOCTYPE html>
 <body>
   <div class="layout">
     <a class="pfp" href="#home" aria-label="Home"><img src="{photo}" alt="Kamden Schewitz" /></a>
-    <div class="head"><h1 class="name">Kamden Schewitz</h1>{{META}}<div class="hicons"><a href="mailto:kamdenschewitz@icloud.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg><span>Email</span></a><a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg><span>LinkedIn</span></a><a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a></div></div>
+    <div class="head"><h1 class="name">Kamden Schewitz</h1>{{META}}<div class="hicons"><a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg><span>LinkedIn</span></a><a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a><a href="mailto:kamdenschewitz@icloud.com" data-copy-email="kamdenschewitz@icloud.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg><span>Email</span></a></div></div>
 
     <aside class="side">
       <ul class="nav">
@@ -197,9 +200,9 @@ html=f"""<!DOCTYPE html>
     <footer>
       <span>&copy; 2026 Kamden Schewitz.</span>
       <div class="icons">
-        <a href="mailto:kamdenschewitz@icloud.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg></a>
         <a href="https://www.linkedin.com/in/kschewitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.5 7v8.5h3V10h-3ZM7 5.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.5 10v8.5h3v-4.3c0-1.2.4-2.1 1.6-2.1 1.1 0 1.4.9 1.4 2.2v4.2h3v-4.8c0-2.7-1.3-3.9-3.3-3.9-1.4 0-2.2.7-2.7 1.4V10h-3Z"/></svg></a>
         <a href="https://github.com/flyingmonkey789" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="mailto:kamdenschewitz@icloud.com" data-copy-email="kamdenschewitz@icloud.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.1L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 9.5 5.8a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg></a>
       </div>
     </footer>
   </div>
@@ -223,6 +226,7 @@ html=f"""<!DOCTYPE html>
       }}, 5000);
     }})();
   </script>
+{COPY_EMAIL_JS}
 </body>
 </html>
 """

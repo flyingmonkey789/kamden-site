@@ -4,6 +4,7 @@
 # a "More writing" grid.
 import os, re
 from thumbs import THUMBS
+from shared import COPY_EMAIL_JS
 
 SLUGS = {
     'Observations on AI Adoption in Critical Industries': 'ai-adoption-critical-industries',
@@ -161,6 +162,7 @@ def build(notes, root, index_html):
     {footer}
   </div>
 {ROLE_JS}
+{COPY_EMAIL_JS}
 </body>
 </html>
 """
