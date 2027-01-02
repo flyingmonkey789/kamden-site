@@ -1,10 +1,10 @@
 import sys, os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from covers import PROJECTS, svg
 photo='assets/kamden.jpg'
-notes=[('Dec 2026','Technology','#7B5CFF','Observations on AI Adoption in Critical Industries','Discussing sentiment toward and interest in AI among OT/ICS security teams.'),
-('Nov 2026','Pricing','#FF5A1F','Lessons from an AI Pricing Post-Mortem','Sharing insights on pricing AI capabilities in cybersecurity platforms.'),
-('Oct 2026','Assets','#2F5BFF','Trends in Asset Count Accuracy','Analyzing trends in asset counts before and after implementation.'),
-('Sep 2026','OT Security','#1FC7A0','Common Objectives for Mapping the IT/OT Boundary','Outlining what teams hope to understand about assets across IT and OT.')]
+notes=[('Dec 2026','Technology','#7B5CFF','Observations on AI Adoption in Critical Industries','Discussing sentiment toward and interest in AI among OT/ICS security teams, and where they see it helping or adding new risk.'),
+('Nov 2026','Pricing','#FF5A1F','Lessons from an AI Pricing Post-Mortem','Sharing insights on pricing AI capabilities in cybersecurity platforms, from packaging and metering to how buyers weigh the value.'),
+('Oct 2026','Assets','#2F5BFF','Trends in Asset Count Accuracy','Analyzing trends in asset counts before and after implementation, and what the gap says about visibility in most environments.'),
+('Sep 2026','OT Security','#1FC7A0','Common Objectives for Mapping the IT/OT Boundary','Outlining what teams hope to understand about assets across IT and OT, and the questions that come up first when mapping the boundary.')]
 IC={'Technology':'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
 'Pricing':'<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.5"/>',
 'Assets':'<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/>',
