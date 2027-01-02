@@ -13,7 +13,7 @@ def ic(tg): return f'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-w
 from thumbs import THUMBS
 from shared import COPY_EMAIL_JS
 from writing import slug, build as build_writing
-fn=''.join(f'''          <li class="wr-item"><a class="wr-link" href="writing/{slug(t)}.html"><span class="wr-text"><span class="wr-date">{d}</span><h3>{t.rsplit(" ",1)[0]} <span class="wr-last">{t.rsplit(" ",1)[1]}<svg class="wr-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3"/><path d="M4.5 3H11v6.5"/></svg></span></h3><p>{de}</p></span><span class="wr-thumb" style="background:{c};">{THUMBS[t](c)}</span></a></li>
+fn=''.join(f'''          <li class="wr-item"><a class="wr-link" href="writing/{slug(t)}.html"><span class="wr-text"><span class="wr-date">{d}</span><h3>{t.rsplit(" ",1)[0]} <span class="wr-last">{t.rsplit(" ",1)[1]}<svg class="wr-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3"/><path d="M4.5 3H11v6.5"/></svg></span></h3><p>{de}</p></span></a></li>
 ''' for d,tg,c,t,de in notes)
 def link(n,u): return f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' if u.startswith('http') else n
 pj=''.join(f'''        <article class="pj{' flip' if k%2 else ''}">
@@ -105,16 +105,16 @@ html=f"""<!DOCTYPE html>
     .pj-cta:hover span {{ transform: translateX(3px); }}
     .fx {{ list-style: none; }}
     .panel > p + .fx {{ margin-top: 32px; }}
-    .wr-item {{ border-top: 1px solid #dcdcd8; }}
-    .wr-item:last-child {{ border-bottom: 1px solid #dcdcd8; }}
-    .wr-link {{ display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 40px; align-items: center; padding: 28px 0 26px; text-decoration: none; color: inherit; }}
-    .wr-date {{ display: block; font-size: 13px; line-height: 1.4; font-weight: 400; color: #8f8f8f; margin-bottom: 14px; }}
-    .wr-text h3 {{ font-size: 21px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.3; margin: 0 0 3px; color: #111; }}
+    .wr-item {{ border-top: 1px solid #e5e5e5; }}
+    .wr-item:last-child {{ border-bottom: 1px solid #e5e5e5; }}
+    .wr-link {{ display: block; padding: 28px 0 27px; text-decoration: none; color: inherit; }}
+    .wr-date {{ display: block; font-size: 13px; line-height: 1.4; font-weight: 400; color: #8a8a8a; margin-bottom: 14px; font-variant-numeric: tabular-nums; }}
+    .wr-text h3 {{ font-size: 21px; font-weight: 450; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 4px; color: #0d0d0d; }}
     .wr-last {{ white-space: nowrap; }}
-    .wr-arrow {{ display: inline-block; width: 13px; height: 13px; margin-left: 10px; vertical-align: 0; transition: transform 0.2s; }}
+    .wr-arrow {{ display: inline-block; width: 12px; height: 12px; margin-left: 11px; vertical-align: 0.05em; color: #0d0d0d; transition: transform 0.2s ease; }}
     .wr-link:hover .wr-arrow {{ transform: translate(2px, -2px); }}
-    .wr-link:hover h3 {{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }}
-    .wr-text p {{ max-width: 580px; font-size: 15px; line-height: 1.55; color: #737373; }}
+    .wr-link:hover h3 {{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: #bdbdbd; }}
+    .wr-text p {{ max-width: 590px; font-size: 15px; line-height: 1.55; color: #6b6b6b; letter-spacing: -0.003em; }}
     .wr-thumb {{ position: relative; display: block; aspect-ratio: 360 / 200; border-radius: 10px; overflow: hidden; }}
     .wr-thumb::before {{ content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.22) 1px, transparent 0); background-size: 14px 14px; }}
     .wr-thumb svg {{ position: relative; display: block; width: 100%; height: 100%; }}
@@ -153,7 +153,7 @@ html=f"""<!DOCTYPE html>
       .wr-text h3 {{ font-size: 17px; }}
       .wr-date {{ margin-bottom: 10px; }}
       .pj-text h3 {{ font-size: 15px; }}
-      .wr-link {{ grid-template-columns: minmax(0, 1fr) 96px; gap: 18px; padding: 22px 0 24px; }}
+      .wr-link {{ padding: 22px 0 22px; }}
       .wr-date {{ font-size: 12px; margin-bottom: 8px; }}
       .wr-thumb {{ border-radius: 6px; }}
       .vis {{ width: 44px; height: 44px; border-radius: 12px; font-size: 14px; padding-bottom: 4px; padding-right: 4px; }}
